@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-01 15:32",
-  "period": "2026-11-11 ~ 2026-12-01",
+  "updated": "2026-12-02 15:32",
+  "period": "2026-11-12 ~ 2026-12-02",
   "days": 15,
   "fields": [
     "date",
@@ -23,25 +23,6 @@
   ],
   "rows": [
     {
-      "date": "11-11",
-      "up": 3381,
-      "down": 1647,
-      "limit_up": 85,
-      "limit_down": 0,
-      "failed": 19,
-      "continuous": 19,
-      "actual_limit_up": 85,
-      "cyb_limit_up": 6,
-      "kcb_limit_up": 2,
-      "first_board": 66,
-      "two_board": 12,
-      "three_board": 5,
-      "four_board": 2,
-      "five_board": 0,
-      "six_plus": 0,
-      "cycle": "振荡"
-    },
-    {
       "date": "11-12",
       "up": 838,
       "down": 4320,
@@ -58,7 +39,7 @@
       "four_board": 2,
       "five_board": 2,
       "six_plus": 0,
-      "cycle": "退潮"
+      "cycle": "振荡"
     },
     {
       "date": "11-13",
@@ -77,7 +58,7 @@
       "four_board": 1,
       "five_board": 0,
       "six_plus": 0,
-      "cycle": "退潮"
+      "cycle": "振荡"
     },
     {
       "date": "11-16",
@@ -86,17 +67,17 @@
       "limit_up": 32,
       "limit_down": 60,
       "failed": 16,
-      "continuous": 10,
+      "continuous": 11,
       "actual_limit_up": 32,
       "cyb_limit_up": 2,
       "kcb_limit_up": 0,
-      "first_board": 22,
-      "two_board": 7,
+      "first_board": 21,
+      "two_board": 8,
       "three_board": 2,
       "four_board": 1,
       "five_board": 0,
       "six_plus": 0,
-      "cycle": "退潮"
+      "cycle": "衰退"
     },
     {
       "date": "11-17",
@@ -115,7 +96,7 @@
       "four_board": 0,
       "five_board": 0,
       "six_plus": 0,
-      "cycle": "退潮"
+      "cycle": "振荡"
     },
     {
       "date": "11-18",
@@ -143,12 +124,12 @@
       "limit_up": 23,
       "limit_down": 68,
       "failed": 24,
-      "continuous": 5,
+      "continuous": 3,
       "actual_limit_up": 23,
-      "cyb_limit_up": 1,
+      "cyb_limit_up": 2,
       "kcb_limit_up": 0,
-      "first_board": 18,
-      "two_board": 2,
+      "first_board": 20,
+      "two_board": 0,
       "three_board": 3,
       "four_board": 0,
       "five_board": 0,
@@ -181,12 +162,12 @@
       "limit_up": 146,
       "limit_down": 3,
       "failed": 24,
-      "continuous": 16,
+      "continuous": 17,
       "actual_limit_up": 146,
       "cyb_limit_up": 20,
       "kcb_limit_up": 8,
-      "first_board": 130,
-      "two_board": 13,
+      "first_board": 129,
+      "two_board": 14,
       "three_board": 1,
       "four_board": 0,
       "five_board": 2,
@@ -257,16 +238,16 @@
       "limit_up": 417,
       "limit_down": 0,
       "failed": 42,
-      "continuous": 32,
+      "continuous": 20,
       "actual_limit_up": 417,
-      "cyb_limit_up": 37,
-      "kcb_limit_up": 55,
-      "first_board": 385,
-      "two_board": 23,
-      "three_board": 4,
-      "four_board": 4,
+      "cyb_limit_up": 43,
+      "kcb_limit_up": 52,
+      "first_board": 397,
+      "two_board": 16,
+      "three_board": 2,
+      "four_board": 2,
       "five_board": 0,
-      "six_plus": 1,
+      "six_plus": 0,
       "cycle": "反转"
     },
     {
@@ -306,6 +287,25 @@
       "five_board": 1,
       "six_plus": 0,
       "cycle": "退潮"
+    },
+    {
+      "date": "12-02",
+      "up": 3507,
+      "down": 1540,
+      "limit_up": 85,
+      "limit_down": 0,
+      "failed": 29,
+      "continuous": 12,
+      "actual_limit_up": 85,
+      "cyb_limit_up": 5,
+      "kcb_limit_up": 5,
+      "first_board": 73,
+      "two_board": 6,
+      "three_board": 1,
+      "four_board": 2,
+      "five_board": 2,
+      "six_plus": 1,
+      "cycle": "分歧"
     }
   ]
 }
