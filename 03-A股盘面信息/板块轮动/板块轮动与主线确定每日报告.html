@@ -1,6 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>板块轮动与主线确定每日报告 · 2026-12-01（周二 · 交易日 · 评分标准 v2）</title>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>板块轮动与主线确定每日报告 · 2026-12-02（周三 · 交易日 · 评分标准 v2）</title>
+<!--
+  ============================================================================
+  板块轮动与主线确定每日报告 · HTML 版式 v2（2026-10-29 实盘回溯修订）
+  ----------------------------------------------------------------------------
+  本模板为【标准化版式】，自动化任务（v5）与人工补录均须遵循以下四点：
+    ① rebound 超跌强反弹徽章（破 20 日线但当日涨幅 z>3% → 优先入选，不再一票否决）
+    ② 六维评分（时间/资金/广度/位置/催化/启动），权重 1.0/1.2/1.2/0.6/0.8/1.4
+    ③ 启动强度列（第 6 维，由当日涨幅 z 映射：>5%→5 / 3~5%→4 / 2~3%→2 / 0~2%→1 / ≤0→0）
+    ④ 10 日指数跟踪区块（TRACK 数组，逐期核销入选板块的 10 日累计/超额/回撤/MA20/判定）
+  另：MA20 不可算（如新上市板块历史不足 20 根）必须 gate="unknown" 就低判定，
+      不得把「不可算」写成「低于 MA20」。2026-11-05 已修正该缺陷。
+  旧版（v1）仅有五维、无 rebound 徽章、无启动强度列、无 10 日跟踪区块，请勿混用。
+  数据字段、JSON Schema、权重与阈值以 references/scoring_v2.md 为准。
+  ============================================================================
+-->
 <style>
 :root{--bg:#f6f7fb;--card:#ffffff;--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--red:#dc2626;--grn:#059669;--org:#ea580c;--blue:#2563eb;--ind:#4f46e5;--gold:#d97706;}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei","PingFang SC",sans-serif;}
@@ -75,74 +93,156 @@ select{padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size
 .obscard .obtitle{font-weight:700;color:#0f172a;margin-bottom:4px;font-size:13.5px;}
 .obscard .obtxt{font-size:13px;color:#334155;line-height:1.85;}
 .ph{color:#94a3b8;font-style:italic;}
-</style></head><body><div class="wrap">
-<div class="header"><h1>📊 板块轮动与主线确定每日报告</h1><div class="meta">
-<span>📅 报告日期：2026-12-01（周二 · 交易日）</span><span>🕐 数据口径：push2/push2his 全系 RemoteDisconnected → 备用链路：datacenter CHANGE_RATE 反推板块收盘 / 新浪个股日线算广度与近似涨停 / 腾讯 gtimg 指数快照；概念板块 2026-11-30 资金流不可回溯，记 None</span>
-<span>🤖 自动化生成 · 仅供参考，不构成投资建议</span></div></div>
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>📊 板块轮动与主线确定每日报告</h1>
+    <div class="meta">
+      <span>📅 报告日期：2026-12-02（周三 · 交易日）</span>
+      <span>🕐 数据口径：push2/push2his 全系 RemoteDisconnected → 备用链路：datacenter CHANGE_RATE 反推板块收盘 / 新浪 Market_Center 算广度与近似涨停 / 腾讯 gtimg 指数快照；概念资金取当日 433 行，隔日不可回补记 None</span>
+      <span>🤖 自动化生成 · 仅供参考，不构成投资建议</span>
+    </div>
+  </div>
+
 <div class="banner">
-    <span>📅 报告日期：2026-12-01（周二 · 交易日） · <b>交易日 · 收盘口径 · 全量重算 + 上期核销 + 口径抽查 + 备用链路</b></span>
-    <span>🕐 数据口径：<b>2026-12-01 收盘</b> · push2/push2his 全系 RemoteDisconnected → 备用链路：datacenter CHANGE_RATE 反推板块收盘 / 新浪个股日线算广度与近似涨停 / 腾讯 gtimg 指数快照；概念板块 2026-11-30 资金流不可回溯，记 None。</span>
-    <span>🟥 状态：<b>3 真主线 / 1 真热点 / 4 待验证 / 5 退潮观察 / 0 未入围</b> · 全市场 1497 涨 / 3584 跌（中位 -1.00%）· 近似涨停 70 家 · 收复 MA20 276/561。</span>
+    <span>📅 报告日期：2026-12-02（周三 · 交易日） · <b>交易日 · 收盘口径 · 全量重算 + 上期核销 + 口径抽查 + 备用链路</b></span>
+    <span>🕐 数据口径：<b>2026-12-02 收盘</b> · push2/push2his 全系 RemoteDisconnected → 备用链路：datacenter CHANGE_RATE 反推板块收盘 / 新浪 Market_Center 算广度与近似涨停 / 腾讯 gtimg 指数快照；概念资金取当日 433 行，隔日不可回补记 None。</span>
+    <span>🟩 状态：<b>1 真主线 / 14 真热点 / 1 待验证 / 0 退潮观察 / 0 未入围</b> · 全市场 3803 涨 / 1597 跌（中位 +0.90%）· 近似涨停 89 家 · 收复 MA20 352/561（62.7%）。</span>
 </div>
-<div class="kpis"><div class="kpi"><div class="v p">3</div><div class="l">真主线</div></div><div class="kpi"><div class="v ">1</div><div class="l">真热点</div></div><div class="kpi"><div class="v r">4</div><div class="l">待验证</div></div><div class="kpi"><div class="v o">5</div><div class="l">退潮观察</div></div><div class="kpi"><div class="v ">0</div><div class="l">未入围</div></div><div class="kpi"><div class="v ">0</div><div class="l">超跌强反弹 rebound</div></div><div class="kpi"><div class="v g">1497</div><div class="l">上涨家数<br><span style="font-size:11px;color:#94a3b8;">跌 3584 / 平 135</span></div></div><div class="kpi"><div class="v ">49.2%</div><div class="l">收复 20 日线<br><span style="font-size:11px;color:#94a3b8;">276/561 · 上期 60.6%</span></div></div><div class="kpi"><div class="v o">70</div><div class="l">涨停（近似）<br><span style="font-size:11px;color:#94a3b8;">上期口径 0 家</span></div></div></div>
-<div class="card"><h2>🎯 候选主线六维加权打分<span class="tag">2026-12-01 收盘 · 权重 1.0/1.2/1.2/0.6/0.8/1.4 · 均分降序 · 硬门槛优先</span></h2>
-<select id="filterSel" onchange="render()"><option value="all">全部候选板块</option><option value="main">仅真主线</option><option value="watch">仅真热点</option><option value="rot">仅待验证</option><option value="rebound">仅超跌强反弹</option><option value="ebb">仅退潮观察</option><option value="cold">仅未入围</option></select>
-<div style="overflow-x:auto;"><table><thead><tr><th>板块</th><th>涨幅%%</th><th>主力净额(亿)</th><th>涨停</th><th>连板</th><th>量比</th><th>领涨中军</th><th>位置</th><th>连续上榜</th><th>催化</th><th>硬门槛</th><th>启动强度</th><th>六维得分</th><th>均分</th><th>结论</th></tr></thead><tbody id="tbody"></tbody></table></div>
-<div id="ebbZone"></div></div>
-<div class="card"><h2>📈 10 日指数跟踪核销<span class="tag">按交易日推进 · 全市场等权基准</span></h2>
-<p class="note" style="margin-top:0;color:var(--ink);"><b>跟踪状态</b>：TRACK 累计 <b>157</b> 条，满窗 <b>96</b> 条、命中 23（强 15 / 弱 8）= <b>24.0%</b>；本期新启动 4 条。<br>
-<b>判定标准</b>：命中(强)=10 日超额≥+3.0pp；命中(弱)=超额≥0；基准为全市场板块等权。低于 25% 复盘线时不放宽锚点。</p>
-<div style="overflow-x:auto;"><table class="track"><thead><tr><th>板块</th><th>入选日</th><th>入选结论</th><th>跟踪状态</th><th>10日累计%%</th><th>10日超额pp</th><th>最大回撤%%</th><th>期末站MA20</th><th>判定</th></tr></thead><tbody id="trackBody"></tbody></table></div></div>
-<div class="card"><h2>指数与市场概览<span class="tag">2026-12-01 收盘 · 个股日线新浪口径</span></h2>
+>
+<div class="kpis">
+    <div class="kpi"><div class="v p" id="kpiMain">—</div><div class="l">真主线（含超跌强反弹）</div></div>
+    <div class="kpi"><div class="v " id="kpiWatch">—</div><div class="l">真热点</div></div>
+    <div class="kpi"><div class="v r" id="kpiRot">—</div><div class="l">待验证</div></div>
+    <div class="kpi"><div class="v o" id="kpiEbb">—</div><div class="l">退潮观察（ebb）</div></div>
+    <div class="kpi"><div class="v " id="kpiCold">—</div><div class="l">未入围（cold）</div></div>
+    <div class="kpi"><div class="v " id="kpiReb">—</div><div class="l">超跌强反弹（rebound 优先入选）</div></div>
+    <div class="kpi"><div class="v g">3803</div><div class="l">上涨家数（全市场 5579 只）<br><span style="font-size:11px;color:#94a3b8;">跌 1597 / 平 179</span></div></div>
+    <div class="kpi"><div class="v ">62.7%</div><div class="l">收复 20 日线板块占比（反转阈值 30%）<br><span style="font-size:11px;color:#94a3b8;">352/561 · 上期 49.2%</span></div></div>
+    <div class="kpi"><div class="v o">85</div><div class="l">涨停家数（上期 70）<br><span style="font-size:11px;color:#94a3b8;">跌停 0（上期 0）</span></div></div>
+  </div>
+
+  <!-- ============ 候选主线六维打分（v2：六维 + 启动强度 + rebound 徽章） ============ -->
+  <div class="card">
+    <h2>🎯 候选主线六维加权打分<span class="tag">2026-12-02 收盘 · v2 六维权重 1.0/1.2/1.2/0.6/0.8/1.4 · 均分降序 · 硬门槛优先于均分</span></h2>
+    <select id="filterSel" onchange="render()">
+      <option value="all">全部候选板块</option>
+      <option value="main">仅真主线（pass≥4.0 / rebound≥3.5 且过硬门槛）</option>
+      <option value="watch">仅真热点（pass≥3.2 / rebound≥2.8 / weak≥3.0）</option>
+      <option value="rot">仅待验证（含 MA20 不可算的 unknown 档）</option>
+      <option value="rebound">仅超跌强反弹（z>3% 且破 MA20，优先入选）</option>
+      <option value="ebb">仅退潮观察（跌破 20 日线且 z≤3%）</option>
+      <option value="cold">仅未入围（涨停<2 且主力净流出）</option>
+    </select>
+    <div style="overflow-x:auto;">
+    <table>
+      <thead><tr>
+        <th>板块</th><th>涨幅%</th><th>主力净额(亿)</th><th>涨停</th><th>连板</th><th>量比*</th><th>领涨中军</th><th>位置</th><th>连续上榜</th><th>催化</th><th>硬门槛</th><th>启动<br>强度</th><th>六维得分（时间/资金/广度/位置/催化/启动）</th><th>均分</th><th>结论</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    </div>
+<p class="note" style="margin-top:10px;">
+    * 量比 = 当日板块成交额 ÷ 前 5 个交易日均额。<br>
+    <b>六维（权重 1.0/1.2/1.2/0.6/0.8/1.4）</b>：① 时间持续性（days=2→5 / days=1→4 / days≥3→3，非线性）② 资金质量 ③ 广度扩散 ④ 位置过热（收紧+降权：低位5/中段3/高位1/爆量0）⑤ 催化环境 ⑥ <b>启动强度（权重最高 1.4：z>5%→5 / 3~5%→4 / 2~3%→2 / 0~2%→1 / ≤0→0）</b>。<br>
+    <b>加权均分</b> = Σ(权重×分)/Σ权重，缺失维度按剩余权重归一（不按 0 计入）。<br>
+    <b>硬门槛（v2，优先于均分）</b>：<span class="gate-rebound">rebound 超跌强反弹</span>（破 20 日线但当日 z>3% → <b>优先入选</b>，均分≥3.5 真主线 / ≥2.8 真热点）｜<span class="gate-pass">pass 全部通过</span>（≥4.0 真主线 / ≥3.2 真热点）｜<span class="gate-weak">weak 弱启动</span>（≥3.0 真热点，<b>不得判主线</b>）｜<span class="gate-ebb">ebb 退潮</span>（破 20 日线且 z≤3%，一票否决）｜<span class="gate-cold">cold 未入围</span>（涨停<2 且主力净流出）｜<span class="gate-ebb">unknown 数据缺失</span>（<b>如新上市板块 MA20 不可算 → 就低判定</b>）。<br>
+    <b>结论分级（v2）</b>：rebound ≥3.5 真主线 / ≥2.8 真热点；pass ≥4.0 真主线 / ≥3.2 真热点；weak ≥3.0 真热点（不得判主线）；ebb 一律退潮观察；cold 未入围；<b>unknown 一律待验证</b>。<br>
+    <b>排序</b>：pass/weak/rebound 按均分降序在前，cold/ebb 沉底。<b>判定拿不准一律就低不就高——宁可错过，不可接盘。</b>
+    </p>
+    <div id="ebbZone"></div>
+  </div>
+
+  <!-- ============ 10 日指数跟踪区块（v2 新增闭环） ============ -->
+  <div class="card">
+    <h2>📈 10 日指数跟踪核销<span class="tag">跟踪窗口按交易日推进（周末不计数）· 对比全市场 510 板块等权基准（登记表口径）</span></h2>
+    <p class="note" style="margin-top:0;color:var(--ink);">
+      <b>口径</b>：入选（真主线/真热点/超跌强反弹）板块一律跟踪后续 10 个交易日，记录 10 日累计涨幅、10 日超额（减全市场等权基准）、区间最大回撤、期末是否仍站 MA20；判定：<b>命中(强)</b>=超额≥+3.0pp、<b>命中(弱)</b>=超额≥0。命中率累积到季度复盘用于校准锚点。
+    </p>
+    <div style="overflow-x:auto;">
+    <table class="track">
+      <thead><tr>
+        <th>板块</th><th>入选日</th><th>入选结论</th><th>跟踪状态</th><th>10日累计%</th><th>10日超额pp</th><th>最大回撤%</th><th>期末站MA20</th><th>判定</th>
+      </tr></thead>
+      <tbody id="trackBody"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:10px;" id="trackNote"><b>跟踪状态</b>：TRACK 累计 <b>172</b> 条，满窗 <b>98</b> 条、命中 <b>25</b>（强 16 / 弱 9）= <b>25.5%</b>；本期新启动 15 条。<br>
+<b>判定标准</b>：命中(强)=10 日超额≥+3.0pp；命中(弱)=超额≥0；基准为全市场板块等权。满窗命中率由 24.0% 回升至 25.5%，越过 25% 复盘线，但仍不放宽锚点。</p>
+  </div>
+
+<div class="card"><h2>指数与市场概览<span class="tag">2026-12-02 收盘 · 新浪 Market_Center 口径</span></h2>
 <p class="note" style="color:var(--ink);line-height:2;">
-全市场 <b>1497 涨 / 3584 跌 / 135 平</b>（中位 <b>-1.00%</b>），近似涨停 <b>70</b> 家（阈值法：主板 9.8% / 双创 19.8% / 北交所 29.8%）、连板梯队 1 板 70 家，首板 70 家（100.0%）。<br>
-128 个行业板块主力净额 <b>-561.58 亿</b>（流入 39 / 流出 89，上涨 27 个）；概念当日 32 个上涨。<br>
-均线修复度：MA20 <b>276/561</b>（上期 340/561）、MA10 545/561、连涨 3 日 56、四条件全过 14。全市场近似成交额 <b>18846.69 亿</b>（新浪 volume×close 汇总，非官方口径）。
+全市场 <b>3803 涨 / 1597 跌 / 179 平</b>（中位 <b>+0.90%</b>），近似涨停 <b>89</b> 家（阈值法：主板 9.8% / 双创 19.8% / 北交所 29.8%）、连板梯队 6 板 1 家、5 板 2 家、4 板 2 家、3 板 1 家、2 板 6 家、1 板 73 家，最高 6 板；首板 73 家（85.9%）、2 板以上 12 家。<br>
+128 个行业板块（上涨 106 个）主力净额 <b>+134.55 亿</b>（流入 67 / 流出 61）；概念当日 411 个上涨。<br>
+均线修复度：MA20 <b>352/561</b>（62.7%）、MA10 549（97.9%）、连涨 3 日 35、四条件全过 13。全市场近似成交额 <b>18178.15 亿</b>（新浪 amount 汇总，非官方口径）。
 </p></div>
-<div class="card"><h2>当日主线判定与结构解读<span class="tag">2026-12-01 · v2 硬门槛优先于均分 · 就低不就高</span></h2>
+
+<div class="card"><h2>当日主线判定与结构解读<span class="tag">2026-12-02 · v2 硬门槛优先于均分 · 就低不就高</span></h2>
 <p class="note" style="color:var(--ink);line-height:2.05;">
-本期候选池 <b>13</b> 条，结论分布：<b>3 真主线 / 1 真热点 / 4 待验证 / 5 退潮观察 / 0 未入围</b>；门槛分布 rebound 0 / pass 8 / weak 0 / ebb 5 / cold 0 / unknown 0。<br>
-<b>真主线</b>：房地产服务 4.16、小金属 4.16、稀土永磁 4.00。<b>真热点</b>：金属新材料。<br>
-<b>核心判断</b>：本期所在的数据链路为备用口径，行业资金流与个股广度取自当日可回溯数据源，概念板块 2026-11-30 资金流记 None；当日候选若仍破 MA20 且 z>3% 按 rebound 档处理，收复均线但缺连涨的按 weak 档最高只给真热点。<b>判定拿不准一律就低不就高——宁可错过，不可接盘。</b>本报告仅供研究，不构成投资建议。
+本期候选池 <b>16</b> 条，本期<b>1 真主线 · 14 真热点 · 1 待验证 · 0 退潮观察 · 0 未入围</b>；门槛分布 rebound 1 / pass 0 / weak 15 / ebb 0 / cold 0 / unknown 0。<br>
+<b>真主线</b>：航天装备Ⅱ 3.84（rebound 档，当日 +3.83% 但仍破 20 日线，趋势未修复、动能已启动）。<b>真热点</b>：华为概念 4.23、VPN 4.19、IPv6 4.19、华为鲲鹏 4.19、数据安全 4.19、网络安全 4.19、华为昇腾 4.00、时空大数据 4.00、数字水印 3.87、MLOps概念 3.81、通信技术 3.77、华为欧拉 3.71、芯片概念 3.58、物联网 3.52（均 weak 档，未补齐连涨 3 天，不得判主线）。<br>
+<b>核心判断</b>：本期呈「华为链 + 数据安全」主题集群普涨，14 条真热点中 8 条属华为/鲲鹏/昇腾/算力概念，板块间成分股高度重叠（创意信息、南凌科技、飞利信等反复领涨），须警惕同一批资金在不同概念间轮动造成的「广度虚高」。行业主力 +134.55 亿由负转正，但资金集中于 IT服务（+34.54 亿）/软件开发（+19.93 亿）/半导体（+18.63 亿），电池 -22.50 亿、乘用车 -13.28 亿仍在流出。唯一 rebound 档航天装备Ⅱ仍破 MA20，按 v2 规则优先入选但不视为趋势修复。<b>判定拿不准一律就低不就高——宁可错过，不可接盘。</b>本报告仅供研究，不构成投资建议。
 </p></div>
-<div class="card"><h2>上期观察清单核销与复盘验证<span class="tag">核销对象：2026-11-30 期 10 条 · ✓0 / ◐9 / ✗1 · 完全兑现率 0.0%</span></h2>
+
+<div class="card"><h2>上期观察清单核销与复盘验证<span class="tag">核销对象：2026-12-01 期 10 条 · ✓5 / ◐3 / ✗2 · 完全兑现率 50.0%</span></h2>
 <p class="note" style="color:var(--ink);line-height:2;">
-核销总评：<b>✓ 兑现 0 / ◐ 部分 9 / ✗ 证伪 1</b>。口径抽查：上期 JSON 与当日回溯值比对，涨幅 <b>18/18</b> 零漂移（|Δ|≤0.5pp）、资金 <b>6/6</b> 零漂移；概念历史资金不可回补者不计入分母。<br>
-<b>1. 🔴 短剧互动游戏 连续性与资金确认</b> → <b>✗</b>：相关 1 板块当日 0 涨，平均 -3.63%<br><b>2. 🔴 rebound 档能否收复 MA20</b> → <b>◐</b>：缺少可直接映射的板块组合，按部分兑现从严处理<br><b>3. 🔴 weak 档能否补齐连涨 3 天</b> → <b>◐</b>：缺少可直接映射的板块组合，按部分兑现从严处理<br><b>4. 🔴 退潮档是否扩散</b> → <b>◐</b>：缺少可直接映射的板块组合，按部分兑现从严处理<br><b>5. 🔴 行业主力资金持续性</b> → <b>◐</b>：缺少可直接映射的板块组合，按部分兑现从严处理<br><b>6. 🔴 广度与涨停梯队</b> → <b>◐</b>：涨停降至 70 家、成交 18847 亿，情绪降温但未崩<br><b>7. 🔴 两融 T+1 入库复核</b> → <b>◐</b>：两融 T+1 数据本期不可得 / 催化三问需人工核，按部分兑现处理<br><b>8. 🔴 概念资金流当日抢救</b> → <b>◐</b>：缺少可直接映射的板块组合，按部分兑现从严处理<br><b>9. 🔴 10 日跟踪命中率</b> → <b>◐</b>：缺少可直接映射的板块组合，按部分兑现从严处理<br><b>10. 🔴 数据链路纪律</b> → <b>◐</b>：缺少可直接映射的板块组合，按部分兑现从严处理
+核销总评：<b>✓ 兑现 5 / ◐ 部分 3 / ✗ 证伪 2</b>（上期 0.0%，回升 50pp）。口径抽查：上期 JSON 与当日回溯值比对，涨幅 <b>13/13</b> 零漂移（max |Δz|=0.001pp）、可回溯资金 <b>零漂移</b>（max |Δf|=0.005 亿）；概念历史资金不可回补者不计入分母。<br>
+<b>1. 🔴 房地产服务 连续性与资金确认</b> → <b>◐</b>：当日 -1.18% 转跌，但主力仍 +1.24 亿净流入，未满足「转跌且资金流出」的一日游条件，按部分兑现从严。<br>
+<b>2. 🔴 rebound 档能否收复 MA20</b> → <b>✗</b>：上期 rebound 0 条；本期 rebound 1 条（航天装备Ⅱ）仍破 20 日线，单日未收复，连续 2 日站稳判据未达成。<br>
+<b>3. 🔴 weak 档能否补齐连涨 3 天</b> → <b>✗</b>：本期 weak 15 条均 days=1，无一补齐连涨 3 天，按规则维持真热点上限、不得升格主线。<br>
+<b>4. 🔴 退潮档是否扩散</b> → <b>✓</b>：ebb 由上期 5 条降为 0 条，退潮未扩散反而消退；涨停 89 家守住 50 家阈值。<br>
+<b>5. 🔴 行业主力资金持续性</b> → <b>✓</b>：由上期 -561.58 亿转为 +134.55 亿（流入 67 / 流出 61），资金面转正。<br>
+<b>6. 🔴 广度与涨停梯队</b> → <b>✓</b>：上涨 1497→3803 家、近似涨停 70→89 家，2 板以上 12 家（上期首板占比 100%），梯队向高位迁移。<br>
+<b>7. 🔴 两融 T+1 入库复核</b> → <b>◐</b>：两融明细 T+1 本期仍不可得，按部分兑现从严，不参与判断。<br>
+<b>8. 🔴 概念资金流当日抢救</b> → <b>✓</b>：当日概念资金流 433 行全量取得，隔日不可回补项记 None，未编造。<br>
+<b>9. 🔴 10 日跟踪命中率</b> → <b>✓</b>：满窗 24.0%（23/96）→ 25.5%（25/98），越过 25% 复盘线。<br>
+<b>10. 🔴 数据链路纪律</b> → <b>✓</b>：先单请求探测 push2his 确认 RemoteDisconnected，退避后切 datacenter + 新浪备用链路并披露口径变更。<br>
+<b>质量追踪</b>：累计基线更新，满窗命中率 25.5% 越过复盘线但仍不放宽锚点；上期 3 真主线（房地产服务/小金属/稀土永磁）本期 2 跌 1 微涨，小金属资金 +10.11 亿形成「钱到价未到」，按一日游风险记录。
 </p></div>
-<div class="card"><h2>结论与下一交易日观察清单<span class="tag">2026-12-02 执行 · 观察清单 10 条 · 条件型判据为主</span></h2>
+
+<div class="card"><h2>结论与下一交易日观察清单<span class="tag">2026-12-03 执行 · 观察清单 10 条 · 条件型判据为主</span></h2>
 <p class="note" style="color:var(--ink);line-height:2;">
-本期 3 真主线 / 1 真热点 / 4 待验证 / 5 退潮观察 / 0 未入围。上期核销 ✓0 / ◐9 / ✗1，完全兑现率 0.0%。<br><b class="obnum">1</b> <b class="obtitle">🔴 房地产服务 连续性与资金确认</b><br>观察下一交易日 房地产服务 能否续涨且主力连续净流入；若转跌且资金流出，按一日游处理。<br><b class="obnum">2</b> <b class="obtitle">🔴 rebound 档能否收复 MA20</b><br>本期 rebound 0 条；要求连续 2 日站稳 20 日线才算趋势修复，单日收复不计。<br><b class="obnum">3</b> <b class="obtitle">🔴 weak 档能否补齐连涨 3 天</b><br>weak 0 条须同时满足资金连续为正与 up3，方可升格；否则维持真热点上限。<br><b class="obnum">4</b> <b class="obtitle">🔴 退潮档是否扩散</b><br>ebb 5 条；若 ebb 数量上升且涨停家数跌破 50，按退潮加速处理。<br><b class="obnum">5</b> <b class="obtitle">🔴 行业主力资金持续性</b><br>本期行业主力 -561.58 亿（流入 39 / 流出 89），观察能否连续为正。<br><b class="obnum">6</b> <b class="obtitle">🔴 广度与涨停梯队</b><br>上涨 1497 家、近似涨停 70 家、首板占比 100.0%；观察梯队是否向 2 板以上迁移。<br><b class="obnum">7</b> <b class="obtitle">🔴 两融 T+1 入库复核</b><br>两融数据本期不可得，下一交易日须补录并核对融资余额方向。<br><b class="obnum">8</b> <b class="obtitle">🔴 概念资金流当日抢救</b><br>概念资金仅保留当日，需在收盘后立即取数；隔日缺失记 None，不得编造。<br><b class="obnum">9</b> <b class="obtitle">🔴 10 日跟踪命中率</b><br>当前满窗命中率 24.0%（23/96），低于 25% 复盘线时不得放宽锚点。<br><b class="obnum">10</b> <b class="obtitle">🔴 数据链路纪律</b><br>先单请求探测 push2his；频控时切换 datacenter + 新浪备用链路，并在报告中披露口径变更。<br>
+本期 1 真主线 / 14 真热点 / 1 待验证 / 0 退潮观察 / 0 未入围。上期核销 ✓5 / ◐3 / ✗2，完全兑现率 50.0%。<br><b class="obnum">1</b> <b class="obtitle">🔴 航天装备Ⅱ rebound 连续性与资金确认</b><br>观察下一交易日能否连续第 2 日上涨并收复 MA20（须连续 2 日站稳），否则按一日游处理。<br><b class="obnum">2</b> <b class="obtitle">🔴 华为链 14 条真热点能否延续</b><br>华为概念/鲲鹏/昇腾/数据安全/网络安全须续涨且资金连续为正、并出 2 板以上梯队；成分股高度重叠须防「广度虚高」。<br><b class="obnum">3</b> <b class="obtitle">🔴 weak 档能否补齐连涨 3 天</b><br>15 条 weak 均 days=1，须同时满足资金连续为正与 up3 方可升格；否则维持真热点上限、不得判主线。<br><b class="obnum">4</b> <b class="obtitle">🔴 退潮档是否重新扩散</b><br>ebb 0 条；若 ebb 数量上升且涨停家数跌破 50，按退潮加速处理。<br><b class="obnum">5</b> <b class="obtitle">🔴 行业主力资金持续性</b><br>本期 +134.55 亿（流入 67 / 流出 61），观察能否连续第 2 日为正、电池 -22.50 亿是否止跌。<br><b class="obnum">6</b> <b class="obtitle">🔴 广度与涨停梯队</b><br>上涨 3803 家、近似涨停 89 家、2 板以上 12 家；观察 2 板以上能否继续扩散、首板占比能否下降。<br><b class="obnum">7</b> <b class="obtitle">🔴 两融 T+1 入库复核</b><br>两融数据本期不可得，下一交易日须补录并核对融资余额方向。<br><b class="obnum">8</b> <b class="obtitle">🔴 概念资金流当日抢救</b><br>概念资金仅保留当日，须收盘后立即取数；隔日缺失记 None，不得编造。<br><b class="obnum">9</b> <b class="obtitle">🔴 10 日跟踪命中率</b><br>当前 25.5%（25/98）刚越过 25% 复盘线，仍不得放宽锚点。<br><b class="obnum">10</b> <b class="obtitle">🔴 数据链路纪律</b><br>先单请求探测 push2his；频控时切 datacenter + 新浪备用链路并在报告中披露口径变更。<br>
 </p></div>
-<div class="card"><h2>数据源、口径与链路变更披露<span class="tag">2026-12-01 收盘 · 缺失一律标注、不编造</span></h2>
+
+<div class="card"><h2>数据源、口径与链路变更披露<span class="tag">2026-12-02 收盘 · 缺失一律标注、不编造</span></h2>
 <p class="note" style="color:var(--ink);line-height:2;">
-<b>① 板块日线</b>：push2his / push2 单请求探测即 RemoteDisconnected，按纪律退避后切换 datacenter <code>CHANGE_RATE</code> × 上一交易日收盘反推；概念板块 2026-11-30 无历史资金流，11-30 指数以成分股成交额加权近似，12-01 用当日 CHANGE_RATE 反推。<br>
-<b>② 资金流</b>：<code>RPT_INDUSTRY_FUNDFLOW</code> 全历史 7680 行；<code>RPT_CONCEPT_FUNDFLOW</code> 仅当日 433 行，历史记 None。<br>
-<b>③ 广度/涨停</b>：新浪个股日线（datalen=30）算上涨占比、中位数与阈值近似涨停；涨停家数为近似值，非交易所逐笔池。<br>
-<b>④ 核销</b>：上期 JSON 回溯比对，涨幅 18/18、资金 6/6 零漂移；字段偏差>0.5pp 须披露。<br>
-<b>⑤ 催化</b>：自动化环境无人工核，命中时为代理规则并标 catProxy=true，成色待人工核。
+<b>① 板块日线</b>：push2his / push2 单请求探测即 RemoteDisconnected，按纪律退避后切换 datacenter <code>CHANGE_RATE</code> × 12-01 收盘反推；561/561 板块重建，独立复核涨幅与 CHANGE_RATE 零偏差（备用脚本内 11 月日期前缀校验器为已知残留误报，已单独复核确认）。<br>
+<b>② 资金流</b>：<code>RPT_INDUSTRY_FUNDFLOW</code> 全历史 7808 行；<code>RPT_CONCEPT_FUNDFLOW</code> 仅当日 433 行，历史记 None。<br>
+<b>③ 广度/涨停</b>：新浪 Market_Center hs_a（5581 只）算上涨占比、中位数与阈值近似涨停；涨停家数为近似值，非交易所逐笔池（当日 push2ex 池取 85 家）。<br>
+<b>④ 核销</b>：上期 JSON 13 条抽查，涨幅与可回溯资金零漂移；字段偏差>0.5pp 须披露。<br>
+<b>⑤ 催化</b>：自动化环境无人工核，命中时为代理规则并标 catProxy=true，成色待人工核。<br>
+<b>⑥ 两融</b>：T+1 明细本期不可得，不参与判断，按部分兑现处理。
 </p></div>
-<div class="foot">板块轮动与主线确定每日报告 · 2026-12-01（周二 · <b>交易日</b>）｜ 数据口径：<b>2026-12-01 收盘</b> ｜ 候选池 13 个（涨幅前10 ∪ 资金前5 ∪ rebound前3）｜ 结论：<b>3 真主线 / 1 真热点 / 4 待验证 / 5 退潮观察 / 0 未入围</b> ｜ 自动生成，仅供研究参考，不构成投资建议。</div>
-<script>/* v2 数据：s=[时间,资金,广度,位置,催化,启动] */
-var W = [1.0,1.2,1.2,0.6,0.8,1.4];
+
+<div class="foot">板块轮动与主线确定每日报告 · 2026-12-02（周三 · <b>交易日</b>）｜ 数据口径：<b>2026-12-02 收盘</b> ｜ 候选池 16 个（涨幅前10 ∪ 资金前5 ∪ rebound前3）｜ 结论：<b>1 真主线 / 14 真热点 / 1 待验证 / 0 退潮观察 / 0 未入围</b> ｜ 自动生成，仅供研究参考，不构成投资建议。</div>
+</div>
+
+<script>
+/* v2 版式核心数据。s = 六维分[时间,资金,广度,位置,催化,启动]，s_w = 权重。 */
+var W = [1.0, 1.2, 1.2, 0.6, 0.8, 1.4];
+
 var SEED = [
  {
-  "n": "房地产服务",
-  "z": 3.49,
-  "f": 0.95,
-  "zt": 2,
-  "lb": 1,
-  "vb": 1.0,
-  "mr": "华远控股、新大正、*ST皇庭",
+  "n": "航天装备Ⅱ",
+  "z": 3.83,
+  "f": 3.58,
+  "zt": 0,
+  "lb": 0,
+  "vb": 1.914,
+  "mr": "航天环宇、中国卫星、电科蓝天",
   "pos": "低位启动",
   "days": 1,
-  "cat": "无",
+  "cat": "事件驱动",
   "s": [
    4,
-   5,
-   4,
-   5,
    3,
+   3,
+   5,
+   5,
    4
   ],
   "s_w": [
@@ -153,36 +253,36 @@ var SEED = [
    0.8,
    1.4
   ],
-  "avg": 4.16,
-  "avgRaw": 4.17,
-  "gate": "pass",
-  "ma20": true,
+  "avg": 3.84,
+  "avgRaw": 4.0,
+  "gate": "rebound",
+  "ma20": false,
   "ma10": true,
-  "up3": true,
-  "gateMsg": "全部通过",
-  "upRatio": 0.7857,
-  "medPct": 2.15,
-  "hist20": -5.13,
+  "up3": false,
+  "gateMsg": "超跌强反弹：当日+3.83%但仍破20日线（趋势未修复、动能已启动）",
+  "upRatio": 1.0,
+  "medPct": 2.94,
+  "hist20": -7.35,
   "launchScore": 4,
   "catProxy": true
  },
  {
-  "n": "小金属",
-  "z": 3.12,
-  "f": 12.67,
-  "zt": 4,
-  "lb": 1,
-  "vb": 1.0,
-  "mr": "北方稀土、中稀有色、盛和资源",
+  "n": "华为概念",
+  "z": 3.25,
+  "f": 90.37,
+  "zt": 38,
+  "lb": 6,
+  "vb": 1.447,
+  "mr": "汉鑫科技、天润科技、创意信息",
   "pos": "低位启动",
   "days": 1,
-  "cat": "无",
+  "cat": "事件驱动",
   "s": [
    4,
-   5,
-   4,
-   5,
    3,
+   5,
+   5,
+   5,
    4
   ],
   "s_w": [
@@ -193,34 +293,34 @@ var SEED = [
    0.8,
    1.4
   ],
-  "avg": 4.16,
-  "avgRaw": 4.17,
-  "gate": "pass",
+  "avg": 4.23,
+  "avgRaw": 4.33,
+  "gate": "weak",
   "ma20": true,
   "ma10": true,
-  "up3": true,
-  "gateMsg": "全部通过",
-  "upRatio": 0.72,
-  "medPct": 1.66,
-  "hist20": -5.39,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.8574,
+  "medPct": 2.57,
+  "hist20": 4.35,
   "launchScore": 4,
   "catProxy": true
  },
  {
-  "n": "稀土永磁",
-  "z": 6.6,
-  "f": 21.23,
-  "zt": 8,
+  "n": "VPN",
+  "z": 6.8,
+  "f": 9.88,
+  "zt": 3,
   "lb": 1,
-  "vb": 1.0,
-  "mr": "中科磁业、银河磁体、大地熊",
+  "vb": 2.19,
+  "mr": "南凌科技、山石网科、安博通",
   "pos": "低位启动",
   "days": 1,
   "cat": "无",
   "s": [
    4,
    3,
-   4,
+   5,
    5,
    3,
    5
@@ -233,35 +333,355 @@ var SEED = [
    0.8,
    1.4
   ],
-  "avg": 4.0,
-  "avgRaw": 4.0,
-  "gate": "pass",
+  "avg": 4.19,
+  "avgRaw": 4.17,
+  "gate": "weak",
   "ma20": true,
   "ma10": true,
-  "up3": true,
-  "gateMsg": "全部通过",
-  "upRatio": 0.7727,
-  "medPct": 3.08,
-  "hist20": -3.2,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.9474,
+  "medPct": 5.22,
+  "hist20": -0.62,
   "launchScore": 5,
   "catProxy": true
  },
  {
-  "n": "金属新材料",
-  "z": 3.7,
-  "f": 5.55,
+  "n": "IPv6",
+  "z": 6.74,
+  "f": 25.43,
   "zt": 3,
   "lb": 1,
-  "vb": 1.0,
-  "mr": "中科磁业、银河磁体、大地熊",
+  "vb": 2.218,
+  "mr": "南凌科技、绿盟科技、启明星辰",
   "pos": "低位启动",
   "days": 1,
   "cat": "无",
   "s": [
    4,
+   3,
    5,
-   2,
    5,
+   3,
+   5
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 4.19,
+  "avgRaw": 4.17,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.9444,
+  "medPct": 5.96,
+  "hist20": 3.21,
+  "launchScore": 5,
+  "catProxy": true
+ },
+ {
+  "n": "华为鲲鹏",
+  "z": 5.63,
+  "f": 48.58,
+  "zt": 18,
+  "lb": 5,
+  "vb": 2.157,
+  "mr": "汉鑫科技、天润科技、创意信息",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   5,
+   5,
+   3,
+   5
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 4.19,
+  "avgRaw": 4.17,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.966,
+  "medPct": 4.67,
+  "hist20": 3.97,
+  "launchScore": 5,
+  "catProxy": true
+ },
+ {
+  "n": "数据安全",
+  "z": 5.4,
+  "f": 16.22,
+  "zt": 10,
+  "lb": 6,
+  "vb": 2.057,
+  "mr": "创意信息、先进数通、南凌科技",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   5,
+   5,
+   3,
+   5
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 4.19,
+  "avgRaw": 4.17,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.9518,
+  "medPct": 4.42,
+  "hist20": -0.55,
+  "launchScore": 5,
+  "catProxy": true
+ },
+ {
+  "n": "网络安全",
+  "z": 5.07,
+  "f": 51.63,
+  "zt": 11,
+  "lb": 5,
+  "vb": 1.936,
+  "mr": "飞利信、南凌科技、山石网科",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   5,
+   5,
+   3,
+   5
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 4.19,
+  "avgRaw": 4.17,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.9706,
+  "medPct": 4.42,
+  "hist20": 4.25,
+  "launchScore": 5,
+  "catProxy": true
+ },
+ {
+  "n": "华为昇腾",
+  "z": 6.84,
+  "f": 43.67,
+  "zt": 11,
+  "lb": 5,
+  "vb": 2.239,
+  "mr": "创意信息、先进数通、智明达",
+  "pos": "趋势中段",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   5,
+   3,
+   3,
+   5
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 4.0,
+  "avgRaw": 3.83,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.9692,
+  "medPct": 5.77,
+  "hist20": 10.4,
+  "launchScore": 5,
+  "catProxy": true
+ },
+ {
+  "n": "时空大数据",
+  "z": 6.1,
+  "f": 5.52,
+  "zt": 4,
+  "lb": 1,
+  "vb": 1.887,
+  "mr": "天润科技、飞利信、航宇微",
+  "pos": "趋势中段",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   5,
+   3,
+   3,
+   5
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 4.0,
+  "avgRaw": 3.83,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.9667,
+  "medPct": 4.29,
+  "hist20": 6.61,
+  "launchScore": 5,
+  "catProxy": true
+ },
+ {
+  "n": "数字水印",
+  "z": 5.0,
+  "f": 8.05,
+  "zt": 4,
+  "lb": 6,
+  "vb": 2.676,
+  "mr": "先进数通、绿盟科技、安恒信息",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   5,
+   4,
+   3,
+   4
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 3.87,
+  "avgRaw": 3.83,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.9032,
+  "medPct": 4.42,
+  "hist20": 4.58,
+  "launchScore": 4,
+  "catProxy": true
+ },
+ {
+  "n": "MLOps概念",
+  "z": 5.93,
+  "f": 5.16,
+  "zt": 0,
+  "lb": 0,
+  "vb": 2.349,
+  "mr": "绿盟科技、东方国信、科大国创",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   3,
+   5,
+   3,
+   5
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 3.81,
+  "avgRaw": 3.83,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 1.0,
+  "medPct": 5.07,
+  "hist20": 2.79,
+  "launchScore": 5,
+  "catProxy": true
+ },
+ {
+  "n": "通信技术",
+  "z": 3.25,
+  "f": 69.82,
+  "zt": 16,
+  "lb": 4,
+  "vb": 1.279,
+  "mr": "创意信息、泛亚微透、飞利信",
+  "pos": "趋势中段",
+  "days": 1,
+  "cat": "业绩窗口",
+  "s": [
+   4,
+   3,
+   5,
+   3,
    3,
    4
   ],
@@ -274,35 +694,75 @@ var SEED = [
    1.4
   ],
   "avg": 3.77,
-  "avgRaw": 3.83,
-  "gate": "pass",
+  "avgRaw": 3.67,
+  "gate": "weak",
   "ma20": true,
   "ma10": true,
-  "up3": true,
-  "gateMsg": "全部通过",
-  "upRatio": 0.5455,
-  "medPct": 0.98,
-  "hist20": -4.19,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.9076,
+  "medPct": 2.82,
+  "hist20": 5.57,
   "launchScore": 4,
   "catProxy": true
  },
  {
-  "n": "MLCC",
-  "z": 2.17,
-  "f": 21.19,
-  "zt": 1,
-  "lb": 1,
-  "vb": 1.0,
-  "mr": "昀冢科技、双星新材、厦门钨业",
-  "pos": "低位启动",
+  "n": "华为欧拉",
+  "z": 6.75,
+  "f": 8.11,
+  "zt": 2,
+  "lb": 5,
+  "vb": 4.178,
+  "mr": "创意信息、艾融软件、润和软件",
+  "pos": "趋势中段",
   "days": 1,
   "cat": "无",
   "s": [
    4,
    3,
+   4,
+   2,
+   3,
+   5
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 3.71,
+  "avgRaw": 3.5,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 1.0,
+  "medPct": 5.39,
+  "hist20": 13.26,
+  "launchScore": 5,
+  "catProxy": true
+ },
+ {
+  "n": "芯片概念",
+  "z": 2.85,
+  "f": 66.87,
+  "zt": 13,
+  "lb": 6,
+  "vb": 1.329,
+  "mr": "飞利信、燧原科技、山石网科",
+  "pos": "趋势中段",
+  "days": 1,
+  "cat": "业绩窗口",
+  "s": [
+   4,
    3,
    5,
    3,
+   5,
    2
   ],
   "s_w": [
@@ -313,314 +773,34 @@ var SEED = [
    0.8,
    1.4
   ],
-  "avg": 3.13,
-  "avgRaw": 3.33,
-  "gate": "pass",
-  "ma20": true,
-  "ma10": true,
-  "up3": true,
-  "gateMsg": "全部通过",
-  "upRatio": 0.7317,
-  "medPct": 1.18,
-  "hist20": -0.43,
-  "launchScore": 2,
-  "catProxy": true
- },
- {
-  "n": "被动元件概念",
-  "z": 0.74,
-  "f": 13.5,
-  "zt": 0,
-  "lb": 0,
-  "vb": 1.0,
-  "mr": "鸿远电子、福晶科技、宏达电子",
-  "pos": "低位启动",
-  "days": 1,
-  "cat": "无",
-  "s": [
-   4,
-   3,
-   3,
-   5,
-   3,
-   1
-  ],
-  "s_w": [
-   1.0,
-   1.2,
-   1.2,
-   0.6,
-   0.8,
-   1.4
-  ],
-  "avg": 2.9,
-  "avgRaw": 3.17,
-  "gate": "pass",
-  "ma20": true,
-  "ma10": true,
-  "up3": true,
-  "gateMsg": "全部通过",
-  "upRatio": 0.5667,
-  "medPct": 0.54,
-  "hist20": 3.3,
-  "launchScore": 1,
-  "catProxy": true
- },
- {
-  "n": "金属钴",
-  "z": 1.97,
-  "f": 2.03,
-  "zt": 0,
-  "lb": 0,
-  "vb": 1.0,
-  "mr": "寒锐钴业、腾远钴业、中钨高新",
-  "pos": "低位启动",
-  "days": 1,
-  "cat": "无",
-  "s": [
-   4,
-   2,
-   3,
-   5,
-   3,
-   1
-  ],
-  "s_w": [
-   1.0,
-   1.2,
-   1.2,
-   0.6,
-   0.8,
-   1.4
-  ],
-  "avg": 2.71,
-  "avgRaw": 3.0,
-  "gate": "pass",
-  "ma20": true,
-  "ma10": true,
-  "up3": true,
-  "gateMsg": "全部通过",
-  "upRatio": 0.7,
-  "medPct": 1.62,
-  "hist20": 2.8,
-  "launchScore": 1,
-  "catProxy": true
- },
- {
-  "n": "小金属概念",
-  "z": 1.11,
-  "f": 22.27,
-  "zt": 7,
-  "lb": 1,
-  "vb": 1.0,
-  "mr": "北方稀土、中稀有色、宁波韵升",
-  "pos": "低位启动",
-  "days": 1,
-  "cat": "无",
-  "s": [
-   4,
-   3,
-   2,
-   5,
-   3,
-   1
-  ],
-  "s_w": [
-   1.0,
-   1.2,
-   1.2,
-   0.6,
-   0.8,
-   1.4
-  ],
-  "avg": 2.71,
-  "avgRaw": 3.0,
-  "gate": "pass",
-  "ma20": true,
-  "ma10": true,
-  "up3": true,
-  "gateMsg": "全部通过",
-  "upRatio": 0.4569,
-  "medPct": -0.1,
-  "hist20": -1.95,
-  "launchScore": 1,
-  "catProxy": true
- },
- {
-  "n": "焦炭Ⅱ",
-  "z": 1.33,
-  "f": 0.11,
-  "zt": 0,
-  "lb": 0,
-  "vb": 1.0,
-  "mr": "陕西黑猫、安泰集团、美锦能源",
-  "pos": "低位启动",
-  "days": 1,
-  "cat": "事件驱动",
-  "s": [
-   4,
-   4,
-   3,
-   5,
-   5,
-   1
-  ],
-  "s_w": [
-   1.0,
-   1.2,
-   1.2,
-   0.6,
-   0.8,
-   1.4
-  ],
-  "avg": 3.35,
+  "avg": 3.58,
   "avgRaw": 3.67,
-  "gate": "ebb",
-  "ma20": false,
+  "gate": "weak",
+  "ma20": true,
   "ma10": true,
-  "up3": true,
-  "gateMsg": "跌破20日线且当日涨幅仅1.33%（弱势退潮），收复前反弹不算热点复活",
-  "upRatio": 0.6667,
-  "medPct": 0.63,
-  "hist20": -3.99,
-  "launchScore": 1,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.8944,
+  "medPct": 2.35,
+  "hist20": 7.91,
+  "launchScore": 2,
   "catProxy": true
  },
  {
-  "n": "租售同权",
-  "z": 1.35,
-  "f": 4.78,
-  "zt": 1,
+  "n": "物联网",
+  "z": 2.95,
+  "f": 64.89,
+  "zt": 19,
   "lb": 1,
-  "vb": 1.0,
-  "mr": "万  科Ａ、*ST皇庭、深物业A",
+  "vb": 1.339,
+  "mr": "天润科技、创意信息、中威电子",
   "pos": "低位启动",
   "days": 1,
   "cat": "无",
   "s": [
    4,
    3,
-   3,
    5,
-   3,
-   1
-  ],
-  "s_w": [
-   1.0,
-   1.2,
-   1.2,
-   0.6,
-   0.8,
-   1.4
-  ],
-  "avg": 2.9,
-  "avgRaw": 3.17,
-  "gate": "ebb",
-  "ma20": false,
-  "ma10": true,
-  "up3": true,
-  "gateMsg": "跌破20日线且当日涨幅仅1.35%（弱势退潮），收复前反弹不算热点复活",
-  "upRatio": 0.6087,
-  "medPct": 1.09,
-  "hist20": -6.09,
-  "launchScore": 1,
-  "catProxy": true
- },
- {
-  "n": "白酒Ⅱ",
-  "z": 1.18,
-  "f": 0.97,
-  "zt": 1,
-  "lb": 1,
-  "vb": 1.0,
-  "mr": "皇台酒业、金种子酒、古井贡酒",
-  "pos": "低位启动",
-  "days": 1,
-  "cat": "事件驱动",
-  "s": [
-   4,
-   2,
-   3,
-   5,
-   3,
-   1
-  ],
-  "s_w": [
-   1.0,
-   1.2,
-   1.2,
-   0.6,
-   0.8,
-   1.4
-  ],
-  "avg": 2.71,
-  "avgRaw": 3.0,
-  "gate": "ebb",
-  "ma20": false,
-  "ma10": true,
-  "up3": true,
-  "gateMsg": "跌破20日线且当日涨幅仅1.18%（弱势退潮），收复前反弹不算热点复活",
-  "upRatio": 0.6842,
-  "medPct": 0.43,
-  "hist20": -7.44,
-  "launchScore": 1,
-  "catProxy": true
- },
- {
-  "n": "稀缺资源",
-  "z": 0.73,
-  "f": 15.65,
-  "zt": 5,
-  "lb": 1,
-  "vb": 1.0,
-  "mr": "北矿科技、北方稀土、中稀有色",
-  "pos": "低位启动",
-  "days": 1,
-  "cat": "无",
-  "s": [
-   4,
-   3,
-   2,
-   5,
-   3,
-   1
-  ],
-  "s_w": [
-   1.0,
-   1.2,
-   1.2,
-   0.6,
-   0.8,
-   1.4
-  ],
-  "avg": 2.71,
-  "avgRaw": 3.0,
-  "gate": "ebb",
-  "ma20": false,
-  "ma10": true,
-  "up3": true,
-  "gateMsg": "跌破20日线且当日涨幅仅0.73%（弱势退潮），收复前反弹不算热点复活",
-  "upRatio": 0.5185,
-  "medPct": 0.09,
-  "hist20": -3.82,
-  "launchScore": 1,
-  "catProxy": true
- },
- {
-  "n": "油气开采Ⅱ",
-  "z": 2.03,
-  "f": -0.72,
-  "zt": 1,
-  "lb": 1,
-  "vb": 1.0,
-  "mr": "ST洲际、海南矿业、蓝焰控股",
-  "pos": "低位启动",
-  "days": 1,
-  "cat": "无",
-  "s": [
-   4,
-   0,
-   null,
    5,
    3,
    2
@@ -633,20 +813,61 @@ var SEED = [
    0.8,
    1.4
   ],
-  "avg": 2.44,
-  "avgRaw": 2.8,
-  "gate": "ebb",
-  "ma20": false,
+  "avg": 3.52,
+  "avgRaw": 3.67,
+  "gate": "weak",
+  "ma20": true,
   "ma10": true,
-  "up3": true,
-  "gateMsg": "跌破20日线且当日涨幅仅2.03%（弱势退潮），收复前反弹不算热点复活",
-  "upRatio": 0.5,
-  "medPct": 0.2,
-  "hist20": -12.76,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.8658,
+  "medPct": 2.33,
+  "hist20": 2.67,
   "launchScore": 2,
+  "catProxy": true
+ },
+ {
+  "n": "央国企改革",
+  "z": 0.71,
+  "f": 78.72,
+  "zt": 23,
+  "lb": 5,
+  "vb": 1.132,
+  "mr": "华丰科技、航宇微、有研粉材",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   2,
+   5,
+   3,
+   1
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 2.71,
+  "avgRaw": 3.0,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.5472,
+  "medPct": 0.25,
+  "hist20": -1.89,
+  "launchScore": 1,
   "catProxy": true
  }
 ];
+
 var TRACK = [
  {
   "dSel": "2026-10-14",
@@ -2206,15 +2427,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 3.62,
   "dStart": "2026-11-18",
-  "dEnd": "2026-12-01",
-  "r10": 1.79,
-  "ex10": 1.55,
+  "dEnd": "2026-12-02",
+  "r10": 5.91,
+  "ex10": 5.54,
   "mdd": -11.99,
   "ma20": true,
-  "verdict": "跟踪中(第9/10日)",
-  "bench": 0.2434,
-  "done": false,
-  "dayN": 9
+  "verdict": "命中(强)",
+  "bench": 0.3696,
+  "done": true,
+  "dayN": 10
  },
  {
   "dSel": "2026-11-18",
@@ -2222,15 +2443,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 3.5,
   "dStart": "2026-11-18",
-  "dEnd": "2026-12-01",
-  "r10": -1.46,
-  "ex10": -1.7,
+  "dEnd": "2026-12-02",
+  "r10": 2.66,
+  "ex10": 2.29,
   "mdd": -10.7,
   "ma20": true,
-  "verdict": "跟踪中(第9/10日)",
-  "bench": 0.2434,
-  "done": false,
-  "dayN": 9
+  "verdict": "命中(弱)",
+  "bench": 0.3696,
+  "done": true,
+  "dayN": 10
  },
  {
   "dSel": "2026-11-23",
@@ -2238,15 +2459,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 6.92,
   "dStart": "2026-11-23",
-  "dEnd": "2026-12-01",
-  "r10": 5.38,
-  "ex10": 4.28,
+  "dEnd": "2026-12-02",
+  "r10": 7.69,
+  "ex10": 6.53,
   "mdd": -4.75,
-  "ma20": false,
-  "verdict": "跟踪中(第6/10日)",
-  "bench": 1.1015,
+  "ma20": true,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.1591,
   "done": false,
-  "dayN": 6
+  "dayN": 7
  },
  {
   "dSel": "2026-11-23",
@@ -2254,15 +2475,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 7.63,
   "dStart": "2026-11-23",
-  "dEnd": "2026-12-01",
-  "r10": 1.25,
-  "ex10": 0.15,
+  "dEnd": "2026-12-02",
+  "r10": 2.17,
+  "ex10": 1.01,
   "mdd": -6.85,
   "ma20": false,
-  "verdict": "跟踪中(第6/10日)",
-  "bench": 1.1015,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.1591,
   "done": false,
-  "dayN": 6
+  "dayN": 7
  },
  {
   "dSel": "2026-11-23",
@@ -2270,15 +2491,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 6.83,
   "dStart": "2026-11-23",
-  "dEnd": "2026-12-01",
-  "r10": 3.18,
-  "ex10": 2.08,
+  "dEnd": "2026-12-02",
+  "r10": 4.75,
+  "ex10": 3.59,
   "mdd": -5.75,
   "ma20": false,
-  "verdict": "跟踪中(第6/10日)",
-  "bench": 1.1015,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.1591,
   "done": false,
-  "dayN": 6
+  "dayN": 7
  },
  {
   "dSel": "2026-11-23",
@@ -2286,15 +2507,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 4.79,
   "dStart": "2026-11-23",
-  "dEnd": "2026-12-01",
-  "r10": 8.89,
-  "ex10": 7.79,
+  "dEnd": "2026-12-02",
+  "r10": 10.66,
+  "ex10": 9.5,
   "mdd": -5.73,
   "ma20": true,
-  "verdict": "跟踪中(第6/10日)",
-  "bench": 1.1015,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.1591,
   "done": false,
-  "dayN": 6
+  "dayN": 7
  },
  {
   "dSel": "2026-11-23",
@@ -2302,15 +2523,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 7.88,
   "dStart": "2026-11-23",
-  "dEnd": "2026-12-01",
-  "r10": 12.27,
-  "ex10": 11.17,
+  "dEnd": "2026-12-02",
+  "r10": 13.38,
+  "ex10": 12.22,
   "mdd": -8.55,
   "ma20": true,
-  "verdict": "跟踪中(第6/10日)",
-  "bench": 1.1015,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.1591,
   "done": false,
-  "dayN": 6
+  "dayN": 7
  },
  {
   "dSel": "2026-11-23",
@@ -2318,15 +2539,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 7.83,
   "dStart": "2026-11-23",
-  "dEnd": "2026-12-01",
-  "r10": 10.07,
-  "ex10": 8.97,
+  "dEnd": "2026-12-02",
+  "r10": 12.48,
+  "ex10": 11.32,
   "mdd": -6.81,
   "ma20": true,
-  "verdict": "跟踪中(第6/10日)",
-  "bench": 1.1015,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.1591,
   "done": false,
-  "dayN": 6
+  "dayN": 7
  },
  {
   "dSel": "2026-11-23",
@@ -2334,15 +2555,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 6.72,
   "dStart": "2026-11-23",
-  "dEnd": "2026-12-01",
-  "r10": 9.57,
-  "ex10": 8.47,
+  "dEnd": "2026-12-02",
+  "r10": 11.58,
+  "ex10": 10.42,
   "mdd": -7.27,
   "ma20": true,
-  "verdict": "跟踪中(第6/10日)",
-  "bench": 1.1015,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.1591,
   "done": false,
-  "dayN": 6
+  "dayN": 7
  },
  {
   "dSel": "2026-11-23",
@@ -2350,15 +2571,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 6.68,
   "dStart": "2026-11-23",
-  "dEnd": "2026-12-01",
-  "r10": 10.85,
-  "ex10": 9.75,
+  "dEnd": "2026-12-02",
+  "r10": 12.09,
+  "ex10": 10.93,
   "mdd": -6.99,
   "ma20": true,
-  "verdict": "跟踪中(第6/10日)",
-  "bench": 1.1015,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.1591,
   "done": false,
-  "dayN": 6
+  "dayN": 7
  },
  {
   "dSel": "2026-11-23",
@@ -2366,15 +2587,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 6.56,
   "dStart": "2026-11-23",
-  "dEnd": "2026-12-01",
-  "r10": 8.44,
-  "ex10": 7.34,
+  "dEnd": "2026-12-02",
+  "r10": 10.64,
+  "ex10": 9.48,
   "mdd": -7.29,
   "ma20": true,
-  "verdict": "跟踪中(第6/10日)",
-  "bench": 1.1015,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.1591,
   "done": false,
-  "dayN": 6
+  "dayN": 7
  },
  {
   "dSel": "2026-11-23",
@@ -2382,15 +2603,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 6.26,
   "dStart": "2026-11-23",
-  "dEnd": "2026-12-01",
-  "r10": 4.94,
-  "ex10": 3.84,
+  "dEnd": "2026-12-02",
+  "r10": 5.87,
+  "ex10": 4.71,
   "mdd": -6.91,
   "ma20": false,
-  "verdict": "跟踪中(第6/10日)",
-  "bench": 1.1015,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.1591,
   "done": false,
-  "dayN": 6
+  "dayN": 7
  },
  {
   "dSel": "2026-11-23",
@@ -2398,15 +2619,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 3.91,
   "dStart": "2026-11-23",
-  "dEnd": "2026-12-01",
-  "r10": 11.43,
-  "ex10": 10.33,
+  "dEnd": "2026-12-02",
+  "r10": 15.05,
+  "ex10": 13.89,
   "mdd": -5.14,
   "ma20": true,
-  "verdict": "跟踪中(第6/10日)",
-  "bench": 1.1015,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.1591,
   "done": false,
-  "dayN": 6
+  "dayN": 7
  },
  {
   "dSel": "2026-11-23",
@@ -2414,15 +2635,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 3.75,
   "dStart": "2026-11-23",
-  "dEnd": "2026-12-01",
-  "r10": 10.6,
-  "ex10": 9.5,
+  "dEnd": "2026-12-02",
+  "r10": 14.2,
+  "ex10": 13.04,
   "mdd": -5.08,
   "ma20": true,
-  "verdict": "跟踪中(第6/10日)",
-  "bench": 1.1015,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.1591,
   "done": false,
-  "dayN": 6
+  "dayN": 7
  },
  {
   "dSel": "2026-11-23",
@@ -2430,15 +2651,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 4.35,
   "dStart": "2026-11-23",
-  "dEnd": "2026-12-01",
-  "r10": 9.8,
-  "ex10": 8.7,
+  "dEnd": "2026-12-02",
+  "r10": 12.26,
+  "ex10": 11.1,
   "mdd": -5.61,
   "ma20": true,
-  "verdict": "跟踪中(第6/10日)",
-  "bench": 1.1015,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.1591,
   "done": false,
-  "dayN": 6
+  "dayN": 7
  },
  {
   "dSel": "2026-11-23",
@@ -2446,15 +2667,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 4.49,
   "dStart": "2026-11-23",
-  "dEnd": "2026-12-01",
-  "r10": 15.05,
-  "ex10": 13.95,
+  "dEnd": "2026-12-02",
+  "r10": 19.43,
+  "ex10": 18.27,
   "mdd": -5.1,
   "ma20": true,
-  "verdict": "跟踪中(第6/10日)",
-  "bench": 1.1015,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.1591,
   "done": false,
-  "dayN": 6
+  "dayN": 7
  },
  {
   "dSel": "2026-11-23",
@@ -2462,15 +2683,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 6.2,
   "dStart": "2026-11-23",
-  "dEnd": "2026-12-01",
-  "r10": 12.24,
-  "ex10": 11.14,
+  "dEnd": "2026-12-02",
+  "r10": 13.71,
+  "ex10": 12.55,
   "mdd": -6.89,
   "ma20": true,
-  "verdict": "跟踪中(第6/10日)",
-  "bench": 1.1015,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.1591,
   "done": false,
-  "dayN": 6
+  "dayN": 7
  },
  {
   "dSel": "2026-11-24",
@@ -2478,15 +2699,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 3.04,
   "dStart": "2026-11-24",
-  "dEnd": "2026-12-01",
-  "r10": 1.73,
-  "ex10": 0.38,
+  "dEnd": "2026-12-02",
+  "r10": 2.77,
+  "ex10": 1.39,
   "mdd": -4.97,
   "ma20": false,
-  "verdict": "跟踪中(第5/10日)",
-  "bench": 1.3454,
+  "verdict": "跟踪中(第6/10日)",
+  "bench": 1.3719,
   "done": false,
-  "dayN": 5
+  "dayN": 6
  },
  {
   "dSel": "2026-11-26",
@@ -2494,15 +2715,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 3.66,
   "dStart": "2026-11-26",
-  "dEnd": "2026-12-01",
-  "r10": 16.38,
-  "ex10": 12.89,
+  "dEnd": "2026-12-02",
+  "r10": 20.5,
+  "ex10": 17.5,
   "mdd": -1.09,
   "ma20": true,
-  "verdict": "跟踪中(第3/10日)",
-  "bench": 3.4882,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 2.9923,
   "done": false,
-  "dayN": 3
+  "dayN": 4
  },
  {
   "dSel": "2026-11-26",
@@ -2510,15 +2731,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 5.26,
   "dStart": "2026-11-26",
-  "dEnd": "2026-12-01",
-  "r10": -3.26,
-  "ex10": -6.75,
+  "dEnd": "2026-12-02",
+  "r10": -1.42,
+  "ex10": -4.41,
   "mdd": -4.7,
   "ma20": true,
-  "verdict": "跟踪中(第3/10日)",
-  "bench": 3.4882,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 2.9923,
   "done": false,
-  "dayN": 3
+  "dayN": 4
  },
  {
   "dSel": "2026-11-26",
@@ -2526,15 +2747,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 4.94,
   "dStart": "2026-11-26",
-  "dEnd": "2026-12-01",
-  "r10": 7.19,
-  "ex10": 3.7,
-  "mdd": -1.0,
+  "dEnd": "2026-12-02",
+  "r10": 6.87,
+  "ex10": 3.87,
+  "mdd": -1.3,
   "ma20": false,
-  "verdict": "跟踪中(第3/10日)",
-  "bench": 3.4882,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 2.9923,
   "done": false,
-  "dayN": 3
+  "dayN": 4
  },
  {
   "dSel": "2026-11-27",
@@ -2542,15 +2763,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 9.85,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 5.67,
-  "ex10": 4.0,
+  "dEnd": "2026-12-02",
+  "r10": 9.1,
+  "ex10": 7.49,
   "mdd": -1.62,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2558,15 +2779,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 11.21,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 6.07,
-  "ex10": 4.41,
+  "dEnd": "2026-12-02",
+  "r10": 9.09,
+  "ex10": 7.48,
   "mdd": -1.74,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2574,15 +2795,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 15.44,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 8.37,
-  "ex10": 6.71,
+  "dEnd": "2026-12-02",
+  "r10": 11.68,
+  "ex10": 10.07,
   "mdd": -1.81,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2590,15 +2811,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 15.43,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 11.54,
-  "ex10": 9.87,
+  "dEnd": "2026-12-02",
+  "r10": 19.07,
+  "ex10": 17.46,
   "mdd": -1.88,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2606,15 +2827,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 15.0,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 5.06,
-  "ex10": 3.4,
+  "dEnd": "2026-12-02",
+  "r10": 8.16,
+  "ex10": 6.55,
   "mdd": -2.36,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2622,15 +2843,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 14.76,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 8.79,
-  "ex10": 7.12,
+  "dEnd": "2026-12-02",
+  "r10": 12.1,
+  "ex10": 10.49,
   "mdd": -1.76,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2638,15 +2859,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 14.74,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 6.18,
-  "ex10": 4.52,
+  "dEnd": "2026-12-02",
+  "r10": 7.83,
+  "ex10": 6.22,
   "mdd": -0.81,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2654,15 +2875,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 14.32,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 5.68,
-  "ex10": 4.02,
+  "dEnd": "2026-12-02",
+  "r10": 7.75,
+  "ex10": 6.14,
   "mdd": -2.0,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2670,15 +2891,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 14.03,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 6.6,
-  "ex10": 4.94,
+  "dEnd": "2026-12-02",
+  "r10": 10.23,
+  "ex10": 8.62,
   "mdd": -2.06,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2686,15 +2907,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 13.55,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 6.82,
-  "ex10": 5.16,
+  "dEnd": "2026-12-02",
+  "r10": 9.95,
+  "ex10": 8.34,
   "mdd": -1.92,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2702,15 +2923,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 13.21,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 2.84,
-  "ex10": 1.18,
+  "dEnd": "2026-12-02",
+  "r10": 6.16,
+  "ex10": 4.55,
   "mdd": -2.77,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2718,15 +2939,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 12.7,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 9.0,
-  "ex10": 7.34,
+  "dEnd": "2026-12-02",
+  "r10": 16.46,
+  "ex10": 14.85,
   "mdd": -1.66,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2734,15 +2955,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 10.52,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 5.42,
-  "ex10": 3.76,
+  "dEnd": "2026-12-02",
+  "r10": 8.84,
+  "ex10": 7.24,
   "mdd": -1.69,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2750,15 +2971,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 10.06,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 4.77,
-  "ex10": 3.11,
+  "dEnd": "2026-12-02",
+  "r10": 8.18,
+  "ex10": 6.57,
   "mdd": -1.64,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2766,15 +2987,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 12.03,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 6.86,
-  "ex10": 5.19,
+  "dEnd": "2026-12-02",
+  "r10": 9.55,
+  "ex10": 7.94,
   "mdd": -1.56,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2782,15 +3003,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 12.21,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 4.94,
-  "ex10": 3.27,
+  "dEnd": "2026-12-02",
+  "r10": 7.52,
+  "ex10": 5.91,
   "mdd": -2.44,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-27",
@@ -2798,15 +3019,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 12.09,
   "dStart": "2026-11-27",
-  "dEnd": "2026-12-01",
-  "r10": 4.9,
-  "ex10": 3.24,
+  "dEnd": "2026-12-02",
+  "r10": 8.77,
+  "ex10": 7.16,
   "mdd": -2.32,
   "ma20": true,
-  "verdict": "跟踪中(第2/10日)",
-  "bench": 1.6618,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 1.6094,
   "done": false,
-  "dayN": 2
+  "dayN": 3
  },
  {
   "dSel": "2026-11-30",
@@ -2814,15 +3035,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 6.33,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -3.63,
-  "ex10": -2.42,
+  "dEnd": "2026-12-02",
+  "r10": -2.17,
+  "ex10": -2.31,
   "mdd": -3.63,
   "ma20": false,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -2830,15 +3051,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 7.6,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -2.36,
-  "ex10": -1.15,
+  "dEnd": "2026-12-02",
+  "r10": 0.52,
+  "ex10": 0.37,
   "mdd": -2.36,
   "ma20": true,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -2846,15 +3067,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 6.22,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -2.27,
-  "ex10": -1.06,
+  "dEnd": "2026-12-02",
+  "r10": -0.0,
+  "ex10": -0.15,
   "mdd": -2.27,
   "ma20": true,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -2862,15 +3083,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 10.84,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -1.66,
-  "ex10": -0.45,
+  "dEnd": "2026-12-02",
+  "r10": 5.07,
+  "ex10": 4.92,
   "mdd": -1.66,
   "ma20": true,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -2878,15 +3099,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 6.45,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -4.34,
-  "ex10": -3.13,
+  "dEnd": "2026-12-02",
+  "r10": -3.47,
+  "ex10": -3.62,
   "mdd": -4.34,
   "ma20": false,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -2894,15 +3115,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 6.42,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -1.62,
-  "ex10": -0.41,
+  "dEnd": "2026-12-02",
+  "r10": 0.28,
+  "ex10": 0.13,
   "mdd": -1.62,
   "ma20": true,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -2910,15 +3131,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 7.37,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -2.64,
-  "ex10": -1.43,
+  "dEnd": "2026-12-02",
+  "r10": -0.66,
+  "ex10": -0.81,
   "mdd": -2.64,
   "ma20": true,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -2926,15 +3147,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 11.49,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -1.65,
-  "ex10": -0.44,
+  "dEnd": "2026-12-02",
+  "r10": 2.35,
+  "ex10": 2.21,
   "mdd": -1.65,
   "ma20": true,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -2942,15 +3163,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 11.43,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -1.87,
-  "ex10": -0.66,
+  "dEnd": "2026-12-02",
+  "r10": -0.9,
+  "ex10": -1.05,
   "mdd": -1.87,
   "ma20": true,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -2958,15 +3179,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 10.79,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -1.77,
-  "ex10": -0.56,
+  "dEnd": "2026-12-02",
+  "r10": 2.93,
+  "ex10": 2.78,
   "mdd": -1.77,
   "ma20": true,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -2974,15 +3195,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 10.01,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -2.71,
-  "ex10": -1.5,
+  "dEnd": "2026-12-02",
+  "r10": -1.62,
+  "ex10": -1.77,
   "mdd": -2.71,
   "ma20": true,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -2990,15 +3211,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 13.67,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -1.88,
-  "ex10": -0.67,
+  "dEnd": "2026-12-02",
+  "r10": 4.74,
+  "ex10": 4.6,
   "mdd": -1.88,
   "ma20": true,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -3006,15 +3227,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 10.73,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -1.76,
-  "ex10": -0.55,
+  "dEnd": "2026-12-02",
+  "r10": 1.24,
+  "ex10": 1.09,
   "mdd": -1.76,
   "ma20": true,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -3022,15 +3243,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 10.36,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -1.81,
-  "ex10": -0.6,
+  "dEnd": "2026-12-02",
+  "r10": 1.19,
+  "ex10": 1.05,
   "mdd": -1.81,
   "ma20": true,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -3038,15 +3259,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 4.77,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -1.42,
-  "ex10": -0.21,
+  "dEnd": "2026-12-02",
+  "r10": -0.67,
+  "ex10": -0.82,
   "mdd": -1.42,
   "ma20": false,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -3054,15 +3275,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 6.38,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -2.38,
-  "ex10": -1.17,
+  "dEnd": "2026-12-02",
+  "r10": -0.42,
+  "ex10": -0.57,
   "mdd": -2.38,
   "ma20": false,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -3070,15 +3291,15 @@ var TRACK = [
   "v0": "真主线",
   "z0": 10.96,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -0.94,
-  "ex10": 0.27,
+  "dEnd": "2026-12-02",
+  "r10": 0.23,
+  "ex10": 0.08,
   "mdd": -0.94,
   "ma20": true,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-11-30",
@@ -3086,15 +3307,15 @@ var TRACK = [
   "v0": "真热点",
   "z0": 10.56,
   "dStart": "2026-11-30",
-  "dEnd": "2026-12-01",
-  "r10": -1.73,
-  "ex10": -0.52,
+  "dEnd": "2026-12-02",
+  "r10": -0.44,
+  "ex10": -0.59,
   "mdd": -1.73,
   "ma20": true,
-  "verdict": "跟踪中(第1/10日)",
-  "bench": -1.2095,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 0.1476,
   "done": false,
-  "dayN": 1
+  "dayN": 2
  },
  {
   "dSel": "2026-12-01",
@@ -3102,13 +3323,13 @@ var TRACK = [
   "v0": "真主线",
   "z0": 3.49,
   "dStart": "2026-12-01",
-  "dEnd": "2026-12-01",
-  "r10": 0.0,
-  "ex10": null,
-  "mdd": 0.0,
+  "dEnd": "2026-12-02",
+  "r10": -1.18,
+  "ex10": -2.68,
+  "mdd": -1.18,
   "ma20": true,
   "verdict": "跟踪中(第1/10日)",
-  "bench": null,
+  "bench": 1.5047,
   "done": false,
   "dayN": 1
  },
@@ -3118,13 +3339,13 @@ var TRACK = [
   "v0": "真主线",
   "z0": 3.12,
   "dStart": "2026-12-01",
-  "dEnd": "2026-12-01",
-  "r10": 0.0,
-  "ex10": null,
-  "mdd": 0.0,
+  "dEnd": "2026-12-02",
+  "r10": -0.16,
+  "ex10": -1.66,
+  "mdd": -0.16,
   "ma20": true,
   "verdict": "跟踪中(第1/10日)",
-  "bench": null,
+  "bench": 1.5047,
   "done": false,
   "dayN": 1
  },
@@ -3134,13 +3355,13 @@ var TRACK = [
   "v0": "真主线",
   "z0": 6.6,
   "dStart": "2026-12-01",
-  "dEnd": "2026-12-01",
-  "r10": 0.0,
-  "ex10": null,
-  "mdd": 0.0,
+  "dEnd": "2026-12-02",
+  "r10": -0.41,
+  "ex10": -1.91,
+  "mdd": -0.41,
   "ma20": true,
   "verdict": "跟踪中(第1/10日)",
-  "bench": null,
+  "bench": 1.5047,
   "done": false,
   "dayN": 1
  },
@@ -3150,17 +3371,258 @@ var TRACK = [
   "v0": "真热点",
   "z0": 3.7,
   "dStart": "2026-12-01",
-  "dEnd": "2026-12-01",
+  "dEnd": "2026-12-02",
+  "r10": 0.76,
+  "ex10": -0.74,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 1.5047,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "华为概念",
+  "v0": "真热点",
+  "z0": 3.25,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-02",
   "r10": 0.0,
   "ex10": null,
   "mdd": 0.0,
   "ma20": true,
-  "verdict": "跟踪中(第1/10日)",
+  "verdict": "跟踪中(第0/10日)",
   "bench": null,
   "done": false,
-  "dayN": 1
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "VPN",
+  "v0": "真热点",
+  "z0": 6.8,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-02",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "IPv6",
+  "v0": "真热点",
+  "z0": 6.74,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-02",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "华为鲲鹏",
+  "v0": "真热点",
+  "z0": 5.63,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-02",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "数据安全",
+  "v0": "真热点",
+  "z0": 5.4,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-02",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "网络安全",
+  "v0": "真热点",
+  "z0": 5.07,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-02",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "华为昇腾",
+  "v0": "真热点",
+  "z0": 6.84,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-02",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "时空大数据",
+  "v0": "真热点",
+  "z0": 6.1,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-02",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "数字水印",
+  "v0": "真热点",
+  "z0": 5.0,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-02",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "航天装备Ⅱ",
+  "v0": "真主线",
+  "z0": 3.83,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-02",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": false,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "MLOps概念",
+  "v0": "真热点",
+  "z0": 5.93,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-02",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "通信技术",
+  "v0": "真热点",
+  "z0": 3.25,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-02",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "华为欧拉",
+  "v0": "真热点",
+  "z0": 6.75,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-02",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "芯片概念",
+  "v0": "真热点",
+  "z0": 2.85,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-02",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "物联网",
+  "v0": "真热点",
+  "z0": 2.95,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-02",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
  }
 ];
+
 function wavg(d){
   var s=d.s, w=d.s_w||W, num=0, den=0;
   for(var i=0;i<s.length;i++){ if(s[i]!==null&&s[i]!==undefined){ num+=s[i]*w[i]; den+=w[i]; } }
@@ -3291,10 +3753,23 @@ function exportJSON(){
   var blob=new Blob([payload],{type:"application/json;charset=utf-8"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
-  a.download="sector-rotation-data_2026-11-27.json";
+  a.download="sector-rotation-data_2026-12-02.json";
   document.body.appendChild(a);a.click();document.body.removeChild(a);
 }
 render();
+/* 防御性修复：render() 中的 KPI 赋值若目标元素缺失会抛异常中断整个渲染
+   （历史缺陷：id 缺失导致 ebb 卡片区与 10 日跟踪表不渲染）。此处加空值保护。 */
 function setKpi(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
-function exportJSON(){var p=JSON.stringify({sectors:SEED,track:TRACK},null,1);var b=new Blob([p],{type:"application/json;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sector-rotation-data_2026-12-01.json";document.body.appendChild(a);a.click();document.body.removeChild(a);}
-</script></div></body></html>
+/* 防御性修复：renderTrack() 原先从未被调用，导致 10 日跟踪表恒为空。
+   现于 render() 末尾统一调用，并在筛选切换时同步刷新。 */
+function exportJSON(){
+  var payload=JSON.stringify({sectors:SEED,track:TRACK},null,1);
+  var blob=new Blob([payload],{type:"application/json;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="sector-rotation-data_2026-12-02.json";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+</script>
+</body>
+</html>
