@@ -1,0 +1,3808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>板块轮动与主线确定每日报告 · 2026-12-03（周三 · 交易日 · 评分标准 v2）</title>
+<!--
+  ============================================================================
+  板块轮动与主线确定每日报告 · HTML 版式 v2（2026-10-29 实盘回溯修订）
+  ----------------------------------------------------------------------------
+  本模板为【标准化版式】，自动化任务（v5）与人工补录均须遵循以下四点：
+    ① rebound 超跌强反弹徽章（破 20 日线但当日涨幅 z>3% → 优先入选，不再一票否决）
+    ② 六维评分（时间/资金/广度/位置/催化/启动），权重 1.0/1.2/1.2/0.6/0.8/1.4
+    ③ 启动强度列（第 6 维，由当日涨幅 z 映射：>5%→5 / 3~5%→4 / 2~3%→2 / 0~2%→1 / ≤0→0）
+    ④ 10 日指数跟踪区块（TRACK 数组，逐期核销入选板块的 10 日累计/超额/回撤/MA20/判定）
+  另：MA20 不可算（如新上市板块历史不足 20 根）必须 gate="unknown" 就低判定，
+      不得把「不可算」写成「低于 MA20」。2026-11-05 已修正该缺陷。
+  旧版（v1）仅有五维、无 rebound 徽章、无启动强度列、无 10 日跟踪区块，请勿混用。
+  数据字段、JSON Schema、权重与阈值以 references/scoring_v2.md 为准。
+  ============================================================================
+-->
+<style>
+:root{--bg:#f6f7fb;--card:#ffffff;--ink:#1e293b;--sub:#64748b;--line:#e2e8f0;--red:#dc2626;--grn:#059669;--org:#ea580c;--blue:#2563eb;--ind:#4f46e5;--gold:#d97706;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft YaHei","PingFang SC",sans-serif;}
+body{background:var(--bg);color:var(--ink);padding:16px;}
+.wrap{max-width:1180px;margin:0 auto;}
+.header{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;border-radius:14px;padding:22px 26px;margin-bottom:14px;}
+.header h1{font-size:22px;margin-bottom:8px;}
+.header .meta{font-size:13px;opacity:.92;display:flex;flex-wrap:wrap;gap:14px;}
+.banner{border-radius:10px;padding:12px 16px;font-size:13.5px;line-height:1.7;margin-bottom:14px;}
+.banner.closed{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;}
+.banner.zeromain{background:#fef2f2;border:1px solid #fca5a5;color:#7f1d1d;}
+.banner.holiday{background:#eff6ff;border:1px solid #93c5fd;color:#1e40af;}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px;}
+.kpi{background:var(--card);border-radius:10px;padding:14px 12px;border:1px solid var(--line);text-align:center;}
+.kpi .v{font-size:24px;font-weight:700;color:var(--ind);}
+.kpi .v.r{color:var(--red);}.kpi .v.g{color:var(--grn);}.kpi .v.o{color:var(--org);}.kpi .v.p{color:#6d28d9;}
+.kpi .l{font-size:12px;color:var(--sub);margin-top:4px;}
+.card{background:var(--card);border-radius:12px;border:1px solid var(--line);padding:18px 20px;margin-bottom:14px;}
+.card h2{font-size:16px;margin-bottom:12px;color:#1e3a8a;}
+.card h2 .tag{font-size:11px;color:#fff;background:#3b82f6;border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:2px;}
+.verify{border-left:4px solid #a855f7;}
+.idxline{font-size:13px;color:var(--sub);line-height:2;}
+.idxline b{color:var(--ink);font-size:14px;}
+.up{color:var(--red);font-weight:600;}.dn{color:var(--grn);font-weight:600;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{background:#f1f5f9;color:#334155;padding:9px 6px;text-align:center;border-bottom:2px solid var(--line);white-space:nowrap;}
+td{padding:9px 6px;text-align:center;border-bottom:1px solid #f1f5f9;white-space:nowrap;}
+tr:hover td{background:#f8fafc;}
+.score{display:inline-flex;gap:2px;vertical-align:middle;}
+.score i{width:9px;height:12px;border-radius:2px;background:#e2e8f0;display:inline-block;}
+.score i.on{background:#3b82f6;}
+.score.w6 i.on{background:#6d28d9;}
+.avg{font-weight:700;font-size:14px;}
+.tagline{border-radius:20px;padding:2px 10px;font-size:11.5px;font-weight:600;display:inline-block;}
+.tagline.main{background:#fee2e2;color:#b91c1c;}
+.tagline.watch{background:#fef3c7;color:#b45309;}
+.tagline.rot{background:#dcfce7;color:#15803d;}
+.tagline.ebb{background:#991b1b;color:#fff;}
+.tagline.cold{background:#e2e8f0;color:#475569;}
+.tagline.rebound{background:#ede9fe;color:#6d28d9;}
+.gateok{color:#059669;font-weight:700;}
+.gatebad{color:#dc2626;font-weight:700;}
+.gate-rebound{color:#6d28d9;font-weight:700;}
+.gate-pass{color:#059669;font-weight:700;}
+.gate-weak{color:#d97706;font-weight:700;}
+.gate-ebb{color:#dc2626;font-weight:700;}
+.gate-cold{color:#475569;font-weight:700;}
+td.rebound-cell{background:#f5f3ff;}
+tr.rebound-row td:first-child{box-shadow:inset 4px 0 0 #6d28d9;}
+.ebbcard{background:#fef2f2;border:1px solid #fca5a5;border-left:4px solid #dc2626;border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.9;margin-bottom:10px;color:#7f1d1d;}
+.ebbcard b{color:#991b1b;}
+.note{font-size:12.5px;color:var(--sub);line-height:1.9;}
+.ladder{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
+.ladder .chip{background:#f1f5f9;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12.5px;}
+.ladder .chip b{color:#1e3a8a;}
+select{padding:6px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;margin-bottom:12px;background:#fff;}
+.btn{display:inline-block;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:13px;cursor:pointer;margin-top:4px;}
+.btn:hover{background:#1d4ed8;}
+.foot{font-size:12px;color:var(--sub);text-align:center;padding:14px 0;line-height:1.8;}
+.warn{background:#fffbeb;border:1px solid #fcd34d;color:#92400e;border-radius:10px;padding:12px 16px;font-size:13px;line-height:1.8;margin-bottom:14px;}
+.track th{background:#faf5ff;color:#5b21b6;}
+.track td.t-hit{color:#059669;font-weight:700;}
+.track td.t-weak{color:#2563eb;font-weight:700;}
+.track td.t-pend{color:#94a3b8;}
+.track td.t-up{color:var(--red);}.track td.t-dn{color:var(--grn);}
+.narr{display:flex;gap:12px;margin:10px 0;padding:10px 12px;background:#f8fafc;border-radius:8px;}
+.narr .nn{flex:0 0 28px;font-weight:800;color:#1e3a8a;font-size:15px;}
+.narr .nb .nt{font-weight:700;color:#0f172a;margin-bottom:4px;font-size:13.5px;}
+.narr .nb .nx{font-size:13px;color:#334155;line-height:1.85;}
+.obscard{display:flex;gap:12px;margin:10px 0;padding:12px 14px;background:#f8fafc;border-left:4px solid #3b82f6;border-radius:8px;}
+.obscard .obnum{flex:0 0 26px;font-weight:800;color:#1e3a8a;font-size:15px;}
+.obscard .obtitle{font-weight:700;color:#0f172a;margin-bottom:4px;font-size:13.5px;}
+.obscard .obtxt{font-size:13px;color:#334155;line-height:1.85;}
+.ph{color:#94a3b8;font-style:italic;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <h1>📊 板块轮动与主线确定每日报告</h1>
+    <div class="meta">
+      <span>📅 报告日期：2026-12-03（周三 · 交易日）</span>
+      <span>🕐 数据口径：push2/push2his 全系 RemoteDisconnected → 备用链路：datacenter CHANGE_RATE 反推板块收盘 / 新浪 Market_Center 算广度与近似涨停 / 腾讯 gtimg 指数快照；概念资金取当日 433 行，隔日不可回补记 None</span>
+      <span>🤖 自动化生成 · 仅供参考，不构成投资建议</span>
+    </div>
+  </div>
+
+<div class="banner">
+    <span>📅 报告日期：2026-12-03（周四 · 交易日） · <b>交易日 · 收盘口径 · 全量重算 + 上期核销 + 口径抽查 + 备用链路</b></span>
+    <span>🕐 数据口径：<b>2026-12-03 收盘</b> · push2his 单请求探测即 RemoteDisconnected → 备用链路：datacenter CHANGE_RATE × 12-02 收盘反推板块收盘（561/561、零偏差）/ 新浪 Market_Center 算广度与近似涨停 / 腾讯 gtimg 指数快照；概念资金取当日 433 行，隔日不可回补记 None。</span>
+    <span>🟩 状态：<b>1 真主线 / 11 真热点 / 0 待验证 / 0 退潮观察 / 0 未入围</b> · 全市场 3533 涨 / 1866 跌（中位 +0.55%）· 近似涨停 92 家 · 收复 MA20 410/561（73.1%）。</span>
+</div>
+
+<div class="kpis">
+    <div class="kpi"><div class="v p" id="kpiMain">—</div><div class="l">真主线（含超跌强反弹）</div></div>
+    <div class="kpi"><div class="v " id="kpiWatch">—</div><div class="l">真热点</div></div>
+    <div class="kpi"><div class="v r" id="kpiRot">—</div><div class="l">待验证</div></div>
+    <div class="kpi"><div class="v o" id="kpiEbb">—</div><div class="l">退潮观察（ebb）</div></div>
+    <div class="kpi"><div class="v " id="kpiCold">—</div><div class="l">未入围（cold）</div></div>
+    <div class="kpi"><div class="v " id="kpiReb">—</div><div class="l">超跌强反弹（rebound 优先入选）</div></div>
+    <div class="kpi"><div class="v g">3533</div><div class="l">上涨家数（全市场 5580 只）<br><span style="font-size:11px;color:#94a3b8;">跌 1866 / 平 181</span></div></div>
+    <div class="kpi"><div class="v ">73.1%</div><div class="l">收复 20 日线板块占比（反转阈值 30%）<br><span style="font-size:11px;color:#94a3b8;">410/561 · 上期 62.7%</span></div></div>
+    <div class="kpi"><div class="v o">88</div><div class="l">涨停家数（上期 85）<br><span style="font-size:11px;color:#94a3b8;">跌停 15（上期 0）</span></div></div>
+  </div>
+
+  <!-- ============ 候选主线六维打分（v2：六维 + 启动强度 + rebound 徽章） ============ -->
+  <div class="card">
+    <h2>🎯 候选主线六维加权打分<span class="tag">2026-12-03 收盘 · v2 六维权重 1.0/1.2/1.2/0.6/0.8/1.4 · 均分降序 · 硬门槛优先于均分</span></h2>
+    <select id="filterSel" onchange="render()">
+      <option value="all">全部候选板块</option>
+      <option value="main">仅真主线（pass≥4.0 / rebound≥3.5 且过硬门槛）</option>
+      <option value="watch">仅真热点（pass≥3.2 / rebound≥2.8 / weak≥3.0）</option>
+      <option value="rot">仅待验证（含 MA20 不可算的 unknown 档）</option>
+      <option value="rebound">仅超跌强反弹（z>3% 且破 MA20，优先入选）</option>
+      <option value="ebb">仅退潮观察（跌破 20 日线且 z≤3%）</option>
+      <option value="cold">仅未入围（涨停<2 且主力净流出）</option>
+    </select>
+    <div style="overflow-x:auto;">
+    <table>
+      <thead><tr>
+        <th>板块</th><th>涨幅%</th><th>主力净额(亿)</th><th>涨停</th><th>连板</th><th>量比*</th><th>领涨中军</th><th>位置</th><th>连续上榜</th><th>催化</th><th>硬门槛</th><th>启动<br>强度</th><th>六维得分（时间/资金/广度/位置/催化/启动）</th><th>均分</th><th>结论</th>
+      </tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    </div>
+<p class="note" style="margin-top:10px;">
+    * 量比 = 当日板块成交额 ÷ 前 5 个交易日均额。<br>
+    <b>六维（权重 1.0/1.2/1.2/0.6/0.8/1.4）</b>：① 时间持续性（days=2→5 / days=1→4 / days≥3→3，非线性）② 资金质量 ③ 广度扩散 ④ 位置过热（收紧+降权：低位5/中段3/高位1/爆量0）⑤ 催化环境 ⑥ <b>启动强度（权重最高 1.4：z>5%→5 / 3~5%→4 / 2~3%→2 / 0~2%→1 / ≤0→0）</b>。<br>
+    <b>加权均分</b> = Σ(权重×分)/Σ权重，缺失维度按剩余权重归一（不按 0 计入）。<br>
+    <b>硬门槛（v2，优先于均分）</b>：<span class="gate-rebound">rebound 超跌强反弹</span>（破 20 日线但当日 z>3% → <b>优先入选</b>，均分≥3.5 真主线 / ≥2.8 真热点）｜<span class="gate-pass">pass 全部通过</span>（≥4.0 真主线 / ≥3.2 真热点）｜<span class="gate-weak">weak 弱启动</span>（≥3.0 真热点，<b>不得判主线</b>）｜<span class="gate-ebb">ebb 退潮</span>（破 20 日线且 z≤3%，一票否决）｜<span class="gate-cold">cold 未入围</span>（涨停<2 且主力净流出）｜<span class="gate-ebb">unknown 数据缺失</span>（<b>如新上市板块 MA20 不可算 → 就低判定</b>）。<br>
+    <b>结论分级（v2）</b>：rebound ≥3.5 真主线 / ≥2.8 真热点；pass ≥4.0 真主线 / ≥3.2 真热点；weak ≥3.0 真热点（不得判主线）；ebb 一律退潮观察；cold 未入围；<b>unknown 一律待验证</b>。<br>
+    <b>排序</b>：pass/weak/rebound 按均分降序在前，cold/ebb 沉底。<b>判定拿不准一律就低不就高——宁可错过，不可接盘。</b>
+    </p>
+    <div id="ebbZone"></div>
+  </div>
+
+  <!-- ============ 10 日指数跟踪区块（v2 新增闭环） ============ -->
+  <div class="card">
+    <h2>📈 10 日指数跟踪核销<span class="tag">跟踪窗口按交易日推进（周末不计数）· 对比全市场 510 板块等权基准（登记表口径）</span></h2>
+    <p class="note" style="margin-top:0;color:var(--ink);">
+      <b>口径</b>：入选（真主线/真热点/超跌强反弹）板块一律跟踪后续 10 个交易日，记录 10 日累计涨幅、10 日超额（减全市场等权基准）、区间最大回撤、期末是否仍站 MA20；判定：<b>命中(强)</b>=超额≥+3.0pp、<b>命中(弱)</b>=超额≥0。命中率累积到季度复盘用于校准锚点。
+    </p>
+    <div style="overflow-x:auto;">
+    <table class="track">
+      <thead><tr>
+        <th>板块</th><th>入选日</th><th>入选结论</th><th>跟踪状态</th><th>10日累计%</th><th>10日超额pp</th><th>最大回撤%</th><th>期末站MA20</th><th>判定</th>
+      </tr></thead>
+      <tbody id="trackBody"></tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:10px;" id="trackNote"><b>跟踪状态</b>：TRACK 累计 <b>184</b> 条，满窗 <b>98</b> 条、命中 <b>25</b>（强 16 / 弱 9）= <b>25.5%</b>；本期新启动 12 条。<br>
+<b>判定标准</b>：命中(强)=10 日超额≥+3.0pp；命中(弱)=超额≥0；基准为全市场板块等权。满窗命中率 25.5% 与上期持平，守住 25% 复盘线，但仍不放宽锚点。</p>
+  </div>
+
+<div class="card"><h2>指数与市场概览<span class="tag">2026-12-03 收盘 · 新浪 Market_Center 口径</span></h2>
+<p class="note" style="color:var(--ink);line-height:2;">
+全市场 <b>3533 涨 / 1866 跌 / 181 平</b>（中位 <b>+0.55%</b>），近似涨停 <b>92</b> 家（阈值法：主板 9.8% / 双创 19.8% / 北交所 29.8%）、连板梯队 6 板 1 家、3 板 1 家、2 板 12 家、1 板 74 家，最高 6 板；首板 74 家（84.1%）、2 板以上 14 家。<br>
+128 个行业板块（上涨 89 个）主力净额 <b>-250.93 亿</b>（流入 39 / 流出 89）；概念当日 356 个上涨。<br>
+均线修复度：MA20 <b>410/561</b>（73.1%）、MA10 552（98.4%）、连涨 3 日 24、四条件全过 16。全市场近似成交额 <b>16282.70 亿</b>（腾讯 gtimg 指数口径；新浪 amount 汇总 16278.65 亿，两者差 4.05 亿）。
+</p></div>
+
+<div class="card"><h2>当日主线判定与结构解读<span class="tag">2026-12-03 · v2 硬门槛优先于均分 · 就低不就高</span></h2>
+<p class="note" style="color:var(--ink);line-height:2.05;">
+本期候选池 <b>12</b> 条，本期<b>1 真主线 · 11 真热点 · 0 待验证 · 0 退潮观察 · 0 未入围</b>；门槛分布 rebound 0 / pass 1 / weak 11 / ebb 0 / cold 0 / unknown 0。<br>
+<b>真主线</b>：民爆概念 4.19（pass 档，当日 +6.22%、主力 +5.07 亿、7 家涨停、上涨占比 90.9%、近 20 日 -5.30% 属低位启动）。<b>真热点</b>：电子身份证 4.19、氦气概念 4.19、化学制品 4.16、工业气体 3.97、氟化工概念 3.97、数据安全 3.94、量子科技 3.77、PVDF概念 3.77、数字货币 3.77、熔盐储能 3.39、VPN 3.35（均 weak 档，未补齐连涨 3 天，不得判主线）。<br>
+<b>核心判断</b>：本期呈「化工材料 + 工业气体 + 数据安全/数字货币」三条线并行，成分股重叠集中于中船特气、三未信安、联创股份；11 条 weak 的 up3 全为 false，属单日动能突进而非趋势确认。行业主力由 +134.55 亿转为 <b>-250.93 亿</b>（流入 39 / 流出 89），半导体 -56.11 亿、元件 -44.55 亿、通信设备 -32.65 亿继续失血；上期华为链 14 条真热点虽多数价格上涨，但华为概念 -87.89 亿、通信技术 -103.38 亿、芯片概念 -87.90 亿、物联网 -70.43 亿，仅数据安全 +3.12 亿与网络安全 +1.96 亿为正，主题集群呈「价在钱走」的一日游特征。MA20 修复度由 352/561 升至 410/561，但成交额由 18182.76 亿缩至 16282.70 亿，属缩量结构性轮动，不宜按全面趋势外推。<b>判定拿不准一律就低不就高——宁可错过，不可接盘。</b>本报告仅供研究，不构成投资建议。
+</p></div>
+
+<div class="card"><h2>上期观察清单核销与复盘验证<span class="tag">核销对象：2026-12-02 期 10 条 · ✓4 / ◐3 / ✗3 · 完全兑现率 40.0%</span></h2>
+<p class="note" style="color:var(--ink);line-height:2;">
+核销总评：<b>✓ 兑现 4 / ◐ 部分 3 / ✗ 证伪 3</b>（上期 50.0%，回落 10pp）。口径抽查：上期 JSON 与当日回溯值比对，涨幅 <b>16/16</b> 零漂移（max |Δz|=0.001pp）、可回溯资金 <b>1/1</b> 零漂移（max |Δf|=0.004 亿）；概念历史资金不可回补者不计入分母。<br>
+<b>1. 🔴 航天装备Ⅱ rebound 连续性</b> → <b>◐</b>：当日 +1.38% 连续第 2 日上涨并收复 MA20，但主力由 +3.58 亿转为 -1.81 亿，且「连续 2 日站稳 MA20」尚未成立，按部分兑现。<br>
+<b>2. 🔴 华为链 14 条真热点延续</b> → <b>✗</b>：多数价格上涨但资金普遍转负（华为概念 -87.89 亿、通信技术 -103.38 亿、芯片概念 -87.90 亿、物联网 -70.43 亿），涨停池无华为标签标的；仅数据安全 +3.12 亿、网络安全 +1.96 亿为正，不满足「续涨+资金连续正+2 板梯队」。<br>
+<b>3. 🔴 weak 档补齐连涨 3 天</b> → <b>✗</b>：上期 15 条 weak 在当日 up3 全为 false，数据安全与 VPN 仅连续上榜 2 天，维持真热点上限、不得升格主线。<br>
+<b>4. 🔴 退潮档是否重新扩散</b> → <b>✓</b>：ebb 维持 0 条，涨停池 88 家守住 50 家阈值，未出现系统性退潮。<br>
+<b>5. 🔴 行业主力资金持续性</b> → <b>✗</b>：由 +134.55 亿转为 -250.93 亿，流入 67→39、流出 61→89；电池 -22.50→+4.28 亿止跌，但半导体与元件转为大额流出。<br>
+<b>6. 🔴 广度与涨停梯队</b> → <b>◐</b>：上涨 3803→3533 家收缩，近似涨停 89→92 家基本持平，2 板以上 12→14 家小幅扩散，最高 6 板常山北明（IT服务Ⅱ）。<br>
+<b>7. 🔴 两融 T+1 入库复核</b> → <b>◐</b>：两融明细仍不可得，按部分兑现从严，不参与判断。<br>
+<b>8. 🔴 概念资金流当日抢救</b> → <b>✓</b>：当日概念资金流 433 行全量取得，隔日不可回补项记 None，未编造。<br>
+<b>9. 🔴 10 日跟踪命中率</b> → <b>✓</b>：满窗 98 条、命中 25（强 16 / 弱 9）= 25.5%，守住 25% 复盘线，锚点未放宽。<br>
+<b>10. 🔴 数据链路纪律</b> → <b>✓</b>：先单请求探测 push2his 确认 RemoteDisconnected，退避后切 datacenter + 新浪 + 腾讯备用链路并披露口径变更。<br>
+<b>质量追踪</b>：上期唯一真主线航天装备Ⅱ呈「价延续、钱断裂」，按一日游风险记录；14 条真热点中仅数据安全实现连续 2 日上榜且资金为正，其余多数资金反转，主题集群延续性证伪。累计基线更新，满窗命中率 25.5% 持平，继续不放宽锚点。
+</p></div>
+
+<div class="card"><h2>结论与下一交易日观察清单<span class="tag">2026-12-04 执行 · 观察清单 10 条 · 条件型判据为主</span></h2>
+<p class="note" style="color:var(--ink);line-height:2;">
+本期 1 真主线 / 11 真热点 / 0 待验证 / 0 退潮观察 / 0 未入围。上期核销 ✓4 / ◐3 / ✗3，完全兑现率 40.0%。<br><b class="obnum">1</b> <b class="obtitle">🔴 民爆概念 pass 主线连续性</b><br>观察能否连续第 2 日上涨并守住 MA20、主力资金连续为正；否则按一日游处理。<br><b class="obnum">2</b> <b class="obtitle">🔴 11 条 weak 能否补齐连涨 3 天</b><br>11 条 weak 均 days=1 且 up3=false，须同时满足资金连续为正与 up3 方可升格；否则维持真热点上限。<br><b class="obnum">3</b> <b class="obtitle">🔴 化工材料与工业气体链重叠风险</b><br>氦气/工业气体/氟化工/PVDF/化学制品成分股高度重叠（中船特气、联创股份等），须防同一批资金轮动造成广度虚高。<br><b class="obnum">4</b> <b class="obtitle">🔴 行业主力资金能否止跌</b><br>本期 -250.93 亿（流入 39 / 流出 89），观察半导体 -56.11 亿、元件 -44.55 亿是否回流、电池 +4.28 亿能否延续。<br><b class="obnum">5</b> <b class="obtitle">🔴 退潮扩散与跌停家数</b><br>ebb 0 条、涨停 88 家、跌停 15 家；若 ebb 上升、涨停跌破 50 或跌停持续扩大，按退潮加速处理。<br><b class="obnum">6</b> <b class="obtitle">🔴 数据安全链能否二次确认</b><br>数据安全连续 2 日上榜且资金 +3.12 亿，网络安全 +1.96 亿，观察资金能否连续第 2 日为正并出 2 板以上梯队。<br><b class="obnum">7</b> <b class="obtitle">🔴 两融 T+1 入库复核</b><br>两融明细本期仍不可得，下一交易日须补录并核对融资余额方向。<br><b class="obnum">8</b> <b class="obtitle">🔴 概念资金流当日抢救</b><br>概念资金仅保留当日，须收盘后立即取数；隔日缺失记 None，不得编造。<br><b class="obnum">9</b> <b class="obtitle">🔴 10 日跟踪命中率</b><br>当前 25.5%（25/98）持平于复盘线之上，仍不得放宽锚点。<br><b class="obnum">10</b> <b class="obtitle">🔴 数据链路纪律</b><br>先单请求探测 push2his；频控时切 datacenter + 新浪 + 腾讯备用链路并在报告中披露口径变更。<br>
+</p></div>
+
+<div class="card"><h2>数据源、口径与链路变更披露<span class="tag">2026-12-03 收盘 · 缺失一律标注、不编造</span></h2>
+<p class="note" style="color:var(--ink);line-height:2;">
+<b>① 板块日线</b>：push2his 单请求探测即 RemoteDisconnected，按纪律退避后切换 datacenter <code>CHANGE_RATE</code> × 12-02 收盘反推，561/561 板块全部重建，重建涨幅与 CHANGE_RATE 零偏差（独立复核）。<br>
+<b>② 资金流</b>：<code>RPT_INDUSTRY_FUNDFLOW</code> 全历史 7936 行；<code>RPT_CONCEPT_FUNDFLOW</code> 仅当日 433 行，历史记 None。<br>
+<b>③ 广度/涨停</b>：新浪 Market_Center hs_a（5580 只）算上涨占比、中位数与阈值近似涨停（92 家，近似值）；push2ex 当日涨停池 88 家、跌停 15 家，最高 6 板。<br>
+<b>④ 核销</b>：上期 JSON 16 条抽查，涨幅 16/16、可回溯资金 1/1 零漂移；偏差>0.5pp 须披露。<br>
+<b>⑤ 催化</b>：自动化环境无人工核，命中时为代理规则并标 catProxy=true，成色待人工核。<br>
+<b>⑥ 两融</b>：T+1 明细本期不可得，不参与判断，按部分兑现处理。<br>
+<b>⑦ 成交额</b>：腾讯 gtimg 指数口径 16282.70 亿，新浪 amount 汇总 16278.65 亿，均为非交易所官方口径，差异 4.05 亿已披露。
+</p></div>
+
+<div class="foot">板块轮动与主线确定每日报告 · 2026-12-03（周四 · <b>交易日</b>）｜ 数据口径：<b>2026-12-03 收盘</b> ｜ 候选池 12 个（涨幅前10 ∪ 资金前5 ∪ rebound前3）｜ 结论：<b>1 真主线 / 11 真热点 / 0 待验证 / 0 退潮观察 / 0 未入围</b> ｜ 自动生成，仅供研究参考，不构成投资建议。</div>
+</div>
+
+<script>
+/* v2 版式核心数据。s = 六维分[时间,资金,广度,位置,催化,启动]，s_w = 权重。 */
+var W = [1.0, 1.2, 1.2, 0.6, 0.8, 1.4];
+
+var SEED = [
+ {
+  "n": "民爆概念",
+  "z": 6.22,
+  "f": 5.07,
+  "zt": 7,
+  "lb": 1,
+  "vb": 1.637,
+  "mr": "新余国科、江南化工、易普力",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   5,
+   5,
+   3,
+   5
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 4.19,
+  "avgRaw": 4.17,
+  "gate": "pass",
+  "ma20": true,
+  "ma10": true,
+  "up3": true,
+  "gateMsg": "全部通过",
+  "upRatio": 0.9091,
+  "medPct": 6.27,
+  "hist20": -5.3,
+  "launchScore": 5,
+  "catProxy": true
+ },
+ {
+  "n": "电子身份证",
+  "z": 5.58,
+  "f": 7.78,
+  "zt": 6,
+  "lb": 2,
+  "vb": 2.251,
+  "mr": "三未信安、盛邦安全、国芯科技",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   5,
+   5,
+   3,
+   5
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 4.19,
+  "avgRaw": 4.17,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.8684,
+  "medPct": 3.96,
+  "hist20": 3.53,
+  "launchScore": 5,
+  "catProxy": true
+ },
+ {
+  "n": "氦气概念",
+  "z": 5.27,
+  "f": 16.18,
+  "zt": 4,
+  "lb": 1,
+  "vb": 1.866,
+  "mr": "中船特气、华特气体、凯美特气",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   5,
+   5,
+   3,
+   5
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 4.19,
+  "avgRaw": 4.17,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.9474,
+  "medPct": 2.97,
+  "hist20": -1.94,
+  "launchScore": 5,
+  "catProxy": true
+ },
+ {
+  "n": "化学制品",
+  "z": 3.1,
+  "f": 17.41,
+  "zt": 22,
+  "lb": 1,
+  "vb": 1.498,
+  "mr": "正丹股份、长华化学、联盛化学",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   4,
+   5,
+   5,
+   3,
+   4
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 4.16,
+  "avgRaw": 4.17,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.8548,
+  "medPct": 2.17,
+  "hist20": -3.67,
+  "launchScore": 4,
+  "catProxy": true
+ },
+ {
+  "n": "工业气体",
+  "z": 4.7,
+  "f": 21.99,
+  "zt": 5,
+  "lb": 1,
+  "vb": 2.079,
+  "mr": "中船特气、华特气体、硅烷科技",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   5,
+   5,
+   3,
+   4
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 3.97,
+  "avgRaw": 4.0,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.9697,
+  "medPct": 2.62,
+  "hist20": -0.64,
+  "launchScore": 4,
+  "catProxy": true
+ },
+ {
+  "n": "氟化工概念",
+  "z": 3.73,
+  "f": 22.82,
+  "zt": 7,
+  "lb": 2,
+  "vb": 1.836,
+  "mr": "中船特气、联创股份、中巨芯",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   5,
+   5,
+   3,
+   4
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 3.97,
+  "avgRaw": 4.0,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.8667,
+  "medPct": 2.26,
+  "hist20": -2.79,
+  "launchScore": 4,
+  "catProxy": true
+ },
+ {
+  "n": "数据安全",
+  "z": 4.18,
+  "f": 3.12,
+  "zt": 11,
+  "lb": 2,
+  "vb": 1.849,
+  "mr": "纬德信息、山石网科、三未信安",
+  "pos": "低位启动",
+  "days": 2,
+  "cat": "无",
+  "s": [
+   5,
+   3,
+   4,
+   5,
+   3,
+   4
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 3.94,
+  "avgRaw": 4.0,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.8072,
+  "medPct": 2.81,
+  "hist20": 2.38,
+  "launchScore": 4,
+  "catProxy": true
+ },
+ {
+  "n": "量子科技",
+  "z": 4.62,
+  "f": 14.73,
+  "zt": 11,
+  "lb": 2,
+  "vb": 1.505,
+  "mr": "纬德信息、科大国创、三未信安",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   4,
+   5,
+   3,
+   4
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 3.77,
+  "avgRaw": 3.83,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.7778,
+  "medPct": 2.7,
+  "hist20": 3.01,
+  "launchScore": 4,
+  "catProxy": true
+ },
+ {
+  "n": "PVDF概念",
+  "z": 4.37,
+  "f": 9.7,
+  "zt": 2,
+  "lb": 1,
+  "vb": 1.747,
+  "mr": "联创股份、多氟多、昊华科技",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   4,
+   5,
+   3,
+   4
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 3.77,
+  "avgRaw": 3.83,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.9333,
+  "medPct": 2.06,
+  "hist20": -4.18,
+  "launchScore": 4,
+  "catProxy": true
+ },
+ {
+  "n": "数字货币",
+  "z": 4.19,
+  "f": 22.41,
+  "zt": 10,
+  "lb": 2,
+  "vb": 1.84,
+  "mr": "三未信安、中科江南、国芯科技",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   3,
+   4,
+   5,
+   3,
+   4
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 3.77,
+  "avgRaw": 3.83,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.8193,
+  "medPct": 3.46,
+  "hist20": 2.01,
+  "launchScore": 4,
+  "catProxy": true
+ },
+ {
+  "n": "熔盐储能",
+  "z": 4.29,
+  "f": 0.32,
+  "zt": 1,
+  "lb": 1,
+  "vb": 0.926,
+  "mr": "迪尔化工、久盛电气、蓝科高新",
+  "pos": "低位启动",
+  "days": 1,
+  "cat": "无",
+  "s": [
+   4,
+   2,
+   3,
+   5,
+   3,
+   4
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 3.39,
+  "avgRaw": 3.5,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 1.0,
+  "medPct": 1.86,
+  "hist20": -1.27,
+  "launchScore": 4,
+  "catProxy": true
+ },
+ {
+  "n": "VPN",
+  "z": 4.23,
+  "f": -0.62,
+  "zt": 2,
+  "lb": 2,
+  "vb": 1.773,
+  "mr": "山石网科、迪普科技、电科网安",
+  "pos": "低位启动",
+  "days": 2,
+  "cat": "无",
+  "s": [
+   5,
+   0,
+   4,
+   5,
+   3,
+   4
+  ],
+  "s_w": [
+   1.0,
+   1.2,
+   1.2,
+   0.6,
+   0.8,
+   1.4
+  ],
+  "avg": 3.35,
+  "avgRaw": 3.5,
+  "gate": "weak",
+  "ma20": true,
+  "ma10": true,
+  "up3": false,
+  "gateMsg": "未连涨3天",
+  "upRatio": 0.7895,
+  "medPct": 2.18,
+  "hist20": 4.14,
+  "launchScore": 4,
+  "catProxy": true
+ }
+];
+
+var TRACK = [
+ {
+  "dSel": "2026-10-14",
+  "n": "元件",
+  "v0": "真热点",
+  "z0": 8.99,
+  "dStart": "20261014",
+  "dEnd": "20261028",
+  "r10": -15.25,
+  "ex10": -14.68,
+  "mdd": -16.23,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.572,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-10-14",
+  "n": "PCB",
+  "v0": "真主线",
+  "z0": 5.47,
+  "dStart": "20261014",
+  "dEnd": "20261028",
+  "r10": -12.23,
+  "ex10": -11.66,
+  "mdd": -13.74,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.572,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-10-14",
+  "n": "光通信模块",
+  "v0": "真主线",
+  "z0": 5.03,
+  "dStart": "20261014",
+  "dEnd": "20261028",
+  "r10": -11.12,
+  "ex10": -10.54,
+  "mdd": -12.44,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.572,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-10-14",
+  "n": "冰雪经济",
+  "v0": "真热点",
+  "z0": 5.03,
+  "dStart": "20261014",
+  "dEnd": "20261028",
+  "r10": -7.26,
+  "ex10": -6.69,
+  "mdd": -8.51,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.572,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-10-14",
+  "n": "复合集流体",
+  "v0": "真热点",
+  "z0": 4.62,
+  "dStart": "20261014",
+  "dEnd": "20261028",
+  "r10": -13.75,
+  "ex10": -13.17,
+  "mdd": -15.37,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.572,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-10-14",
+  "n": "数字媒体",
+  "v0": "真热点",
+  "z0": 4.47,
+  "dStart": "20261014",
+  "dEnd": "20261028",
+  "r10": 0.6,
+  "ex10": 1.17,
+  "mdd": -10.01,
+  "ma20": true,
+  "verdict": "命中(弱)",
+  "bench": -0.572,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-10-14",
+  "n": "F5G概念",
+  "v0": "真热点",
+  "z0": 4.02,
+  "dStart": "20261014",
+  "dEnd": "20261028",
+  "r10": -9.32,
+  "ex10": -8.75,
+  "mdd": -11.31,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.572,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-10-14",
+  "n": "裸眼3D",
+  "v0": "真热点",
+  "z0": 3.85,
+  "dStart": "20261014",
+  "dEnd": "20261028",
+  "r10": -1.45,
+  "ex10": -0.88,
+  "mdd": -7,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.572,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-10-29",
+  "n": "航天装备Ⅱ",
+  "v0": "真热点",
+  "z0": 3.54,
+  "dStart": "2026-10-29",
+  "dEnd": "2026-11-12",
+  "r10": 5.37,
+  "ex10": 5.14,
+  "mdd": -3.32,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": 0.226,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-10-29",
+  "n": "银行Ⅱ",
+  "v0": "真热点",
+  "z0": 1.98,
+  "dStart": "2026-10-29",
+  "dEnd": "2026-11-12",
+  "r10": 2.0,
+  "ex10": 1.78,
+  "mdd": -2.17,
+  "ma20": true,
+  "verdict": "命中(弱)",
+  "bench": 0.226,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-10-30",
+  "n": "白酒",
+  "v0": "真热点",
+  "z0": 5.27,
+  "dStart": "2026-10-30",
+  "dEnd": "2026-11-13",
+  "r10": 3.81,
+  "ex10": 3.37,
+  "mdd": -2.53,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": 0.4358,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-10-30",
+  "n": "医疗服务",
+  "v0": "真热点",
+  "z0": 1.56,
+  "dStart": "2026-10-30",
+  "dEnd": "2026-11-13",
+  "r10": 0.5,
+  "ex10": 0.06,
+  "mdd": -5.31,
+  "ma20": false,
+  "verdict": "命中(弱)",
+  "bench": 0.4358,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-02",
+  "n": "数字媒体",
+  "v0": "真热点",
+  "z0": 9.75,
+  "dStart": "2026-11-02",
+  "dEnd": "2026-11-16",
+  "r10": 3.79,
+  "ex10": 3.86,
+  "mdd": -8.07,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": -0.0688,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-02",
+  "n": "影视院线",
+  "v0": "真热点",
+  "z0": 9.3,
+  "dStart": "2026-11-02",
+  "dEnd": "2026-11-16",
+  "r10": 14.59,
+  "ex10": 14.66,
+  "mdd": -4.34,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": -0.0688,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-02",
+  "n": "游戏Ⅱ",
+  "v0": "真热点",
+  "z0": 9.06,
+  "dStart": "2026-11-02",
+  "dEnd": "2026-11-16",
+  "r10": 3.15,
+  "ex10": 3.22,
+  "mdd": -6.5,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": -0.0688,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-02",
+  "n": "短剧互动游戏",
+  "v0": "真热点",
+  "z0": 8.84,
+  "dStart": "2026-11-02",
+  "dEnd": "2026-11-16",
+  "r10": 8.49,
+  "ex10": 8.56,
+  "mdd": -4.72,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": -0.0688,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-02",
+  "n": "广告营销",
+  "v0": "真主线",
+  "z0": 8.06,
+  "dStart": "2026-11-02",
+  "dEnd": "2026-11-16",
+  "r10": 4.05,
+  "ex10": 4.12,
+  "mdd": -5.92,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": -0.0688,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-02",
+  "n": "数据确权",
+  "v0": "真主线",
+  "z0": 7.84,
+  "dStart": "2026-11-02",
+  "dEnd": "2026-11-16",
+  "r10": -1.78,
+  "ex10": -1.71,
+  "mdd": -6.69,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.0688,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-02",
+  "n": "影视概念",
+  "v0": "真热点",
+  "z0": 7.83,
+  "dStart": "2026-11-02",
+  "dEnd": "2026-11-16",
+  "r10": 8.96,
+  "ex10": 9.03,
+  "mdd": -3.14,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": -0.0688,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-02",
+  "n": "Web3.0",
+  "v0": "真主线",
+  "z0": 7.83,
+  "dStart": "2026-11-02",
+  "dEnd": "2026-11-16",
+  "r10": -1.18,
+  "ex10": -1.11,
+  "mdd": -7.19,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.0688,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-02",
+  "n": "AI应用",
+  "v0": "真主线",
+  "z0": 6.1,
+  "dStart": "2026-11-02",
+  "dEnd": "2026-11-16",
+  "r10": -1.25,
+  "ex10": -1.18,
+  "mdd": -6.51,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.0688,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-02",
+  "n": "AIGC概念",
+  "v0": "真主线",
+  "z0": 7.37,
+  "dStart": "2026-11-02",
+  "dEnd": "2026-11-16",
+  "r10": 2.12,
+  "ex10": 2.19,
+  "mdd": -6.67,
+  "ma20": true,
+  "verdict": "命中(弱)",
+  "bench": -0.0688,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-02",
+  "n": "华为概念",
+  "v0": "真主线",
+  "z0": 3.88,
+  "dStart": "2026-11-02",
+  "dEnd": "2026-11-16",
+  "r10": -1.38,
+  "ex10": -1.32,
+  "mdd": -7.77,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.0688,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-02",
+  "n": "人工智能",
+  "v0": "真主线",
+  "z0": 4.06,
+  "dStart": "2026-11-02",
+  "dEnd": "2026-11-16",
+  "r10": -1.18,
+  "ex10": -1.11,
+  "mdd": -6.74,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.0688,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-02",
+  "n": "电视广播Ⅱ",
+  "v0": "真主线",
+  "z0": 8.57,
+  "dStart": "2026-11-02",
+  "dEnd": "2026-11-16",
+  "r10": 10.32,
+  "ex10": 10.38,
+  "mdd": -1.37,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": -0.0688,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-02",
+  "n": "Kimi概念",
+  "v0": "真主线",
+  "z0": 8.28,
+  "dStart": "2026-11-02",
+  "dEnd": "2026-11-16",
+  "r10": 1.01,
+  "ex10": 1.08,
+  "mdd": -7.89,
+  "ma20": false,
+  "verdict": "命中(弱)",
+  "bench": -0.0688,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-03",
+  "n": "保险Ⅱ",
+  "v0": "真热点",
+  "z0": 2.66,
+  "dStart": "2026-11-03",
+  "dEnd": "2026-11-17",
+  "r10": -0.49,
+  "ex10": -0.36,
+  "mdd": -3.21,
+  "ma20": true,
+  "verdict": "未命中",
+  "bench": -0.1315,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-03",
+  "n": "旅游零售Ⅱ",
+  "v0": "真热点",
+  "z0": 2.05,
+  "dStart": "2026-11-03",
+  "dEnd": "2026-11-17",
+  "r10": -1.68,
+  "ex10": -1.54,
+  "mdd": -3.82,
+  "ma20": true,
+  "verdict": "未命中",
+  "bench": -0.1315,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-03",
+  "n": "水产概念",
+  "v0": "真热点",
+  "z0": 2.53,
+  "dStart": "2026-11-03",
+  "dEnd": "2026-11-17",
+  "r10": -1.59,
+  "ex10": -1.46,
+  "mdd": -5.58,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.1315,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-04",
+  "n": "高带宽内存",
+  "v0": "真主线",
+  "z0": 11.53,
+  "dStart": "2026-11-04",
+  "dEnd": "2026-11-18",
+  "r10": -3.1,
+  "ex10": -2.6,
+  "mdd": -10.44,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.4931,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-04",
+  "n": "半导体",
+  "v0": "真主线",
+  "z0": 10.64,
+  "dStart": "2026-11-04",
+  "dEnd": "2026-11-18",
+  "r10": -4.12,
+  "ex10": -3.63,
+  "mdd": -9.89,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.4931,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-04",
+  "n": "中芯概念",
+  "v0": "真主线",
+  "z0": 10.11,
+  "dStart": "2026-11-04",
+  "dEnd": "2026-11-18",
+  "r10": -2.66,
+  "ex10": -2.17,
+  "mdd": -8.63,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.4931,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-04",
+  "n": "先进封装",
+  "v0": "真主线",
+  "z0": 9.58,
+  "dStart": "2026-11-04",
+  "dEnd": "2026-11-18",
+  "r10": -5.15,
+  "ex10": -4.66,
+  "mdd": -10.62,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.4931,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-04",
+  "n": "存储芯片",
+  "v0": "真主线",
+  "z0": 9.51,
+  "dStart": "2026-11-04",
+  "dEnd": "2026-11-18",
+  "r10": -4.75,
+  "ex10": -4.26,
+  "mdd": -9.82,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.4931,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-04",
+  "n": "光刻机",
+  "v0": "真主线",
+  "z0": 8.4,
+  "dStart": "2026-11-04",
+  "dEnd": "2026-11-18",
+  "r10": -0.42,
+  "ex10": 0.07,
+  "mdd": -8.21,
+  "ma20": false,
+  "verdict": "命中(弱)",
+  "bench": -0.4931,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-04",
+  "n": "CPO概念",
+  "v0": "真主线",
+  "z0": 7.98,
+  "dStart": "2026-11-04",
+  "dEnd": "2026-11-18",
+  "r10": -7.42,
+  "ex10": -6.93,
+  "mdd": -14.57,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.4931,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-04",
+  "n": "半导体概念",
+  "v0": "真主线",
+  "z0": 7.47,
+  "dStart": "2026-11-04",
+  "dEnd": "2026-11-18",
+  "r10": -5.5,
+  "ex10": -5.01,
+  "mdd": -9.64,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.4931,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-04",
+  "n": "国产芯片",
+  "v0": "真主线",
+  "z0": 6.25,
+  "dStart": "2026-11-04",
+  "dEnd": "2026-11-09",
+  "r10": -0.18,
+  "ex10": -0.36,
+  "mdd": -2.95,
+  "ma20": false,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.1848,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-04",
+  "n": "通信技术",
+  "v0": "真主线",
+  "z0": 5.44,
+  "dStart": "2026-11-04",
+  "dEnd": "2026-11-18",
+  "r10": -5.69,
+  "ex10": -5.2,
+  "mdd": -11.65,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.4931,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-04",
+  "n": "贵金属",
+  "v0": "真主线",
+  "z0": 10.45,
+  "dStart": "2026-11-04",
+  "dEnd": "2026-11-18",
+  "r10": -8.1,
+  "ex10": -7.61,
+  "mdd": -13.91,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.4931,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-04",
+  "n": "第四代半导体",
+  "v0": "真主线",
+  "z0": 7.74,
+  "dStart": "2026-11-04",
+  "dEnd": "2026-11-18",
+  "r10": -5.43,
+  "ex10": -4.94,
+  "mdd": -9.53,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.4931,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-04",
+  "n": "电子化学品Ⅱ",
+  "v0": "真主线",
+  "z0": 8.99,
+  "dStart": "2026-11-04",
+  "dEnd": "2026-11-18",
+  "r10": -4.83,
+  "ex10": -4.34,
+  "mdd": -9.91,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.4931,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-05",
+  "n": "光伏设备",
+  "v0": "真主线",
+  "z0": 4.84,
+  "dStart": "2026-11-05",
+  "dEnd": "2026-11-19",
+  "r10": -17.89,
+  "ex10": -16.9,
+  "mdd": -17.89,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9812,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-05",
+  "n": "广告营销",
+  "v0": "真热点",
+  "z0": 4.84,
+  "dStart": "2026-11-05",
+  "dEnd": "2026-11-19",
+  "r10": -16.58,
+  "ex10": -15.6,
+  "mdd": -18.81,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9812,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-05",
+  "n": "HJT电池",
+  "v0": "真热点",
+  "z0": 4.45,
+  "dStart": "2026-11-05",
+  "dEnd": "2026-11-19",
+  "r10": -15.1,
+  "ex10": -14.12,
+  "mdd": -15.55,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9812,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-05",
+  "n": "TOPCon电池",
+  "v0": "真热点",
+  "z0": 4.45,
+  "dStart": "2026-11-05",
+  "dEnd": "2026-11-19",
+  "r10": -13.56,
+  "ex10": -12.58,
+  "mdd": -14.33,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9812,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-05",
+  "n": "BC电池",
+  "v0": "真热点",
+  "z0": 4.45,
+  "dStart": "2026-11-05",
+  "dEnd": "2026-11-19",
+  "r10": -15.18,
+  "ex10": -14.2,
+  "mdd": -15.21,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9812,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-05",
+  "n": "贵金属",
+  "v0": "真热点",
+  "z0": 4.35,
+  "dStart": "2026-11-05",
+  "dEnd": "2026-11-19",
+  "r10": -14.02,
+  "ex10": -13.04,
+  "mdd": -14.75,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9812,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-05",
+  "n": "装修装饰Ⅱ",
+  "v0": "真主线",
+  "z0": 4.16,
+  "dStart": "2026-11-05",
+  "dEnd": "2026-11-19",
+  "r10": -11.45,
+  "ex10": -10.47,
+  "mdd": -11.45,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9812,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-05",
+  "n": "Kimi概念",
+  "v0": "真热点",
+  "z0": 3.81,
+  "dStart": "2026-11-05",
+  "dEnd": "2026-11-19",
+  "r10": -14.23,
+  "ex10": -13.25,
+  "mdd": -15.21,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9812,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-05",
+  "n": "AI语料",
+  "v0": "真热点",
+  "z0": 3.77,
+  "dStart": "2026-11-05",
+  "dEnd": "2026-11-19",
+  "r10": -14.47,
+  "ex10": -13.49,
+  "mdd": -18.14,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9812,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-05",
+  "n": "电池技术",
+  "v0": "真热点",
+  "z0": 3.77,
+  "dStart": "2026-11-05",
+  "dEnd": "2026-11-19",
+  "r10": -11.21,
+  "ex10": -10.23,
+  "mdd": -11.72,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9812,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-05",
+  "n": "有机硅概念",
+  "v0": "真主线",
+  "z0": 3.77,
+  "dStart": "2026-11-05",
+  "dEnd": "2026-11-19",
+  "r10": -10.27,
+  "ex10": -9.29,
+  "mdd": -10.83,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9812,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-05",
+  "n": "中芯概念",
+  "v0": "真热点",
+  "z0": 3.29,
+  "dStart": "2026-11-05",
+  "dEnd": "2026-11-19",
+  "r10": -5.25,
+  "ex10": -4.26,
+  "mdd": -8.63,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9812,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-05",
+  "n": "托育服务",
+  "v0": "真热点",
+  "z0": 3.13,
+  "dStart": "2026-11-05",
+  "dEnd": "2026-11-19",
+  "r10": -9.83,
+  "ex10": -8.85,
+  "mdd": -11.97,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9812,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-06",
+  "n": "银行Ⅱ",
+  "v0": "真热点",
+  "z0": 0.99,
+  "dStart": "2026-11-06",
+  "dEnd": "2026-11-20",
+  "r10": 3.26,
+  "ex10": 4.51,
+  "mdd": -1.0,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": -1.2555,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-09",
+  "n": "燃气Ⅱ",
+  "v0": "真热点",
+  "z0": 3.25,
+  "dStart": "2026-11-09",
+  "dEnd": "2026-11-23",
+  "r10": -7.77,
+  "ex10": -6.78,
+  "mdd": -12.0,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9904,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-09",
+  "n": "焦炭Ⅱ",
+  "v0": "真热点",
+  "z0": 5.39,
+  "dStart": "2026-11-09",
+  "dEnd": "2026-11-23",
+  "r10": -9.44,
+  "ex10": -8.45,
+  "mdd": -11.86,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9904,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-09",
+  "n": "商业航天",
+  "v0": "真热点",
+  "z0": 1.72,
+  "dStart": "2026-11-09",
+  "dEnd": "2026-11-23",
+  "r10": -13.61,
+  "ex10": -12.62,
+  "mdd": -19.54,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9904,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-09",
+  "n": "厨卫电器",
+  "v0": "真热点",
+  "z0": 2.44,
+  "dStart": "2026-11-09",
+  "dEnd": "2026-11-23",
+  "r10": -9.78,
+  "ex10": -8.79,
+  "mdd": -13.95,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9904,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-09",
+  "n": "机器人概念",
+  "v0": "真热点",
+  "z0": 1.02,
+  "dStart": "2026-11-09",
+  "dEnd": "2026-11-23",
+  "r10": -10.26,
+  "ex10": -9.27,
+  "mdd": -18.31,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.9904,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-10",
+  "n": "影视院线",
+  "v0": "真热点",
+  "z0": 7.05,
+  "dStart": "2026-11-10",
+  "dEnd": "2026-11-24",
+  "r10": -14.54,
+  "ex10": -13.35,
+  "mdd": -22.55,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.1844,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-10",
+  "n": "短剧互动游戏",
+  "v0": "真热点",
+  "z0": 5.48,
+  "dStart": "2026-11-10",
+  "dEnd": "2026-11-24",
+  "r10": -16.59,
+  "ex10": -15.41,
+  "mdd": -21.97,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.1844,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-10",
+  "n": "影视概念",
+  "v0": "真热点",
+  "z0": 5.03,
+  "dStart": "2026-11-10",
+  "dEnd": "2026-11-24",
+  "r10": -14.84,
+  "ex10": -13.66,
+  "mdd": -20.06,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.1844,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-10",
+  "n": "数字媒体",
+  "v0": "真热点",
+  "z0": 4.84,
+  "dStart": "2026-11-10",
+  "dEnd": "2026-11-24",
+  "r10": -12.87,
+  "ex10": -11.69,
+  "mdd": -21.19,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.1844,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-10",
+  "n": "电子后视镜",
+  "v0": "真热点",
+  "z0": 5.6,
+  "dStart": "2026-11-10",
+  "dEnd": "2026-11-24",
+  "r10": -12.57,
+  "ex10": -11.38,
+  "mdd": -20.02,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.1844,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-10",
+  "n": "混合现实",
+  "v0": "真热点",
+  "z0": 4.97,
+  "dStart": "2026-11-10",
+  "dEnd": "2026-11-24",
+  "r10": -14.23,
+  "ex10": -13.05,
+  "mdd": -21.22,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.1844,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-10",
+  "n": "虚拟现实",
+  "v0": "真热点",
+  "z0": 3.98,
+  "dStart": "2026-11-10",
+  "dEnd": "2026-11-24",
+  "r10": -13.21,
+  "ex10": -12.02,
+  "mdd": -18.67,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.1844,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-10",
+  "n": "其他家电Ⅱ",
+  "v0": "真主线",
+  "z0": 5.18,
+  "dStart": "2026-11-10",
+  "dEnd": "2026-11-24",
+  "r10": -15.29,
+  "ex10": -14.11,
+  "mdd": -16.27,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.1844,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-10",
+  "n": "裸眼3D",
+  "v0": "真热点",
+  "z0": 4.85,
+  "dStart": "2026-11-10",
+  "dEnd": "2026-11-24",
+  "r10": -11.36,
+  "ex10": -10.17,
+  "mdd": -16.61,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.1844,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-10",
+  "n": "机器人概念",
+  "v0": "真热点",
+  "z0": 2.92,
+  "dStart": "2026-11-10",
+  "dEnd": "2026-11-24",
+  "r10": -12.12,
+  "ex10": -10.94,
+  "mdd": -18.31,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.1844,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-10",
+  "n": "华为概念",
+  "v0": "真热点",
+  "z0": 2.78,
+  "dStart": "2026-11-10",
+  "dEnd": "2026-11-24",
+  "r10": -12.26,
+  "ex10": -11.08,
+  "mdd": -16.82,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.1844,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-10",
+  "n": "芯片概念",
+  "v0": "真热点",
+  "z0": 2.58,
+  "dStart": "2026-11-10",
+  "dEnd": "2026-11-24",
+  "r10": -10.56,
+  "ex10": -9.38,
+  "mdd": -16.01,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.1844,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-10",
+  "n": "铜缆高速连接",
+  "v0": "真主线",
+  "z0": 3.08,
+  "dStart": "2026-11-10",
+  "dEnd": "2026-11-24",
+  "r10": -10.73,
+  "ex10": -9.55,
+  "mdd": -18.02,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.1844,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-10",
+  "n": "体育Ⅱ",
+  "v0": "真热点",
+  "z0": 3.01,
+  "dStart": "2026-11-10",
+  "dEnd": "2026-11-24",
+  "r10": -14.4,
+  "ex10": -13.21,
+  "mdd": -15.58,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.1844,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-11",
+  "n": "元件",
+  "v0": "真主线",
+  "z0": 4.9,
+  "dStart": "2026-11-11",
+  "dEnd": "2026-11-25",
+  "r10": -17.58,
+  "ex10": -15.96,
+  "mdd": -17.58,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.6156,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-11",
+  "n": "PCB",
+  "v0": "真主线",
+  "z0": 3.58,
+  "dStart": "2026-11-11",
+  "dEnd": "2026-11-25",
+  "r10": -19.58,
+  "ex10": -17.97,
+  "mdd": -19.58,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.6156,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-11",
+  "n": "CPO概念",
+  "v0": "真主线",
+  "z0": 5.83,
+  "dStart": "2026-11-11",
+  "dEnd": "2026-11-25",
+  "r10": -19.86,
+  "ex10": -18.24,
+  "mdd": -19.94,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.6156,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-11",
+  "n": "光通信模块",
+  "v0": "真主线",
+  "z0": 5.33,
+  "dStart": "2026-11-11",
+  "dEnd": "2026-11-25",
+  "r10": -19.96,
+  "ex10": -18.35,
+  "mdd": -19.96,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.6156,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-11",
+  "n": "通信设备",
+  "v0": "真主线",
+  "z0": 4.82,
+  "dStart": "2026-11-11",
+  "dEnd": "2026-11-25",
+  "r10": -19.32,
+  "ex10": -17.71,
+  "mdd": -19.57,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.6156,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-11",
+  "n": "光纤概念",
+  "v0": "真热点",
+  "z0": 4.71,
+  "dStart": "2026-11-11",
+  "dEnd": "2026-11-25",
+  "r10": -19.37,
+  "ex10": -17.75,
+  "mdd": -19.37,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.6156,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-11",
+  "n": "英伟达概念",
+  "v0": "真热点",
+  "z0": 3.81,
+  "dStart": "2026-11-11",
+  "dEnd": "2026-11-25",
+  "r10": -19.97,
+  "ex10": -18.35,
+  "mdd": -20.44,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.6156,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-11",
+  "n": "铜缆高速连接",
+  "v0": "真热点",
+  "z0": 3.9,
+  "dStart": "2026-11-11",
+  "dEnd": "2026-11-25",
+  "r10": -19.28,
+  "ex10": -17.67,
+  "mdd": -19.28,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.6156,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-11",
+  "n": "F5G概念",
+  "v0": "真热点",
+  "z0": 4.18,
+  "dStart": "2026-11-11",
+  "dEnd": "2026-11-25",
+  "r10": -18.58,
+  "ex10": -16.97,
+  "mdd": -18.58,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.6156,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-11",
+  "n": "通信技术",
+  "v0": "真热点",
+  "z0": 3.29,
+  "dStart": "2026-11-11",
+  "dEnd": "2026-11-25",
+  "r10": -19.17,
+  "ex10": -17.56,
+  "mdd": -19.17,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.6156,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-11",
+  "n": "5G概念",
+  "v0": "真热点",
+  "z0": 3.05,
+  "dStart": "2026-11-11",
+  "dEnd": "2026-11-25",
+  "r10": -18.76,
+  "ex10": -17.15,
+  "mdd": -18.76,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.6156,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-12",
+  "n": "地面兵装Ⅱ",
+  "v0": "真热点",
+  "z0": 3.19,
+  "dStart": "2026-11-12",
+  "dEnd": "2026-11-26",
+  "r10": -19.13,
+  "ex10": -17.64,
+  "mdd": -20.36,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -1.4931,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-12",
+  "n": "渔业",
+  "v0": "真热点",
+  "z0": 2.54,
+  "dStart": "2026-11-12",
+  "dEnd": "2026-11-26",
+  "r10": 4.75,
+  "ex10": 6.24,
+  "mdd": -7.39,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": -1.4931,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-13",
+  "n": "影视院线",
+  "v0": "真热点",
+  "z0": 4.39,
+  "dStart": "2026-11-13",
+  "dEnd": "2026-11-27",
+  "r10": -17.01,
+  "ex10": -16.43,
+  "mdd": -22.45,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": -0.5843,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-13",
+  "n": "银行Ⅱ",
+  "v0": "真热点",
+  "z0": 1.43,
+  "dStart": "2026-11-13",
+  "dEnd": "2026-11-27",
+  "r10": 0.45,
+  "ex10": 1.03,
+  "mdd": -1.43,
+  "ma20": true,
+  "verdict": "命中(弱)",
+  "bench": -0.5843,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-16",
+  "n": "白色家电",
+  "v0": "真热点",
+  "z0": 3.02,
+  "dStart": "2026-11-16",
+  "dEnd": "2026-11-30",
+  "r10": 0.84,
+  "ex10": 0.74,
+  "mdd": -5.06,
+  "ma20": true,
+  "verdict": "命中(弱)",
+  "bench": 0.0965,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-16",
+  "n": "保险Ⅱ",
+  "v0": "真热点",
+  "z0": 1.5,
+  "dStart": "2026-11-16",
+  "dEnd": "2026-11-30",
+  "r10": 4.75,
+  "ex10": 4.66,
+  "mdd": -2.07,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": 0.0965,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-16",
+  "n": "电视广播Ⅱ",
+  "v0": "真热点",
+  "z0": 2.19,
+  "dStart": "2026-11-16",
+  "dEnd": "2026-11-30",
+  "r10": -11.74,
+  "ex10": -11.84,
+  "mdd": -19.45,
+  "ma20": false,
+  "verdict": "未命中",
+  "bench": 0.0965,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-17",
+  "n": "光刻胶",
+  "v0": "真主线",
+  "z0": 3.12,
+  "dStart": "2026-11-17",
+  "dEnd": "2026-12-01",
+  "r10": 6.72,
+  "ex10": 6.59,
+  "mdd": -9.08,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": 0.1309,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-17",
+  "n": "光刻机",
+  "v0": "真主线",
+  "z0": 3.08,
+  "dStart": "2026-11-17",
+  "dEnd": "2026-12-01",
+  "r10": 10.11,
+  "ex10": 9.98,
+  "mdd": -11.81,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": 0.1309,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-17",
+  "n": "第四代半导体",
+  "v0": "真热点",
+  "z0": 3.01,
+  "dStart": "2026-11-17",
+  "dEnd": "2026-12-01",
+  "r10": 5.12,
+  "ex10": 4.99,
+  "mdd": -10.65,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": 0.1309,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-17",
+  "n": "小家电",
+  "v0": "真热点",
+  "z0": 1.71,
+  "dStart": "2026-11-17",
+  "dEnd": "2026-12-01",
+  "r10": -2.78,
+  "ex10": -2.91,
+  "mdd": -9.08,
+  "ma20": true,
+  "verdict": "未命中",
+  "bench": 0.1309,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-18",
+  "n": "算力租赁",
+  "v0": "真主线",
+  "z0": 3.62,
+  "dStart": "2026-11-18",
+  "dEnd": "2026-12-02",
+  "r10": 5.91,
+  "ex10": 5.54,
+  "mdd": -11.99,
+  "ma20": true,
+  "verdict": "命中(强)",
+  "bench": 0.3696,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-18",
+  "n": "通信服务",
+  "v0": "真主线",
+  "z0": 3.5,
+  "dStart": "2026-11-18",
+  "dEnd": "2026-12-02",
+  "r10": 2.66,
+  "ex10": 2.29,
+  "mdd": -10.7,
+  "ma20": true,
+  "verdict": "命中(弱)",
+  "bench": 0.3696,
+  "done": true,
+  "dayN": 10
+ },
+ {
+  "dSel": "2026-11-23",
+  "n": "数字媒体",
+  "v0": "真主线",
+  "z0": 6.92,
+  "dStart": "2026-11-23",
+  "dEnd": "2026-12-03",
+  "r10": 5.74,
+  "ex10": 4.64,
+  "mdd": -4.75,
+  "ma20": false,
+  "verdict": "跟踪中(第8/10日)",
+  "bench": 1.1013,
+  "done": false,
+  "dayN": 8
+ },
+ {
+  "dSel": "2026-11-23",
+  "n": "影视院线",
+  "v0": "真主线",
+  "z0": 7.63,
+  "dStart": "2026-11-23",
+  "dEnd": "2026-12-03",
+  "r10": 0.32,
+  "ex10": -0.78,
+  "mdd": -6.85,
+  "ma20": false,
+  "verdict": "跟踪中(第8/10日)",
+  "bench": 1.1013,
+  "done": false,
+  "dayN": 8
+ },
+ {
+  "dSel": "2026-11-23",
+  "n": "AI视频",
+  "v0": "真主线",
+  "z0": 6.83,
+  "dStart": "2026-11-23",
+  "dEnd": "2026-12-03",
+  "r10": 3.07,
+  "ex10": 1.97,
+  "mdd": -5.75,
+  "ma20": false,
+  "verdict": "跟踪中(第8/10日)",
+  "bench": 1.1013,
+  "done": false,
+  "dayN": 8
+ },
+ {
+  "dSel": "2026-11-23",
+  "n": "机器人概念",
+  "v0": "真主线",
+  "z0": 4.79,
+  "dStart": "2026-11-23",
+  "dEnd": "2026-12-03",
+  "r10": 10.75,
+  "ex10": 9.64,
+  "mdd": -5.73,
+  "ma20": true,
+  "verdict": "跟踪中(第8/10日)",
+  "bench": 1.1013,
+  "done": false,
+  "dayN": 8
+ },
+ {
+  "dSel": "2026-11-23",
+  "n": "机器人执行器",
+  "v0": "真主线",
+  "z0": 7.88,
+  "dStart": "2026-11-23",
+  "dEnd": "2026-12-03",
+  "r10": 11.94,
+  "ex10": 10.84,
+  "mdd": -8.55,
+  "ma20": true,
+  "verdict": "跟踪中(第8/10日)",
+  "bench": 1.1013,
+  "done": false,
+  "dayN": 8
+ },
+ {
+  "dSel": "2026-11-23",
+  "n": "物理AI",
+  "v0": "真主线",
+  "z0": 7.83,
+  "dStart": "2026-11-23",
+  "dEnd": "2026-12-03",
+  "r10": 10.94,
+  "ex10": 9.84,
+  "mdd": -6.81,
+  "ma20": true,
+  "verdict": "跟踪中(第8/10日)",
+  "bench": 1.1013,
+  "done": false,
+  "dayN": 8
+ },
+ {
+  "dSel": "2026-11-23",
+  "n": "人形机器人",
+  "v0": "真主线",
+  "z0": 6.72,
+  "dStart": "2026-11-23",
+  "dEnd": "2026-12-03",
+  "r10": 10.81,
+  "ex10": 9.71,
+  "mdd": -7.27,
+  "ma20": true,
+  "verdict": "跟踪中(第8/10日)",
+  "bench": 1.1013,
+  "done": false,
+  "dayN": 8
+ },
+ {
+  "dSel": "2026-11-23",
+  "n": "减速器",
+  "v0": "真主线",
+  "z0": 6.68,
+  "dStart": "2026-11-23",
+  "dEnd": "2026-12-03",
+  "r10": 11.07,
+  "ex10": 9.97,
+  "mdd": -6.99,
+  "ma20": true,
+  "verdict": "跟踪中(第8/10日)",
+  "bench": 1.1013,
+  "done": false,
+  "dayN": 8
+ },
+ {
+  "dSel": "2026-11-23",
+  "n": "自动化设备",
+  "v0": "真主线",
+  "z0": 6.56,
+  "dStart": "2026-11-23",
+  "dEnd": "2026-12-03",
+  "r10": 10.7,
+  "ex10": 9.59,
+  "mdd": -7.29,
+  "ma20": true,
+  "verdict": "跟踪中(第8/10日)",
+  "bench": 1.1013,
+  "done": false,
+  "dayN": 8
+ },
+ {
+  "dSel": "2026-11-23",
+  "n": "电机Ⅱ",
+  "v0": "真主线",
+  "z0": 6.26,
+  "dStart": "2026-11-23",
+  "dEnd": "2026-12-03",
+  "r10": 5.73,
+  "ex10": 4.63,
+  "mdd": -6.91,
+  "ma20": false,
+  "verdict": "跟踪中(第8/10日)",
+  "bench": 1.1013,
+  "done": false,
+  "dayN": 8
+ },
+ {
+  "dSel": "2026-11-23",
+  "n": "通信技术",
+  "v0": "真主线",
+  "z0": 3.91,
+  "dStart": "2026-11-23",
+  "dEnd": "2026-12-03",
+  "r10": 15.56,
+  "ex10": 14.46,
+  "mdd": -5.14,
+  "ma20": true,
+  "verdict": "跟踪中(第8/10日)",
+  "bench": 1.1013,
+  "done": false,
+  "dayN": 8
+ },
+ {
+  "dSel": "2026-11-23",
+  "n": "5G概念",
+  "v0": "真主线",
+  "z0": 3.75,
+  "dStart": "2026-11-23",
+  "dEnd": "2026-12-03",
+  "r10": 14.63,
+  "ex10": 13.52,
+  "mdd": -5.08,
+  "ma20": true,
+  "verdict": "跟踪中(第8/10日)",
+  "bench": 1.1013,
+  "done": false,
+  "dayN": 8
+ },
+ {
+  "dSel": "2026-11-23",
+  "n": "汽车电子",
+  "v0": "真主线",
+  "z0": 4.35,
+  "dStart": "2026-11-23",
+  "dEnd": "2026-12-03",
+  "r10": 12.17,
+  "ex10": 11.07,
+  "mdd": -5.61,
+  "ma20": true,
+  "verdict": "跟踪中(第8/10日)",
+  "bench": 1.1013,
+  "done": false,
+  "dayN": 8
+ },
+ {
+  "dSel": "2026-11-23",
+  "n": "CPO概念",
+  "v0": "真主线",
+  "z0": 4.49,
+  "dStart": "2026-11-23",
+  "dEnd": "2026-12-03",
+  "r10": 19.31,
+  "ex10": 18.21,
+  "mdd": -5.1,
+  "ma20": true,
+  "verdict": "跟踪中(第8/10日)",
+  "bench": 1.1013,
+  "done": false,
+  "dayN": 8
+ },
+ {
+  "dSel": "2026-11-23",
+  "n": "噪声防治",
+  "v0": "真热点",
+  "z0": 6.2,
+  "dStart": "2026-11-23",
+  "dEnd": "2026-12-03",
+  "r10": 13.73,
+  "ex10": 12.63,
+  "mdd": -6.89,
+  "ma20": true,
+  "verdict": "跟踪中(第8/10日)",
+  "bench": 1.1013,
+  "done": false,
+  "dayN": 8
+ },
+ {
+  "dSel": "2026-11-24",
+  "n": "文娱用品",
+  "v0": "真主线",
+  "z0": 3.04,
+  "dStart": "2026-11-24",
+  "dEnd": "2026-12-03",
+  "r10": 2.98,
+  "ex10": 1.71,
+  "mdd": -4.97,
+  "ma20": false,
+  "verdict": "跟踪中(第7/10日)",
+  "bench": 1.2754,
+  "done": false,
+  "dayN": 7
+ },
+ {
+  "dSel": "2026-11-26",
+  "n": "元件",
+  "v0": "真主线",
+  "z0": 3.66,
+  "dStart": "2026-11-26",
+  "dEnd": "2026-12-03",
+  "r10": 19.09,
+  "ex10": 16.55,
+  "mdd": -1.17,
+  "ma20": true,
+  "verdict": "跟踪中(第5/10日)",
+  "bench": 2.5332,
+  "done": false,
+  "dayN": 5
+ },
+ {
+  "dSel": "2026-11-26",
+  "n": "渔业",
+  "v0": "真热点",
+  "z0": 5.26,
+  "dStart": "2026-11-26",
+  "dEnd": "2026-12-03",
+  "r10": 0.11,
+  "ex10": -2.42,
+  "mdd": -4.7,
+  "ma20": true,
+  "verdict": "跟踪中(第5/10日)",
+  "bench": 2.5332,
+  "done": false,
+  "dayN": 5
+ },
+ {
+  "dSel": "2026-11-26",
+  "n": "贵金属",
+  "v0": "真热点",
+  "z0": 4.94,
+  "dStart": "2026-11-26",
+  "dEnd": "2026-12-03",
+  "r10": 10.0,
+  "ex10": 7.46,
+  "mdd": -1.3,
+  "ma20": true,
+  "verdict": "跟踪中(第5/10日)",
+  "bench": 2.5332,
+  "done": false,
+  "dayN": 5
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "华为概念",
+  "v0": "真主线",
+  "z0": 9.85,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 10.01,
+  "ex10": 8.62,
+  "mdd": -1.62,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "芯片概念",
+  "v0": "真主线",
+  "z0": 11.21,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 9.71,
+  "ex10": 8.33,
+  "mdd": -1.74,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "高带宽内存",
+  "v0": "真热点",
+  "z0": 15.44,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 13.73,
+  "ex10": 12.35,
+  "mdd": -1.81,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "华为欧拉",
+  "v0": "真热点",
+  "z0": 15.43,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 20.54,
+  "ex10": 19.16,
+  "mdd": -1.88,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "半导体",
+  "v0": "真热点",
+  "z0": 15.0,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 7.73,
+  "ex10": 6.35,
+  "mdd": -2.36,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "光刻机",
+  "v0": "真热点",
+  "z0": 14.76,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 13.8,
+  "ex10": 12.42,
+  "mdd": -1.76,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "电子化学品Ⅱ",
+  "v0": "真热点",
+  "z0": 14.74,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 10.51,
+  "ex10": 9.13,
+  "mdd": -0.81,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "中芯概念",
+  "v0": "真热点",
+  "z0": 14.32,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 9.0,
+  "ex10": 7.62,
+  "mdd": -2.0,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "先进封装",
+  "v0": "真热点",
+  "z0": 14.03,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 9.66,
+  "ex10": 8.28,
+  "mdd": -2.06,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "存储芯片",
+  "v0": "真热点",
+  "z0": 13.55,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 10.12,
+  "ex10": 8.74,
+  "mdd": -1.92,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "AI芯片",
+  "v0": "真热点",
+  "z0": 13.21,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 5.68,
+  "ex10": 4.3,
+  "mdd": -2.77,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "华为昇腾",
+  "v0": "真热点",
+  "z0": 12.7,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 18.24,
+  "ex10": 16.86,
+  "mdd": -1.66,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "通信技术",
+  "v0": "真主线",
+  "z0": 10.52,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 9.32,
+  "ex10": 7.94,
+  "mdd": -1.69,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "5G概念",
+  "v0": "真主线",
+  "z0": 10.06,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 8.58,
+  "ex10": 7.2,
+  "mdd": -1.64,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "半导体概念",
+  "v0": "真主线",
+  "z0": 12.03,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 9.95,
+  "ex10": 8.57,
+  "mdd": -1.56,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "MCU芯片",
+  "v0": "真主线",
+  "z0": 12.21,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 7.33,
+  "ex10": 5.95,
+  "mdd": -2.44,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-27",
+  "n": "智谱AI概念",
+  "v0": "真主线",
+  "z0": 12.09,
+  "dStart": "2026-11-27",
+  "dEnd": "2026-12-03",
+  "r10": 8.91,
+  "ex10": 7.53,
+  "mdd": -2.32,
+  "ma20": true,
+  "verdict": "跟踪中(第4/10日)",
+  "bench": 1.3812,
+  "done": false,
+  "dayN": 4
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "短剧互动游戏",
+  "v0": "真主线",
+  "z0": 6.33,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": -3.46,
+  "ex10": -3.79,
+  "mdd": -3.63,
+  "ma20": false,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "半导体",
+  "v0": "真热点",
+  "z0": 7.6,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": 0.12,
+  "ex10": -0.21,
+  "mdd": -2.36,
+  "ma20": true,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "消费电子",
+  "v0": "真热点",
+  "z0": 6.22,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": -0.35,
+  "ex10": -0.68,
+  "mdd": -2.27,
+  "ma20": true,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "华为昇腾",
+  "v0": "真主线",
+  "z0": 10.84,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": 6.67,
+  "ex10": 6.34,
+  "mdd": -1.66,
+  "ma20": true,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "影视院线",
+  "v0": "真主线",
+  "z0": 6.45,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": -5.22,
+  "ex10": -5.55,
+  "mdd": -5.22,
+  "ma20": false,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "通用设备",
+  "v0": "真热点",
+  "z0": 6.42,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": 1.05,
+  "ex10": 0.72,
+  "mdd": -1.62,
+  "ma20": true,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "自动化设备",
+  "v0": "真热点",
+  "z0": 7.37,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": -0.61,
+  "ex10": -0.94,
+  "mdd": -2.64,
+  "ma20": true,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "财税数字化",
+  "v0": "真热点",
+  "z0": 11.49,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": 5.02,
+  "ex10": 4.69,
+  "mdd": -1.65,
+  "ma20": true,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "机器人执行器",
+  "v0": "真热点",
+  "z0": 11.43,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": -2.16,
+  "ex10": -2.49,
+  "mdd": -2.16,
+  "ma20": true,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "智慧政务",
+  "v0": "真热点",
+  "z0": 10.79,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": 5.53,
+  "ex10": 5.2,
+  "mdd": -1.77,
+  "ma20": true,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "减速器",
+  "v0": "真热点",
+  "z0": 10.01,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": -2.52,
+  "ex10": -2.85,
+  "mdd": -2.71,
+  "ma20": true,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "华为欧拉",
+  "v0": "真主线",
+  "z0": 13.67,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": 6.04,
+  "ex10": 5.71,
+  "mdd": -1.88,
+  "ma20": true,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "光刻机",
+  "v0": "真热点",
+  "z0": 10.73,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": 2.77,
+  "ex10": 2.43,
+  "mdd": -1.76,
+  "ma20": true,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "高带宽内存",
+  "v0": "真热点",
+  "z0": 10.36,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": 3.05,
+  "ex10": 2.72,
+  "mdd": -1.81,
+  "ma20": true,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "汽车零部件",
+  "v0": "真热点",
+  "z0": 4.77,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": -0.5,
+  "ex10": -0.83,
+  "mdd": -1.42,
+  "ma20": true,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "TOPCon电池",
+  "v0": "真主线",
+  "z0": 6.38,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": -0.15,
+  "ex10": -0.48,
+  "mdd": -2.38,
+  "ma20": false,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "中韩自贸区",
+  "v0": "真主线",
+  "z0": 10.96,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": 0.02,
+  "ex10": -0.31,
+  "mdd": -0.94,
+  "ma20": true,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-11-30",
+  "n": "噪声防治",
+  "v0": "真热点",
+  "z0": 10.56,
+  "dStart": "2026-11-30",
+  "dEnd": "2026-12-03",
+  "r10": -0.42,
+  "ex10": -0.75,
+  "mdd": -1.73,
+  "ma20": true,
+  "verdict": "跟踪中(第3/10日)",
+  "bench": 0.3306,
+  "done": false,
+  "dayN": 3
+ },
+ {
+  "dSel": "2026-12-01",
+  "n": "房地产服务",
+  "v0": "真主线",
+  "z0": 3.49,
+  "dStart": "2026-12-01",
+  "dEnd": "2026-12-03",
+  "r10": -1.5,
+  "ex10": -2.6,
+  "mdd": -1.5,
+  "ma20": true,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 1.1006,
+  "done": false,
+  "dayN": 2
+ },
+ {
+  "dSel": "2026-12-01",
+  "n": "小金属",
+  "v0": "真主线",
+  "z0": 3.12,
+  "dStart": "2026-12-01",
+  "dEnd": "2026-12-03",
+  "r10": -0.37,
+  "ex10": -1.47,
+  "mdd": -0.37,
+  "ma20": true,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 1.1006,
+  "done": false,
+  "dayN": 2
+ },
+ {
+  "dSel": "2026-12-01",
+  "n": "稀土永磁",
+  "v0": "真主线",
+  "z0": 6.6,
+  "dStart": "2026-12-01",
+  "dEnd": "2026-12-03",
+  "r10": -1.75,
+  "ex10": -2.86,
+  "mdd": -1.75,
+  "ma20": true,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 1.1006,
+  "done": false,
+  "dayN": 2
+ },
+ {
+  "dSel": "2026-12-01",
+  "n": "金属新材料",
+  "v0": "真热点",
+  "z0": 3.7,
+  "dStart": "2026-12-01",
+  "dEnd": "2026-12-03",
+  "r10": 0.36,
+  "ex10": -0.74,
+  "mdd": -0.4,
+  "ma20": true,
+  "verdict": "跟踪中(第2/10日)",
+  "bench": 1.1006,
+  "done": false,
+  "dayN": 2
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "华为概念",
+  "v0": "真热点",
+  "z0": 3.25,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-03",
+  "r10": 0.83,
+  "ex10": 0.13,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 0.6964,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "VPN",
+  "v0": "真热点",
+  "z0": 6.8,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-03",
+  "r10": 4.23,
+  "ex10": 3.53,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 0.6964,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "IPv6",
+  "v0": "真热点",
+  "z0": 6.74,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-03",
+  "r10": 2.06,
+  "ex10": 1.36,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 0.6964,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "华为鲲鹏",
+  "v0": "真热点",
+  "z0": 5.63,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-03",
+  "r10": 2.91,
+  "ex10": 2.21,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 0.6964,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "数据安全",
+  "v0": "真热点",
+  "z0": 5.4,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-03",
+  "r10": 4.18,
+  "ex10": 3.48,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 0.6964,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "网络安全",
+  "v0": "真热点",
+  "z0": 5.07,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-03",
+  "r10": 3.37,
+  "ex10": 2.67,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 0.6964,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "华为昇腾",
+  "v0": "真热点",
+  "z0": 6.84,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-03",
+  "r10": 1.53,
+  "ex10": 0.83,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 0.6964,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "时空大数据",
+  "v0": "真热点",
+  "z0": 6.1,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-03",
+  "r10": 1.7,
+  "ex10": 1.0,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 0.6964,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "数字水印",
+  "v0": "真热点",
+  "z0": 5.0,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-03",
+  "r10": 1.29,
+  "ex10": 0.59,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 0.6964,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "航天装备Ⅱ",
+  "v0": "真主线",
+  "z0": 3.83,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-03",
+  "r10": 1.38,
+  "ex10": 0.68,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 0.6964,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "MLOps概念",
+  "v0": "真热点",
+  "z0": 5.93,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-03",
+  "r10": 3.52,
+  "ex10": 2.82,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 0.6964,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "通信技术",
+  "v0": "真热点",
+  "z0": 3.25,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-03",
+  "r10": 0.44,
+  "ex10": -0.26,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 0.6964,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "华为欧拉",
+  "v0": "真热点",
+  "z0": 6.75,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-03",
+  "r10": 1.24,
+  "ex10": 0.54,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 0.6964,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "芯片概念",
+  "v0": "真热点",
+  "z0": 2.85,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-03",
+  "r10": 0.57,
+  "ex10": -0.13,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 0.6964,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-02",
+  "n": "物联网",
+  "v0": "真热点",
+  "z0": 2.95,
+  "dStart": "2026-12-02",
+  "dEnd": "2026-12-03",
+  "r10": 1.07,
+  "ex10": 0.37,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第1/10日)",
+  "bench": 0.6964,
+  "done": false,
+  "dayN": 1
+ },
+ {
+  "dSel": "2026-12-03",
+  "n": "民爆概念",
+  "v0": "真主线",
+  "z0": 6.22,
+  "dStart": "2026-12-03",
+  "dEnd": "2026-12-03",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-03",
+  "n": "电子身份证",
+  "v0": "真热点",
+  "z0": 5.58,
+  "dStart": "2026-12-03",
+  "dEnd": "2026-12-03",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-03",
+  "n": "氦气概念",
+  "v0": "真热点",
+  "z0": 5.27,
+  "dStart": "2026-12-03",
+  "dEnd": "2026-12-03",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-03",
+  "n": "化学制品",
+  "v0": "真热点",
+  "z0": 3.1,
+  "dStart": "2026-12-03",
+  "dEnd": "2026-12-03",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-03",
+  "n": "工业气体",
+  "v0": "真热点",
+  "z0": 4.7,
+  "dStart": "2026-12-03",
+  "dEnd": "2026-12-03",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-03",
+  "n": "氟化工概念",
+  "v0": "真热点",
+  "z0": 3.73,
+  "dStart": "2026-12-03",
+  "dEnd": "2026-12-03",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-03",
+  "n": "数据安全",
+  "v0": "真热点",
+  "z0": 4.18,
+  "dStart": "2026-12-03",
+  "dEnd": "2026-12-03",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-03",
+  "n": "量子科技",
+  "v0": "真热点",
+  "z0": 4.62,
+  "dStart": "2026-12-03",
+  "dEnd": "2026-12-03",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-03",
+  "n": "PVDF概念",
+  "v0": "真热点",
+  "z0": 4.37,
+  "dStart": "2026-12-03",
+  "dEnd": "2026-12-03",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-03",
+  "n": "数字货币",
+  "v0": "真热点",
+  "z0": 4.19,
+  "dStart": "2026-12-03",
+  "dEnd": "2026-12-03",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-03",
+  "n": "熔盐储能",
+  "v0": "真热点",
+  "z0": 4.29,
+  "dStart": "2026-12-03",
+  "dEnd": "2026-12-03",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ },
+ {
+  "dSel": "2026-12-03",
+  "n": "VPN",
+  "v0": "真热点",
+  "z0": 4.23,
+  "dStart": "2026-12-03",
+  "dEnd": "2026-12-03",
+  "r10": 0.0,
+  "ex10": null,
+  "mdd": 0.0,
+  "ma20": true,
+  "verdict": "跟踪中(第0/10日)",
+  "bench": null,
+  "done": false,
+  "dayN": 0
+ }
+];
+
+function wavg(d){
+  var s=d.s, w=d.s_w||W, num=0, den=0;
+  for(var i=0;i<s.length;i++){ if(s[i]!==null&&s[i]!==undefined){ num+=s[i]*w[i]; den+=w[i]; } }
+  return den? num/den : 0;
+}
+function gateInfo(d){
+  if(!d.gate) return {t:"—",c:"",k:"pass"};
+  if(d.gate==="rebound") return {t:"↩ 超跌强反弹(z>"+num(d.z,1)+"%破MA20)",c:"gate-rebound",k:"rebound"};
+  if(d.gate==="ebb") return {t:"✗ 退潮(破MA20)",c:"gatebad",k:"ebb"};
+  if(d.gate==="cold") return {t:"✗ 未入围",c:"gatebad",k:"cold"};
+  if(d.gate==="unknown") return {t:"数据缺",c:"",k:"unknown"};
+  var p=[];
+  if(d.ma20!==undefined&&d.ma20!==null)p.push(d.ma20?"20日✓":"20日✗");
+  if(d.ma10!==undefined&&d.ma10!==null)p.push(d.ma10?"10日✓":"10日✗");
+  if(d.up3!==undefined&&d.up3!==null)p.push(d.up3?"连涨3✓":"连涨3✗");
+  var bad=p.join("").indexOf("✗")>=0;
+  return {t:p.length?p.join(" "):"✓ 通过",c:bad?"gatebad":"gateok",k:d.gate};
+}
+function label(d,a){
+  var g=gateInfo(d).k;
+  if(g==="ebb")return "退潮观察";
+  if(g==="cold")return "未入围";
+  if(g==="unknown")return a>=2.5?"待验证(门槛缺)":"待验证";
+  if(g==="rebound")return a>=3.5?"真主线":(a>=2.8?"真热点":"待验证");
+  if(g==="weak")return a>=3.0?"真热点":"待验证";
+  return a>=4.0?"真主线":(a>=3.2?"真热点":"待验证");
+}
+function cls(d,a){var g=gateInfo(d).k;if(g==="ebb")return"ebb";if(g==="cold")return"cold";if(g==="rebound")return"rebound";if(g==="weak")return a>=3.0?"watch":"rot";return a>=4.0?"main":(a>=3.2?"watch":"rot");}
+function fmt(v,unit){if(v===null||v===undefined)return "—";return v+unit;}
+function num(v,d){if(v===null||v===undefined||isNaN(v))return "—";return v.toFixed(d===undefined?2:d);}
+function render(){
+  var f=document.getElementById("filterSel").value;
+  var tb=document.getElementById("tbody");
+  var rows=[];
+  var arr=SEED.slice().sort(function(x,y){
+    var gx=gateInfo(x).k,gy=gateInfo(y).k;
+    var bx=(gx==="ebb"||gx==="cold")?1:0,by=(gy==="ebb"||gy==="cold")?1:0;
+    if(bx!==by)return bx-by;
+    return wavg(y)-wavg(x);
+  });
+  var ebbs=[],rebs=[];
+  var cnt={main:0,watch:0,rot:0,ebb:0,cold:0,rebound:0};
+  for(var i=0;i<arr.length;i++){
+    var d=arr[i],a=wavg(d),g=gateInfo(d),lab=label(d,a);
+    if(g.k==="ebb"){ebbs.push(d);cnt.ebb++;}
+    if(g.k==="cold")cnt.cold++;
+    if(g.k==="rebound"){rebs.push(d);cnt.rebound++;}
+    if(lab==="真主线")cnt.main++;
+    else if(lab==="真热点")cnt.watch++;
+    else if(lab==="待验证"||lab.indexOf("待验证")===0)cnt.rot++;
+    if(f==="main"&&lab!=="真主线")continue;
+    if(f==="watch"&&lab!=="真热点")continue;
+    if(f==="rot"&&lab.indexOf("待验证")!==0)continue;
+    if(f==="rebound"&&g.k!=="rebound")continue;
+    if(f==="ebb"&&g.k!=="ebb")continue;
+    if(f==="cold"&&g.k!=="cold")continue;
+    var bars="";
+    for(var j=0;j<6;j++){
+      var on=(d.s[j]!==null&&d.s[j]!==undefined&&j<Math.round(d.s[j]));
+      bars+='<i class="'+(on?"on":"")+'"></i>';
+    }
+    var zc=d.z>0?"up":(d.z<0?"dn":"");
+    var fc=d.f>0?"up":(d.f<0?"dn":"");
+    var ltag = (g.k==="rebound") ? '<span class="tagline rebound">超跌强反弹→'+lab+'</span>' : '<span class="tagline '+cls(d,a)+'">'+lab+'</span>';
+    var rc = (g.k==="rebound") ? ' class="rebound-cell"' : '';
+    rows.push("<tr"+(g.k==="rebound"?' class="rebound-row"':'')+">"+
+      "<td><b>"+d.n+"</b></td>"+
+      '<td class="'+zc+'">'+num(d.z,2)+"</td>"+
+      '<td class="'+fc+'">'+num(d.f,2)+"</td>"+
+      "<td>"+fmt(d.zt,"")+"</td><td>"+fmt(d.lb,"板")+"</td><td>"+fmt(d.vb,"")+"</td>"+
+      "<td>"+d.mr+"</td><td>"+d.pos+"</td><td>"+fmt(d.days," 天")+"</td><td>"+d.cat+"</td>"+
+      '<td class="'+g.c+'">'+g.t+"</td>"+
+      '<td><span class="score w6" title="六维(时间/资金/广度/位置/催化/启动) 权重1.0/1.2/1.2/0.6/0.8/1.4">'+bars+"</span></td>"+
+      '<td class="avg">'+num(a,2)+"</td>"+
+      "<td"+rc+">"+ltag+"</td>"+
+      "</tr>");
+  }
+  tb.innerHTML=rows.join("");
+  // KPI 自动统计
+  setKpi("kpiMain",cnt.main);
+  setKpi("kpiWatch",cnt.watch);
+  setKpi("kpiRot",cnt.rot);
+  setKpi("kpiEbb",cnt.ebb);
+  setKpi("kpiCold",cnt.cold);
+  setKpi("kpiReb",cnt.rebound);
+  var ez=document.getElementById("ebbZone");
+  try{renderTrack();}catch(e){}
+  if(ebbs.length){
+    var h='<div style="margin-top:12px;">';
+    for(var k=0;k<ebbs.length;k++){
+      var e=ebbs[k],m=wavg(e);
+      h+='<div class="ebbcard">🚫 <b>'+e.n+"</b>｜涨幅 "+num(e.z,2)+"%｜主力净额 "+num(e.f,2)+" 亿｜涨停 "+fmt(e.zt,"")+" 家｜均分 "+num(m,2)+
+         "——"+(e.gateMsg||"板块指数跌破 20 日均线，按 v2 规则：z≤3% 视为退潮，收复前反弹不算热点复活。")+"</div>";
+    }
+    h+="</div>";
+    ez.innerHTML=h;
+  }else{ez.innerHTML="";}
+}
+function verdictClass(v){
+  if(v&&v.indexOf("命中(强)")===0)return "t-hit";
+  if(v&&v.indexOf("命中(弱)")===0)return "t-weak";
+  return "t-pend";
+}
+function renderTrack(){
+  var tb=document.getElementById("trackBody");
+  var rows=[];
+  for(var i=0;i<TRACK.length;i++){
+    var t=TRACK[i];
+    var rcls=t.r10!=null?(t.r10>=0?"t-up":"t-dn"):"t-pend";
+    var ecls=t.ex10!=null?(t.ex10>=0?"t-up":"t-dn"):"t-pend";
+    var vc=verdictClass(t.verdict);
+    rows.push("<tr>"+
+      "<td><b>"+t.n+"</b></td>"+
+      "<td>"+t.dSel+"</td>"+
+      "<td>"+t.v0+"</td>"+
+      "<td>"+(t.done?"已完成":"跟踪中(第"+t.dayN+"/10日)")+"</td>"+
+      '<td class="'+rcls+'">'+(t.r10!=null?t.r10.toFixed(2):"—")+"</td>"+
+      '<td class="'+ecls+'">'+(t.ex10!=null?(t.ex10>=0?"+":"")+t.ex10.toFixed(2):"—")+"</td>"+
+      '<td class="t-pend">'+(t.mdd!=null?t.mdd.toFixed(2):"—")+"</td>"+
+      "<td>"+(t.ma20===true?"是":(t.ma20===false?"否":"—"))+"</td>"+
+      '<td class="'+vc+'">'+t.verdict+"</td>"+
+      "</tr>");
+  }
+  tb.innerHTML=rows.join("");
+}
+function exportJSON(){
+  var payload=JSON.stringify({sectors:SEED,track:TRACK},null,1);
+  var blob=new Blob([payload],{type:"application/json;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="sector-rotation-data_2026-12-03.json";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+render();
+/* 防御性修复：render() 中的 KPI 赋值若目标元素缺失会抛异常中断整个渲染
+   （历史缺陷：id 缺失导致 ebb 卡片区与 10 日跟踪表不渲染）。此处加空值保护。 */
+function setKpi(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+/* 防御性修复：renderTrack() 原先从未被调用，导致 10 日跟踪表恒为空。
+   现于 render() 末尾统一调用，并在筛选切换时同步刷新。 */
+function exportJSON(){
+  var payload=JSON.stringify({sectors:SEED,track:TRACK},null,1);
+  var blob=new Blob([payload],{type:"application/json;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="sector-rotation-data_2026-12-03.json";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+</script>
+</body>
+</html>
