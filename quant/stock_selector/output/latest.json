@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
-  "generated_at": "2026-12-03 15:48:42",
-  "data_date": "2026-12-01",
+  "generated_at": "2026-12-03 16:00:31",
+  "data_date": "2026-12-02",
   "market": {
     "regime": "防守",
     "trade_allowed": false,
@@ -434,10 +434,10 @@
     "sector_count": 16,
     "swing_eligible_sectors": 0,
     "short_eligible_sectors": 16,
-    "candidate_count": 27,
+    "candidate_count": 42,
     "swing_count": 0,
     "short_count": 3,
-    "rejected_count": 30
+    "rejected_count": 45
   },
   "swing": [],
   "short": [
@@ -768,6 +768,61 @@
   ],
   "rejected": [
     {
+      "code": "000506",
+      "name": "招金黄金",
+      "sector": "贵金属",
+      "lane": "none",
+      "role": "未知",
+      "grade": "淘汰",
+      "decision": "淘汰",
+      "score": 0.0,
+      "score_parts": {},
+      "features": {
+        "bars": 1280,
+        "enough_data": true,
+        "date": 20261201,
+        "close": 13.32,
+        "pct": -0.7452,
+        "ma5": 12.826,
+        "ma10": 12.586,
+        "ma20": 13.226,
+        "ma60": 15.6932,
+        "ma120": 15.3843,
+        "ma20_rising": true,
+        "ma60_rising": false,
+        "volume_ratio": 0.6817,
+        "amount_ratio": 0.8165,
+        "avg_amount20": 714510304.0,
+        "high20": 14.83,
+        "low20": 11.51,
+        "distance_high20": -10.1821,
+        "breakout20": false,
+        "pullback_depth": -10.1821,
+        "rsi14": 39.61,
+        "atr14": 0.8186,
+        "macd_daily_dif": -0.534432,
+        "macd_daily_dea": -0.72101,
+        "macd_daily_hist": 0.373156,
+        "macd_weekly_hist": -1.074808,
+        "return20": 9.2699,
+        "return60": -34.3842,
+        "rs20": 6.5939,
+        "recent3_down": false
+      },
+      "hard_fail_reasons": [
+        "板块不在最新日报候选池"
+      ],
+      "risk_tags": [
+        "板块映射失败"
+      ],
+      "trade_plan": {},
+      "candidate": {
+        "source": "leader_report:2026-12-03-行业板块龙头股分析报告.md",
+        "tier": 2
+      },
+      "sector_state": {}
+    },
+    {
       "code": "000889",
       "name": "中嘉博创",
       "sector": "X41",
@@ -929,6 +984,171 @@
       "candidate": {
         "source": "resonance",
         "tier": 4
+      },
+      "sector_state": {}
+    },
+    {
+      "code": "002037",
+      "name": "保利联合",
+      "sector": "化学制品",
+      "lane": "none",
+      "role": "未知",
+      "grade": "淘汰",
+      "decision": "淘汰",
+      "score": 0.0,
+      "score_parts": {},
+      "features": {
+        "bars": 1292,
+        "enough_data": true,
+        "date": 20261201,
+        "close": 7.26,
+        "pct": 3.5663,
+        "ma5": 6.528,
+        "ma10": 6.57,
+        "ma20": 6.768,
+        "ma60": 6.7533,
+        "ma120": 6.6581,
+        "ma20_rising": true,
+        "ma60_rising": false,
+        "volume_ratio": 2.7247,
+        "amount_ratio": 2.2713,
+        "avg_amount20": 109795592.4,
+        "high20": 7.95,
+        "low20": 5.9,
+        "distance_high20": -8.6792,
+        "breakout20": false,
+        "pullback_depth": -8.6792,
+        "rsi14": 53.79,
+        "atr14": 0.4543,
+        "macd_daily_dif": -0.010188,
+        "macd_daily_dea": -0.032549,
+        "macd_daily_hist": 0.044724,
+        "macd_weekly_hist": 0.199998,
+        "return20": 12.037,
+        "return60": 4.1607,
+        "rs20": 9.3611,
+        "recent3_down": false
+      },
+      "hard_fail_reasons": [
+        "板块不在最新日报候选池"
+      ],
+      "risk_tags": [
+        "板块映射失败"
+      ],
+      "trade_plan": {},
+      "candidate": {
+        "source": "leader_report:2026-12-03-行业板块龙头股分析报告.md",
+        "tier": 3
+      },
+      "sector_state": {}
+    },
+    {
+      "code": "002226",
+      "name": "江南化工",
+      "sector": "化学制品",
+      "lane": "none",
+      "role": "未知",
+      "grade": "淘汰",
+      "decision": "淘汰",
+      "score": 0.0,
+      "score_parts": {},
+      "features": {
+        "bars": 1292,
+        "enough_data": true,
+        "date": 20261201,
+        "close": 6.21,
+        "pct": 0.4854,
+        "ma5": 5.832,
+        "ma10": 5.536,
+        "ma20": 5.3545,
+        "ma60": 5.2052,
+        "ma120": 5.0347,
+        "ma20_rising": true,
+        "ma60_rising": true,
+        "volume_ratio": 1.3668,
+        "amount_ratio": 2.6546,
+        "avg_amount20": 331026172.8,
+        "high20": 6.25,
+        "low20": 4.78,
+        "distance_high20": -0.64,
+        "breakout20": false,
+        "pullback_depth": -0.64,
+        "rsi14": 74.11,
+        "atr14": 0.3207,
+        "macd_daily_dif": 0.207649,
+        "macd_daily_dea": 0.09584,
+        "macd_daily_hist": 0.223618,
+        "macd_weekly_hist": 0.254069,
+        "return20": 21.5264,
+        "return60": 20.3488,
+        "rs20": 18.8504,
+        "recent3_down": false
+      },
+      "hard_fail_reasons": [
+        "板块不在最新日报候选池"
+      ],
+      "risk_tags": [
+        "板块映射失败"
+      ],
+      "trade_plan": {},
+      "candidate": {
+        "source": "leader_report:2026-12-03-行业板块龙头股分析报告.md",
+        "tier": 1
+      },
+      "sector_state": {}
+    },
+    {
+      "code": "002246",
+      "name": "北化股份",
+      "sector": "化学制品",
+      "lane": "none",
+      "role": "未知",
+      "grade": "淘汰",
+      "decision": "淘汰",
+      "score": 0.0,
+      "score_parts": {},
+      "features": {
+        "bars": 1292,
+        "enough_data": true,
+        "date": 20261201,
+        "close": 22.57,
+        "pct": 2.4047,
+        "ma5": 20.774,
+        "ma10": 19.714,
+        "ma20": 20.1105,
+        "ma60": 22.1132,
+        "ma120": 20.8643,
+        "ma20_rising": true,
+        "ma60_rising": true,
+        "volume_ratio": 1.2199,
+        "amount_ratio": 1.5599,
+        "avg_amount20": 451429412.0,
+        "high20": 22.29,
+        "low20": 16.75,
+        "distance_high20": 1.2562,
+        "breakout20": true,
+        "pullback_depth": 1.2562,
+        "rsi14": 61.31,
+        "atr14": 1.2286,
+        "macd_daily_dif": -0.218672,
+        "macd_daily_dea": -0.686011,
+        "macd_daily_hist": 0.934676,
+        "macd_weekly_hist": -0.430821,
+        "return20": 10.3667,
+        "return60": 10.583,
+        "rs20": 7.6908,
+        "recent3_down": false
+      },
+      "hard_fail_reasons": [
+        "板块不在最新日报候选池"
+      ],
+      "risk_tags": [
+        "板块映射失败"
+      ],
+      "trade_plan": {},
+      "candidate": {
+        "source": "leader_report:2026-12-03-行业板块龙头股分析报告.md",
+        "tier": 2
       },
       "sector_state": {}
     },
@@ -1246,6 +1466,61 @@
       }
     },
     {
+      "code": "002716",
+      "name": "湖南白银",
+      "sector": "贵金属",
+      "lane": "none",
+      "role": "未知",
+      "grade": "淘汰",
+      "decision": "淘汰",
+      "score": 0.0,
+      "score_parts": {},
+      "features": {
+        "bars": 1282,
+        "enough_data": true,
+        "date": 20261201,
+        "close": 7.1,
+        "pct": -1.9337,
+        "ma5": 6.85,
+        "ma10": 6.743,
+        "ma20": 7.095,
+        "ma60": 8.3427,
+        "ma120": 8.5212,
+        "ma20_rising": false,
+        "ma60_rising": false,
+        "volume_ratio": 0.8126,
+        "amount_ratio": 0.898,
+        "avg_amount20": 886354800.0,
+        "high20": 8.1,
+        "low20": 6.21,
+        "distance_high20": -12.3457,
+        "breakout20": false,
+        "pullback_depth": -12.3457,
+        "rsi14": 40.62,
+        "atr14": 0.3986,
+        "macd_daily_dif": -0.280642,
+        "macd_daily_dea": -0.371852,
+        "macd_daily_hist": 0.182419,
+        "macd_weekly_hist": -0.384056,
+        "return20": 2.7496,
+        "return60": -34.5018,
+        "rs20": 0.0737,
+        "recent3_down": false
+      },
+      "hard_fail_reasons": [
+        "板块不在最新日报候选池"
+      ],
+      "risk_tags": [
+        "板块映射失败"
+      ],
+      "trade_plan": {},
+      "candidate": {
+        "source": "leader_report:2026-12-03-行业板块龙头股分析报告.md",
+        "tier": 3
+      },
+      "sector_state": {}
+    },
+    {
       "code": "002897",
       "name": "意华股份",
       "sector": "X41",
@@ -1296,6 +1571,61 @@
       "trade_plan": {},
       "candidate": {
         "source": "RDGP",
+        "tier": 2
+      },
+      "sector_state": {}
+    },
+    {
+      "code": "003007",
+      "name": "直真科技",
+      "sector": "软件开发",
+      "lane": "none",
+      "role": "未知",
+      "grade": "淘汰",
+      "decision": "淘汰",
+      "score": 0.0,
+      "score_parts": {},
+      "features": {
+        "bars": 1292,
+        "enough_data": true,
+        "date": 20261201,
+        "close": 33.64,
+        "pct": -3.6931,
+        "ma5": 31.728,
+        "ma10": 32.381,
+        "ma20": 33.582,
+        "ma60": 36.9533,
+        "ma120": 37.297,
+        "ma20_rising": false,
+        "ma60_rising": false,
+        "volume_ratio": 0.8974,
+        "amount_ratio": 1.483,
+        "avg_amount20": 146412273.8,
+        "high20": 38.57,
+        "low20": 28.53,
+        "distance_high20": -12.782,
+        "breakout20": false,
+        "pullback_depth": -12.782,
+        "rsi14": 45.12,
+        "atr14": 2.7329,
+        "macd_daily_dif": -1.164405,
+        "macd_daily_dea": -1.325964,
+        "macd_daily_hist": 0.323118,
+        "macd_weekly_hist": -1.066581,
+        "return20": -1.781,
+        "return60": -15.0505,
+        "rs20": -4.457,
+        "recent3_down": false
+      },
+      "hard_fail_reasons": [
+        "板块不在最新日报候选池"
+      ],
+      "risk_tags": [
+        "板块映射失败"
+      ],
+      "trade_plan": {},
+      "candidate": {
+        "source": "leader_report:2026-12-03-行业板块龙头股分析报告.md",
         "tier": 2
       },
       "sector_state": {}
@@ -1666,6 +1996,61 @@
       "candidate": {
         "source": "resonance",
         "tier": 4
+      },
+      "sector_state": {}
+    },
+    {
+      "code": "300139",
+      "name": "晓程科技",
+      "sector": "贵金属",
+      "lane": "none",
+      "role": "未知",
+      "grade": "淘汰",
+      "decision": "淘汰",
+      "score": 0.0,
+      "score_parts": {},
+      "features": {
+        "bars": 1292,
+        "enough_data": true,
+        "date": 20261201,
+        "close": 35.92,
+        "pct": -2.9714,
+        "ma5": 34.956,
+        "ma10": 34.248,
+        "ma20": 36.359,
+        "ma60": 40.9498,
+        "ma120": 41.7679,
+        "ma20_rising": true,
+        "ma60_rising": false,
+        "volume_ratio": 0.7655,
+        "amount_ratio": 0.8466,
+        "avg_amount20": 1246990249.6,
+        "high20": 42.95,
+        "low20": 31.13,
+        "distance_high20": -16.3679,
+        "breakout20": false,
+        "pullback_depth": -16.3679,
+        "rsi14": 40.97,
+        "atr14": 2.505,
+        "macd_daily_dif": -1.079615,
+        "macd_daily_dea": -1.465989,
+        "macd_daily_hist": 0.772748,
+        "macd_weekly_hist": -1.985668,
+        "return20": 12.7433,
+        "return60": -31.0953,
+        "rs20": 10.0673,
+        "recent3_down": false
+      },
+      "hard_fail_reasons": [
+        "板块不在最新日报候选池"
+      ],
+      "risk_tags": [
+        "板块映射失败"
+      ],
+      "trade_plan": {},
+      "candidate": {
+        "source": "leader_report:2026-12-03-行业板块龙头股分析报告.md",
+        "tier": 1
       },
       "sector_state": {}
     },
@@ -2146,6 +2531,61 @@
       "sector_state": {}
     },
     {
+      "code": "600328",
+      "name": "中盐化工",
+      "sector": "化学原料",
+      "lane": "none",
+      "role": "未知",
+      "grade": "淘汰",
+      "decision": "淘汰",
+      "score": 0.0,
+      "score_parts": {},
+      "features": {
+        "bars": 1292,
+        "enough_data": true,
+        "date": 20261201,
+        "close": 4.95,
+        "pct": -0.2016,
+        "ma5": 4.88,
+        "ma10": 4.945,
+        "ma20": 5.1545,
+        "ma60": 5.5652,
+        "ma120": 5.9449,
+        "ma20_rising": false,
+        "ma60_rising": false,
+        "volume_ratio": 0.7389,
+        "amount_ratio": 0.853,
+        "avg_amount20": 63168954.6,
+        "high20": 5.59,
+        "low20": 4.73,
+        "distance_high20": -11.449,
+        "breakout20": false,
+        "pullback_depth": -11.449,
+        "rsi14": 27.66,
+        "atr14": 0.145,
+        "macd_daily_dif": -0.17406,
+        "macd_daily_dea": -0.170554,
+        "macd_daily_hist": -0.007012,
+        "macd_weekly_hist": -0.026153,
+        "return20": -9.3407,
+        "return60": -22.8972,
+        "rs20": -12.0166,
+        "recent3_down": false
+      },
+      "hard_fail_reasons": [
+        "板块不在最新日报候选池"
+      ],
+      "risk_tags": [
+        "板块映射失败"
+      ],
+      "trade_plan": {},
+      "candidate": {
+        "source": "leader_report:2026-12-03-行业板块龙头股分析报告.md",
+        "tier": 1
+      },
+      "sector_state": {}
+    },
+    {
       "code": "600410",
       "name": "华胜天成",
       "sector": "物联网",
@@ -2246,6 +2686,116 @@
       }
     },
     {
+      "code": "600722",
+      "name": "金牛化工",
+      "sector": "化学原料",
+      "lane": "none",
+      "role": "未知",
+      "grade": "淘汰",
+      "decision": "淘汰",
+      "score": 0.0,
+      "score_parts": {},
+      "features": {
+        "bars": 1292,
+        "enough_data": true,
+        "date": 20261201,
+        "close": 14.28,
+        "pct": -9.9622,
+        "ma5": 14.584,
+        "ma10": 12.75,
+        "ma20": 12.08,
+        "ma60": 14.1682,
+        "ma120": 12.2768,
+        "ma20_rising": true,
+        "ma60_rising": false,
+        "volume_ratio": 0.9841,
+        "amount_ratio": 2.2805,
+        "avg_amount20": 952109918.4,
+        "high20": 16.49,
+        "low20": 9.83,
+        "distance_high20": -13.4021,
+        "breakout20": false,
+        "pullback_depth": -13.4021,
+        "rsi14": 64.55,
+        "atr14": 1.0464,
+        "macd_daily_dif": 0.431629,
+        "macd_daily_dea": -0.160057,
+        "macd_daily_hist": 1.183372,
+        "macd_weekly_hist": -0.358303,
+        "return20": 28.1867,
+        "return60": -15.0,
+        "rs20": 25.5107,
+        "recent3_down": false
+      },
+      "hard_fail_reasons": [
+        "板块不在最新日报候选池"
+      ],
+      "risk_tags": [
+        "板块映射失败"
+      ],
+      "trade_plan": {},
+      "candidate": {
+        "source": "leader_report:2026-12-03-行业板块龙头股分析报告.md",
+        "tier": 2
+      },
+      "sector_state": {}
+    },
+    {
+      "code": "601678",
+      "name": "滨化股份",
+      "sector": "化学原料",
+      "lane": "none",
+      "role": "未知",
+      "grade": "淘汰",
+      "decision": "淘汰",
+      "score": 0.0,
+      "score_parts": {},
+      "features": {
+        "bars": 1292,
+        "enough_data": true,
+        "date": 20261201,
+        "close": 4.28,
+        "pct": 1.182,
+        "ma5": 4.112,
+        "ma10": 4.159,
+        "ma20": 4.325,
+        "ma60": 5.1282,
+        "ma120": 5.7064,
+        "ma20_rising": false,
+        "ma60_rising": false,
+        "volume_ratio": 1.3143,
+        "amount_ratio": 1.423,
+        "avg_amount20": 198171124.0,
+        "high20": 4.78,
+        "low20": 3.89,
+        "distance_high20": -10.4603,
+        "breakout20": false,
+        "pullback_depth": -10.4603,
+        "rsi14": 38.89,
+        "atr14": 0.1607,
+        "macd_daily_dif": -0.22353,
+        "macd_daily_dea": -0.262812,
+        "macd_daily_hist": 0.078562,
+        "macd_weekly_hist": -0.430276,
+        "return20": -3.8202,
+        "return60": -35.7357,
+        "rs20": -6.4962,
+        "recent3_down": false
+      },
+      "hard_fail_reasons": [
+        "板块不在最新日报候选池"
+      ],
+      "risk_tags": [
+        "板块映射失败"
+      ],
+      "trade_plan": {},
+      "candidate": {
+        "source": "leader_report:2026-12-03-行业板块龙头股分析报告.md",
+        "tier": 3
+      },
+      "sector_state": {}
+    },
+    {
       "code": "603214",
       "name": "爱婴室",
       "sector": "专业连锁Ⅱ",
@@ -2301,6 +2851,61 @@
       "sector_state": {}
     },
     {
+      "code": "603232",
+      "name": "格尔软件",
+      "sector": "软件开发",
+      "lane": "none",
+      "role": "未知",
+      "grade": "淘汰",
+      "decision": "淘汰",
+      "score": 0.0,
+      "score_parts": {},
+      "features": {
+        "bars": 1292,
+        "enough_data": true,
+        "date": 20261201,
+        "close": 14.55,
+        "pct": 3.0453,
+        "ma5": 12.99,
+        "ma10": 12.517,
+        "ma20": 13.1435,
+        "ma60": 15.0178,
+        "ma120": 15.1059,
+        "ma20_rising": false,
+        "ma60_rising": false,
+        "volume_ratio": 3.8643,
+        "amount_ratio": 3.6031,
+        "avg_amount20": 120706597.6,
+        "high20": 14.49,
+        "low20": 11.01,
+        "distance_high20": 0.4141,
+        "breakout20": true,
+        "pullback_depth": 0.4141,
+        "rsi14": 51.58,
+        "atr14": 0.7929,
+        "macd_daily_dif": -0.508143,
+        "macd_daily_dea": -0.779214,
+        "macd_daily_hist": 0.542142,
+        "macd_weekly_hist": -0.123345,
+        "return20": 7.064,
+        "return60": -5.2734,
+        "rs20": 4.388,
+        "recent3_down": false
+      },
+      "hard_fail_reasons": [
+        "板块不在最新日报候选池"
+      ],
+      "risk_tags": [
+        "板块映射失败"
+      ],
+      "trade_plan": {},
+      "candidate": {
+        "source": "leader_report:2026-12-03-行业板块龙头股分析报告.md",
+        "tier": 1
+      },
+      "sector_state": {}
+    },
+    {
       "code": "605090",
       "name": "九丰能源",
       "sector": "燃气Ⅱ",
@@ -2352,6 +2957,116 @@
       "candidate": {
         "source": "resonance",
         "tier": 4
+      },
+      "sector_state": {}
+    },
+    {
+      "code": "688030",
+      "name": "山石网科",
+      "sector": "软件开发",
+      "lane": "none",
+      "role": "未知",
+      "grade": "淘汰",
+      "decision": "淘汰",
+      "score": 0.0,
+      "score_parts": {},
+      "features": {
+        "bars": 1292,
+        "enough_data": true,
+        "date": 20261201,
+        "close": 14.17,
+        "pct": 6.5414,
+        "ma5": 12.546,
+        "ma10": 12.45,
+        "ma20": 13.3015,
+        "ma60": 16.1813,
+        "ma120": 16.0848,
+        "ma20_rising": false,
+        "ma60_rising": false,
+        "volume_ratio": 2.7751,
+        "amount_ratio": 2.574,
+        "avg_amount20": 61524983.2,
+        "high20": 14.96,
+        "low20": 11.03,
+        "distance_high20": -5.2807,
+        "breakout20": false,
+        "pullback_depth": -5.2807,
+        "rsi14": 45.74,
+        "atr14": 0.9071,
+        "macd_daily_dif": -0.915145,
+        "macd_daily_dea": -1.136531,
+        "macd_daily_hist": 0.442773,
+        "macd_weekly_hist": -1.017863,
+        "return20": 2.4584,
+        "return60": -18.4695,
+        "rs20": -0.2175,
+        "recent3_down": false
+      },
+      "hard_fail_reasons": [
+        "板块不在最新日报候选池"
+      ],
+      "risk_tags": [
+        "板块映射失败"
+      ],
+      "trade_plan": {},
+      "candidate": {
+        "source": "leader_report:2026-12-03-行业板块龙头股分析报告.md",
+        "tier": 3
+      },
+      "sector_state": {}
+    },
+    {
+      "code": "688106",
+      "name": "金宏气体",
+      "sector": "电子化学品Ⅱ",
+      "lane": "none",
+      "role": "未知",
+      "grade": "淘汰",
+      "decision": "淘汰",
+      "score": 0.0,
+      "score_parts": {},
+      "features": {
+        "bars": 1293,
+        "enough_data": true,
+        "date": 20261202,
+        "close": 19.35,
+        "pct": 1.0444,
+        "ma5": 18.812,
+        "ma10": 18.539,
+        "ma20": 19.3565,
+        "ma60": 22.142,
+        "ma120": 26.9558,
+        "ma20_rising": true,
+        "ma60_rising": false,
+        "volume_ratio": 0.9466,
+        "amount_ratio": 1.1184,
+        "avg_amount20": 217766230.4,
+        "high20": 21.77,
+        "low20": 16.53,
+        "distance_high20": -11.1162,
+        "breakout20": false,
+        "pullback_depth": -11.1162,
+        "rsi14": 43.13,
+        "atr14": 1.1314,
+        "macd_daily_dif": -0.664425,
+        "macd_daily_dea": -0.872258,
+        "macd_daily_hist": 0.415666,
+        "macd_weekly_hist": -1.457208,
+        "return20": -1.3761,
+        "return60": -27.3921,
+        "rs20": -4.0521,
+        "recent3_down": false
+      },
+      "hard_fail_reasons": [
+        "板块不在最新日报候选池"
+      ],
+      "risk_tags": [
+        "板块映射失败"
+      ],
+      "trade_plan": {},
+      "candidate": {
+        "source": "leader_report:2026-12-03-行业板块龙头股分析报告.md",
+        "tier": 3
       },
       "sector_state": {}
     },
@@ -2615,6 +3330,61 @@
       }
     },
     {
+      "code": "688268",
+      "name": "华特气体",
+      "sector": "电子化学品Ⅱ",
+      "lane": "none",
+      "role": "未知",
+      "grade": "淘汰",
+      "decision": "淘汰",
+      "score": 0.0,
+      "score_parts": {},
+      "features": {
+        "bars": 1293,
+        "enough_data": true,
+        "date": 20261202,
+        "close": 101.16,
+        "pct": 1.069,
+        "ma5": 95.418,
+        "ma10": 91.852,
+        "ma20": 96.126,
+        "ma60": 110.8187,
+        "ma120": 144.7595,
+        "ma20_rising": false,
+        "ma60_rising": false,
+        "volume_ratio": 0.8277,
+        "amount_ratio": 1.0156,
+        "avg_amount20": 412841364.0,
+        "high20": 111.0,
+        "low20": 79.05,
+        "distance_high20": -8.8649,
+        "breakout20": false,
+        "pullback_depth": -8.8649,
+        "rsi14": 46.45,
+        "atr14": 6.7771,
+        "macd_daily_dif": -3.055273,
+        "macd_daily_dea": -4.869298,
+        "macd_daily_hist": 3.62805,
+        "macd_weekly_hist": -9.153809,
+        "return20": -0.2957,
+        "return60": -28.5593,
+        "rs20": -2.9717,
+        "recent3_down": false
+      },
+      "hard_fail_reasons": [
+        "板块不在最新日报候选池"
+      ],
+      "risk_tags": [
+        "板块映射失败"
+      ],
+      "trade_plan": {},
+      "candidate": {
+        "source": "leader_report:2026-12-03-行业板块龙头股分析报告.md",
+        "tier": 1
+      },
+      "sector_state": {}
+    },
+    {
       "code": "688347",
       "name": "华虹宏力",
       "sector": "半导体",
@@ -2831,6 +3601,61 @@
       "candidate": {
         "source": "RDGP",
         "tier": 1
+      },
+      "sector_state": {}
+    },
+    {
+      "code": "688549",
+      "name": "中巨芯",
+      "sector": "电子化学品Ⅱ",
+      "lane": "none",
+      "role": "未知",
+      "grade": "淘汰",
+      "decision": "淘汰",
+      "score": 0.0,
+      "score_parts": {},
+      "features": {
+        "bars": 780,
+        "enough_data": true,
+        "date": 20261201,
+        "close": 17.06,
+        "pct": -0.6985,
+        "ma5": 15.516,
+        "ma10": 15.384,
+        "ma20": 16.0275,
+        "ma60": 18.9258,
+        "ma120": 23.4262,
+        "ma20_rising": false,
+        "ma60_rising": false,
+        "volume_ratio": 1.1586,
+        "amount_ratio": 1.3011,
+        "avg_amount20": 683861124.8,
+        "high20": 18.88,
+        "low20": 13.54,
+        "distance_high20": -9.6398,
+        "breakout20": false,
+        "pullback_depth": -9.6398,
+        "rsi14": 48.74,
+        "atr14": 1.2579,
+        "macd_daily_dif": -0.59609,
+        "macd_daily_dea": -0.912993,
+        "macd_daily_hist": 0.633806,
+        "macd_weekly_hist": -2.064959,
+        "return20": 12.2368,
+        "return60": -30.6222,
+        "rs20": 9.5609,
+        "recent3_down": false
+      },
+      "hard_fail_reasons": [
+        "板块不在最新日报候选池"
+      ],
+      "risk_tags": [
+        "板块映射失败"
+      ],
+      "trade_plan": {},
+      "candidate": {
+        "source": "leader_report:2026-12-03-行业板块龙头股分析报告.md",
+        "tier": 2
       },
       "sector_state": {}
     }
