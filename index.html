@@ -605,6 +605,23 @@ text-decoration:none;border-bottom:1px solid var(--accent)}
 .resonance-lead{font-size:12px;color:#374151;margin-bottom:10px;line-height:1.7}
 .resonance-note{font-size:11px;color:#475569;margin-top:8px;line-height:1.6}
 .resonance-head-meta{color:#D1D5DB !important}
+/* 选股复盘：选股方法 5 日追踪 */
+.tracking-filter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 10px;font-size:12px;color:#374151}
+.tracking-filter select{border:1px solid #D1D5DB;border-radius:6px;background:#fff;color:#1F2937;padding:4px 8px;font-size:12px}
+.tracking-export{border:1px solid #2563EB;border-radius:6px;background:#2563EB;color:#fff;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit}
+.tracking-export:hover{background:#1D4ED8}
+.tracking-verdict{display:inline-block;border-radius:4px;padding:1px 6px;font-size:11px;font-weight:600}
+.tracking-verdict.ok{background:#FEE2E2;color:#B91C1C}
+.tracking-verdict.bad{background:#D1FAE5;color:#0B7A4B}
+.tracking-verdict.warn{background:#FEF3C7;color:#92400E}
+.tracking-verdict.idle{background:#F3F4F6;color:#6B7280}
+.tracking-row{cursor:pointer}
+.tracking-detail > td{background:#F8FAFC !important;white-space:normal;text-align:left;padding:8px 10px;color:#334155}
+.tracking-detail .sentiment-table{min-width:720px}
+.tracking-kpis{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tracking-kpi{flex:1;min-width:120px;background:#F8FAFC;border:1px solid #E5E7EB;border-radius:8px;padding:8px 10px}
+.tracking-kpi b{display:block;color:#111827;font-size:16px;line-height:1.4}
+.tracking-kpi span{color:#6B7280;font-size:11px}
 .resonance-risk{display:inline-block;background:#FEE2E2;color:#B91C1C;border:1px solid #FCA5A5;border-radius:4px;padding:1px 6px;margin:1px 3px 1px 0;font-size:11px;font-weight:600}
 .resonance-risk-none{color:#9CA3AF;font-size:11px}
 /* 主力追踪选股：个股深度页顶部独立卡片 */
@@ -800,7 +817,7 @@ var NAV = [
     {id:"quant/stock_selector",name:"选股雷达",icon:"crosshair"}
   ]},
   {label:"交易管理",items:[
-    {id:"04-投资复盘",name:"日度复盘",icon:"sun"},
+    {id:"04-投资复盘",name:"选股复盘",icon:"sun"},
     {id:"04-投资复盘",name:"月度复盘",icon:"calendar-month"}
   ]},
   {label:"投研研究",items:[
@@ -815,7 +832,7 @@ var NAV = [
   ]}
 ];
 
-var README = {"03-A股盘面信息|||每日盘面": "存放A股每日大盘走势、主要指数表现、成交额、涨跌家数等盘面速览。", "03-A股盘面信息|||板块轮动": "存放A股板块轮动分析、行业涨跌幅排名、资金在板块间的流动趋势判断。", "03-A股盘面信息|||行业板块龙头股分析": "存放各行业板块龙头股筛选与分析报告，含龙头识别、竞争格局与资金关注度。", "04-投资复盘|||日度复盘": "存放每日投资操作的复盘总结，包括当日交易回顾、得失分析与次日计划。", "04-投资复盘|||月度复盘": "存放月度投资绩效分析、资产配置回顾与下一阶段策略调整。", "01-投研信息收集|||宏观研究": "存放宏观经济数据跟踪、GDP/CPI/PMI等核心指标分析、货币政策与财政政策研究。页面上半页为黄金/原油/美债/汇率近一周波动曲线，下半页为中国宏观政策信息。", "01-投研信息收集|||券商研报": "存放各大券商（中信、华泰、中金、国泰君安等）的研究报告、晨会纪要、策略报告。", "05-行业与个股分析|||行业研究": "存放行业深度研究报告、行业景气度跟踪、产业链分析及竞争格局研判。", "05-行业与个股分析|||个股深度": "存放个股深度研究报告，包括商业模式、护城河、成长性、管理层等全面分析。", "05-行业与个股分析|||财务分析": "本区已嵌入「个股财务分析」自动工具：输入名称或代码即生成盈利/健康/现金流/成长/同业/估值/综合评分报告并可导出 PDF（含封面/水印/页眉）；同时保留模块说明与模板文档。", "05-行业与个股分析|||估值模型": "本区已嵌入「个股估值模型」自动工具：输入名称或代码即按「个股估值」技能框架（判类型→选主尺 DCF/PE/PEG/PS/PB→两把尺子交叉验证）测算内在价值区间与安全边际，并可一键生成 PDF 进入下方文档列表；同时保留模块说明文档。", "06-投资策略分析|||策略回测": "本区已嵌入「策略回测工作台」：默认划分 9 个分区（可手动增加/删除/排序/折叠），每个分区展示一种策略——策略名称（手动填写）、策略程序文件（本机选择或按路径载入）、策略说明与使用文档、策略回测情况（回测区间/收益/回撤/夏普/胜率等 12 项指标）、策略风险与注意事项；内容自动存本机浏览器，可导出/导入 JSON，也可把单个策略导出为报告并归档到下方文档列表。", "06-投资策略分析|||组合管理": "存放投资组合配置方案、仓位记录、再平衡计划及组合绩效归因分析。", "01-投研信息收集|||每日晨报": "每日盘前晨报，覆盖隔夜美股、欧股、亚太、贵金属、原油、汇率美债及A股资金面，自动加载 data/ 目录下最新一份按日期命名的晨报 Markdown。"};
+var README = {"03-A股盘面信息|||每日盘面": "存放A股每日大盘走势、主要指数表现、成交额、涨跌家数等盘面速览。", "03-A股盘面信息|||板块轮动": "存放A股板块轮动分析、行业涨跌幅排名、资金在板块间的流动趋势判断。", "03-A股盘面信息|||行业板块龙头股分析": "存放各行业板块龙头股筛选与分析报告，含龙头识别、竞争格局与资金关注度。", "04-投资复盘|||选股复盘": "存放选股方法 5 日追踪验证表及每日复盘草稿，包括当日交易回顾、得失分析与次日计划。", "04-投资复盘|||月度复盘": "存放月度投资绩效分析、资产配置回顾与下一阶段策略调整。", "01-投研信息收集|||宏观研究": "存放宏观经济数据跟踪、GDP/CPI/PMI等核心指标分析、货币政策与财政政策研究。页面上半页为黄金/原油/美债/汇率近一周波动曲线，下半页为中国宏观政策信息。", "01-投研信息收集|||券商研报": "存放各大券商（中信、华泰、中金、国泰君安等）的研究报告、晨会纪要、策略报告。", "05-行业与个股分析|||行业研究": "存放行业深度研究报告、行业景气度跟踪、产业链分析及竞争格局研判。", "05-行业与个股分析|||个股深度": "存放个股深度研究报告，包括商业模式、护城河、成长性、管理层等全面分析。", "05-行业与个股分析|||财务分析": "本区已嵌入「个股财务分析」自动工具：输入名称或代码即生成盈利/健康/现金流/成长/同业/估值/综合评分报告并可导出 PDF（含封面/水印/页眉）；同时保留模块说明与模板文档。", "05-行业与个股分析|||估值模型": "本区已嵌入「个股估值模型」自动工具：输入名称或代码即按「个股估值」技能框架（判类型→选主尺 DCF/PE/PEG/PS/PB→两把尺子交叉验证）测算内在价值区间与安全边际，并可一键生成 PDF 进入下方文档列表；同时保留模块说明文档。", "06-投资策略分析|||策略回测": "本区已嵌入「策略回测工作台」：默认划分 9 个分区（可手动增加/删除/排序/折叠），每个分区展示一种策略——策略名称（手动填写）、策略程序文件（本机选择或按路径载入）、策略说明与使用文档、策略回测情况（回测区间/收益/回撤/夏普/胜率等 12 项指标）、策略风险与注意事项；内容自动存本机浏览器，可导出/导入 JSON，也可把单个策略导出为报告并归档到下方文档列表。", "06-投资策略分析|||组合管理": "存放投资组合配置方案、仓位记录、再平衡计划及组合绩效归因分析。", "01-投研信息收集|||每日晨报": "每日盘前晨报，覆盖隔夜美股、欧股、亚太、贵金属、原油、汇率美债及A股资金面，自动加载 data/ 目录下最新一份按日期命名的晨报 Markdown。"};
 README["06-投资策略分析|||道一财经"] = "道一财经每日财经视频工作台：AI 汇总每日盘面、市场情绪、每日晨报、板块轮动、行业板块龙头股分析和选股雷达，生成约3-5分钟视频口播稿、分镜与录制提示，并归档每日录制视频。";
 README["quant/stock_selector|||选股雷达"] = "从主线与热点板块中筛选波段龙头、趋势中军和短线机会。先过市场总闸与板块资格，再评估价格、成交量、主力资金、MACD、基本面及交易条件；允许没有机会，所有淘汰原因可追踪。";
 README["03-A股盘面信息|||市场情绪"] = "市场情绪与仓位参考实时看板：牛股王 Smartbeta 情绪评分与档位研判、板块情绪榜（领涨/领跌）、四大指数与两市成交额、五档仓位控制参考。情绪为逆向指标，冰点分批布局、过热严控回撤。";
@@ -978,6 +995,9 @@ function selectItem(el) {
     html += buildValuationSectionShell();
   } else if (dirKey === 'quant/stock_selector' && name === '选股雷达') {
     html += buildSelectorRadarShell();
+  } else if (name === '选股复盘') {
+    // 选股复盘：顶部嵌入选股方法 5 日追踪验证表（数据由 tools/update_selection_tracking.py 盘后生成）
+    html += buildSelectionTrackingShell();
   } else if (name === '个股深度') {
     // 个股深度：顶部嵌入「共振优选」分层过滤选股表（数据由 resonance_picker.py 生成）
     html += buildResonanceShell();
@@ -1024,6 +1044,10 @@ function selectItem(el) {
   // 板块轮动：直接嵌入报告页面
   if (dirKey === '03-A股盘面信息' && name === '板块轮动') {
     renderSectorRotation();
+  }
+  // 选股复盘：渲染选股方法 5 日追踪验证表
+  if (name === '选股复盘') {
+    renderSelectionTracking();
   }
   // 个股深度：渲染主力追踪与共振优选选股表
   if (name === '个股深度') {
@@ -1505,7 +1529,7 @@ function loadMorningReport() {
 
 // ============ 宏观研究页（上半页：全球资产波动 / 下半页：中国宏观政策） ============
 // 离线快照：由 tools/refresh_macro.py 自动注入；用 file:// 直接打开时无法 fetch，回退到这里
-var MACRO_SNAPSHOT = /*MACRO_DATA_START*/{"updated": "2026-12-03 08:56", "markets": [{"key": "gold", "name": "国际黄金（COMEX 黄金连续）", "unit": "美元/盎司", "source": "新浪财经 · 外盘期货", "note": "", "lines": [{"label": "COMEX 黄金", "field": "v", "color": "#F5C542"}], "points": [{"d": "11-26", "v": 3593.1}, {"d": "11-27", "v": 3681.1}, {"d": "11-30", "v": 3652.8}, {"d": "12-01", "v": 3632.0}, {"d": "12-02", "v": 3686.0}, {"d": "12-03", "v": 3669.7}]}, {"key": "brent", "name": "布伦特原油（ICE Brent 连续）", "unit": "美元/桶", "source": "新浪财经 · 外盘期货", "note": "", "lines": [{"label": "布伦特原油", "field": "v", "color": "#FF7A45"}], "points": [{"d": "11-25", "v": 90.7}, {"d": "11-26", "v": 91.7}, {"d": "11-27", "v": 90.74}, {"d": "11-30", "v": 90.62}, {"d": "12-01", "v": 94.76}, {"d": "12-02", "v": 95.76}]}, {"key": "ust", "name": "美债收益率（10 年期 / 30 年期）", "unit": "%", "source": "FRED · DGS10 / DGS30", "note": "美债数据公布较市场价滞后 1—2 个交易日", "lines": [{"label": "10 年期", "field": "v10", "color": "#00E5FF"}, {"label": "30 年期", "field": "v30", "color": "#8B5CF6"}], "points": [{"d": "11-23", "v10": 4.92, "v30": 5.29}, {"d": "11-24", "v10": 4.91, "v30": 5.3}, {"d": "11-25", "v10": 4.85, "v30": 5.24}, {"d": "11-27", "v10": 4.94, "v30": 5.33}, {"d": "11-30", "v10": 4.93, "v30": 5.31}, {"d": "12-01", "v10": 5.06, "v30": 5.41}]}, {"key": "cny", "name": "人民币汇率（USD/CNY）", "unit": "CNY", "source": "Frankfurter · ECB 参考汇率", "note": "数值上行代表人民币贬值、美元升值", "lines": [{"label": "USD/CNY", "field": "v", "color": "#10B981"}], "points": [{"d": "11-25", "v": 6.6757}, {"d": "11-26", "v": 6.6602}, {"d": "11-27", "v": 6.6544}, {"d": "11-30", "v": 6.6525}, {"d": "12-01", "v": 6.6646}, {"d": "12-02", "v": 6.6605}]}], "policies": [{"date": "2026-12-02", "tag": "产业政策", "title": "国资委组建中国特种化工集团，央企名录增至101家", "summary": "经国务院批准，国务院国资委12月2日公告组建中国特种化工集团有限公司，由国资委代表国务院履行出资人职责，列入央企名录序号第10位，国资委监管央企增至101家。新集团聚焦特种化工领域关键技术和核心产品，通过资源整合提升产业集中度和国际竞争力，两家A股上市公司将划入，是央企专业化整合在化工领域的又一实质性动作，利好化工行业整合及重组预期标的。", "source": "国务院国资委 / 新华社"}, {"date": "2026-12-02", "tag": "产业政策", "title": "九部门印发“人工智能+城市治理”行动意见", "summary": "住建部、国家发改委等9部门12月2日联合印发《关于实施“人工智能+城市治理”行动的意见》，明确到2030年建成一批标志性创新工程，打造一批高水平、自主可控的“城市治理智能体”，构建平台体系与生态体系；健全多元投入机制，开展试点城市建设，引导创投基金、社会资本参与场景开发运营，鼓励京津冀、长三角、粤港澳大湾区率先探索协同治理。利好智慧城市、算力与AI应用产业链。", "source": "住建部、国家发改委 / 新华社"}, {"date": "2026-12-02", "tag": "产业政策", "title": "工信部拟制定《人形机器人 伦理设计要求》强制性国标", "summary": "工信部12月2日发布公示，公开征求《人形机器人 伦理设计要求》强制性国家标准制修订计划项目意见，拟建立覆盖人形机器人全生命周期的统一伦理设计底线与技术管控体系，补齐国内人形机器人伦理领域强制标准空白；同日公示《人形机器人 电气安全要求》等9项强制性国标制修订计划，产业配套标准加速完善，利好机器人产业链规范化发展。", "source": "工业和信息化部 / 新华社"}, {"date": "2026-12-02", "tag": "内需消费", "title": "中办国办印发意见推进基础教育高质量发展", "summary": "中办、国办12月2日发布《关于深入推进基础教育高质量发展的意见》，提出到2030年九年义务教育优质均衡水平显著提升，免费教育范围稳步扩大，普通高中学位供给持续增加；同时严控学科类校外培训、规范非学科类培训，完善教育经费保障机制，减轻家庭教育支出负担，促进教育公平与质量提升。教育信息化、职业教育与课后服务相关板块值得关注。", "source": "中办、国办 / 新华社"}, {"date": "2026-12-02", "tag": "法治监管", "title": "市场监管总局：“十五五”强化重点领域反垄断执法", "summary": "市场监管总局12月2日召开专题新闻发布会，介绍“十五五”时期反垄断工作安排，将开展反垄断执法护企等专项行动，查办并曝光一批重大典型垄断案件；依法规制平台企业利用数据和算法、技术、资本优势以及平台规则从事的垄断行为，严厉打击医药领域控销断货、协同涨价等垄断行为，增强执法威慑力。平台经济与医药流通领域合规压力上升。", "source": "市场监管总局 / 央视新闻"}, {"date": "2026-12-02", "tag": "投资抓手", "title": "发改委部署首批136项标志性重大应用场景项目", "summary": "国家发改委近日会同有关部门召开会议，对首批136项标志性重大应用场景项目建设组织实施工作进行部署，提出发挥好场景培育开放新型政策工具和重大项目牵引带动作用，推动场景资源开放，拓宽中小企业、民营企业和科研单位参与渠道，增强要素保障，完善监管和风险防控体系，标志场景政策从谋划迈向规模化落地。利好AI应用、智能装备等场景侧产业链。", "source": "国家发改委 / 上海证券报"}, {"date": "2026-12-01", "tag": "货币政策", "title": "央行单日净投放3135亿元，10年期国债收益率创历史新低", "summary": "央行12月1日开展13970亿元隔夜逆回购（利率1.25%），对冲当日10835亿元到期后单日净投放3135亿元，为连续第二日大额净投放，11月23日以来累计净投放约7040亿元，月初资金面明显转松。叠加同业活期存款利率下调至1.25%，银行间主要利率债收益率全线下行，10年期国债收益率刷新历史低点，30年期国债收益率降至2.01%附近，利好债市与高股息资产估值。", "source": "中国人民银行 / 上海证券报 / 财联社"}, {"date": "2026-12-01", "tag": "产业政策", "title": "发改委、能源局印发《虚拟电厂参与电力市场交易工作指引》", "summary": "国家发改委办公厅、国家能源局综合司12月1日印发《虚拟电厂参与电力市场交易工作指引》，围绕调节能力分级、分层注册、多市场参与、结算披露、调度衔接构建闭环制度：建立以聚合单元为核心的分级制度，确立三级注册体系，鼓励以报量报价方式参与日前现货市场，支持探索实时现货并拉大限价范围。截至2026年6月底全国已投运虚拟电厂592个、最大调节能力2042.8万千瓦，利好电力信息化、储能、负荷聚合产业链。", "source": "国家发改委 / 国家能源局 / 证券日报"}, {"date": "2026-12-01", "tag": "内需消费", "title": "对法国等49国单方面免签政策延长至2028年12月31日", "summary": "为进一步扩大高水平对外开放、便利中外人员往来，中方决定对法国等49国单方面免签政策延长至2028年12月31日24时。上述国家持普通护照人员来华经商、旅游、探亲、交流、过境不超过30天可免签入境。叠加入境消费与离境退税持续放量（北京前10个月离境退税申请单同比增长近4倍），免签延期利好航空机场、旅游酒店、免税与口岸消费产业链。", "source": "外交部 / 央广网"}, {"date": "2026-12-01", "tag": "法治监管", "title": "商务部就欧盟碳边境调节机制扩围对我国贸易影响公开征求意见", "summary": "商务部12月1日发布公告，就欧盟碳边境调节机制（CBAM）及其扩大适用范围对中国贸易的影响开展调查并公开征求意见，意见反馈截至12月31日。欧盟CBAM首批覆盖钢铁、铝、水泥、化肥、电力、氢等产品，且正研究扩大至机械、汽车零部件等下游品类，出口企业面临碳数据核算与附加成本上升压力。此次调查为后续中方对外磋商与应对举措提供依据，关注钢铁、铝材、化工及机电出口链的成本与竞争力变化。", "source": "商务部 / 财经早报"}, {"date": "2026-12-01", "tag": "资本市场", "title": "三项资本市场新规今日施行：严打违规减持、规范基金风格漂移、强化账款信息披露", "summary": "证监会“违规转让证券案件行政处罚实施规则”自12月1日起施行，将违规转让证券细分为限制转让期内转让、卖出时间或数量不符、收购中违规转让等四类，差异化设置裁量阶次，严厉打击违规减持；中基协“公开募集证券投资基金主题投资风格管理指引”同步施行，规范主题基金风格漂移，强化管理人风格管理与托管人监督；交易商协会债务融资工具账款信息披露新规同日落地。法治监管供给密集，利好市场公平与中小投资者保护。", "source": "证监会 / 中基协 / 央广财经早报"}, {"date": "2026-12-01", "tag": "投资抓手", "title": "发改委《对外投资管理办法》今日施行，2017年境外投资办法同步废止", "summary": "国家发改委令第49号《对外投资管理办法》自12月1日起施行，2017年《企业境外投资管理办法》同步废止。新办法将投资者范围明确为境内企业、其他组织和居民个人，完善境外再投资报告、信息年度报告与重大不利情况报告制度，对金额大、涉外交关系的项目增设前期工作报告制度；配套格式文本（2026年版）同日发布。QDII、港股通、跨境理财通等金融渠道投资不受影响，企业出海规范性与海外权益保护同步加强。", "source": "国家发改委 / 中国政府网"}], "insight": {"headline": "本周主线看布伦特原油：一周上涨 +5.58%，最新 95.76，美债 10Y 上行 +14bp 至 5.06%。", "items": [{"k": "国际黄金", "chg": "+2.13%", "text": "金价周内走强，利好黄金矿业与珠宝零售（资源自给率高者弹性更大）；避险情绪升温通常压制风险偏好，注意成长股回调压力。", "tone": "up"}, {"k": "布伦特原油", "chg": "+5.58%", "text": "油价走强直接利好油气开采、油服、炼化（上游弹性最大），但会压制航空、物流、化纤等中下游成本端。", "tone": "up"}, {"k": "美债 10Y", "chg": "+14bp", "text": "收益率上行对高估值成长股（AI、半导体、创新药）的贴现率不友好，注意高位品种的估值压力；银行、保险等价值板块相对受益。", "tone": "up"}, {"k": "人民币汇率", "chg": "-0.23%", "text": "人民币周内升值（USD/CNY 下行），利好外资流入及航空、造纸等美元负债较重行业，出口链的汇兑收益与价格竞争力相对承压。", "tone": "down"}]}}/*MACRO_DATA_END*/;
+var MACRO_SNAPSHOT = /*MACRO_DATA_START*/{"updated": "2026-12-04 08:56", "markets": [{"key": "gold", "name": "国际黄金（COMEX 黄金连续）", "unit": "美元/盎司", "source": "新浪财经 · 外盘期货", "note": "", "lines": [{"label": "COMEX 黄金", "field": "v", "color": "#F5C542"}], "points": [{"d": "11-27", "v": 3681.1}, {"d": "11-30", "v": 3652.8}, {"d": "12-01", "v": 3632.0}, {"d": "12-02", "v": 3686.0}, {"d": "12-03", "v": 3758.4}, {"d": "12-04", "v": 3761.7}]}, {"key": "brent", "name": "布伦特原油（ICE Brent 连续）", "unit": "美元/桶", "source": "新浪财经 · 外盘期货", "note": "", "lines": [{"label": "布伦特原油", "field": "v", "color": "#FF7A45"}], "points": [{"d": "11-26", "v": 91.7}, {"d": "11-27", "v": 90.74}, {"d": "11-30", "v": 90.62}, {"d": "12-01", "v": 94.76}, {"d": "12-02", "v": 95.76}, {"d": "12-03", "v": 92.89}]}, {"key": "ust", "name": "美债收益率（10 年期 / 30 年期）", "unit": "%", "source": "FRED · DGS10 / DGS30", "note": "美债数据公布较市场价滞后 1—2 个交易日", "lines": [{"label": "10 年期", "field": "v10", "color": "#00E5FF"}, {"label": "30 年期", "field": "v30", "color": "#8B5CF6"}], "points": [{"d": "11-24", "v10": 4.91, "v30": 5.3}, {"d": "11-25", "v10": 4.85, "v30": 5.24}, {"d": "11-27", "v10": 4.94, "v30": 5.33}, {"d": "11-30", "v10": 4.93, "v30": 5.31}, {"d": "12-01", "v10": 5.06, "v30": 5.41}, {"d": "12-02", "v10": 5.07, "v30": 5.42}]}, {"key": "cny", "name": "人民币汇率（USD/CNY）", "unit": "CNY", "source": "Frankfurter · ECB 参考汇率", "note": "数值上行代表人民币贬值、美元升值", "lines": [{"label": "USD/CNY", "field": "v", "color": "#10B981"}], "points": [{"d": "11-26", "v": 6.6602}, {"d": "11-27", "v": 6.6544}, {"d": "11-30", "v": 6.6525}, {"d": "12-01", "v": 6.6646}, {"d": "12-02", "v": 6.6605}, {"d": "12-03", "v": 6.6587}]}], "policies": [{"date": "2026-12-04", "tag": "货币政策", "title": "央行开展8000亿元买断式逆回购，净投放3000亿元护航跨年", "summary": "央行公告12月4日开展8000亿元买断式逆回购，期限3个月（91天），到期2027年3月5日；本月有5000亿元同期限操作到期，为加量续作、净投放3000亿元（11月为净回笠2000亿元）。操作期限覆盖跨年、春节及一季度初，对冲跨年备付、春节取现与政府债券发行扰动，并稳定信用债波动后的市场预期。", "source": "中国人民银行 / 证券日报"}, {"date": "2026-12-03", "tag": "货币政策", "title": "潘功胜：完善人工智能企业融资支持体系", "summary": "央行行长潘功胜在央行—国际货币基金组织“人工智能、货币政策和金融稳定”高级别会议上表示，将完善人工智能企业融资支持体系，提升融资对科技创新的支持强度和多元化水平；稳妥推进AI在货币政策形势分析、金融风险识别、金融监管服务等领域应用，并持续评估AI对经济增长和金融稳定的影响。", "source": "中国人民银行 / 新华财经"}, {"date": "2026-12-03", "tag": "投资抓手", "title": "发改委向民企推介46个项目，总投资901亿元", "summary": "国家发改委民营局召开民营企业座谈会，集中推介46个投资项目，涉及农业、水利、市政设施、交通运输、能源等领域，预计总投资901亿元，计划引入民间资本88亿元；支持民企通过独资、控股、参股、债权、特许经营等多种方式参与，激发民间投资活力。", "source": "国家发展改革委 / 新华财经"}, {"date": "2026-12-03", "tag": "产业政策", "title": "工信部量子信息三个标准工作组组建，国标研制提速", "summary": "工信部量子信息标准化技术委员会发布通知，任命基础共性、量子通信、量子计算三个工作组组长、副组长，任期五年，加快推动量子信息领域标准研制。叠加美国八大科技巨头联合呼吁加速采用NIST后量子密码标准，A股量子科技、网络安全概念近日持续走强。", "source": "工业和信息化部 / 财联社"}, {"date": "2026-12-02", "tag": "产业政策", "title": "国资委组建中国特种化工集团，央企名录增至101家", "summary": "经国务院批准，国务院国资委12月2日公告组建中国特种化工集团有限公司，由国资委代表国务院履行出资人职责，列入央企名录序号第10位，国资委监管央企增至101家。新集团聚焦特种化工领域关键技术和核心产品，通过资源整合提升产业集中度和国际竞争力，两家A股上市公司将划入，是央企专业化整合在化工领域的又一实质性动作，利好化工行业整合及重组预期标的。", "source": "国务院国资委 / 新华社"}, {"date": "2026-12-02", "tag": "产业政策", "title": "九部门印发“人工智能+城市治理”行动意见", "summary": "住建部、国家发改委等9部门12月2日联合印发《关于实施“人工智能+城市治理”行动的意见》，明确到2030年建成一批标志性创新工程，打造一批高水平、自主可控的“城市治理智能体”，构建平台体系与生态体系；健全多元投入机制，开展试点城市建设，引导创投基金、社会资本参与场景开发运营，鼓励京津冀、长三角、粤港澳大湾区率先探索协同治理。利好智慧城市、算力与AI应用产业链。", "source": "住建部、国家发改委 / 新华社"}, {"date": "2026-12-02", "tag": "产业政策", "title": "工信部拟制定《人形机器人 伦理设计要求》强制性国标", "summary": "工信部12月2日发布公示，公开征求《人形机器人 伦理设计要求》强制性国家标准制修订计划项目意见，拟建立覆盖人形机器人全生命周期的统一伦理设计底线与技术管控体系，补齐国内人形机器人伦理领域强制标准空白；同日公示《人形机器人 电气安全要求》等9项强制性国标制修订计划，产业配套标准加速完善，利好机器人产业链规范化发展。", "source": "工业和信息化部 / 新华社"}, {"date": "2026-12-02", "tag": "内需消费", "title": "中办国办印发意见推进基础教育高质量发展", "summary": "中办、国办12月2日发布《关于深入推进基础教育高质量发展的意见》，提出到2030年九年义务教育优质均衡水平显著提升，免费教育范围稳步扩大，普通高中学位供给持续增加；同时严控学科类校外培训、规范非学科类培训，完善教育经费保障机制，减轻家庭教育支出负担，促进教育公平与质量提升。教育信息化、职业教育与课后服务相关板块值得关注。", "source": "中办、国办 / 新华社"}, {"date": "2026-12-02", "tag": "法治监管", "title": "市场监管总局：“十五五”强化重点领域反垄断执法", "summary": "市场监管总局12月2日召开专题新闻发布会，介绍“十五五”时期反垄断工作安排，将开展反垄断执法护企等专项行动，查办并曝光一批重大典型垄断案件；依法规制平台企业利用数据和算法、技术、资本优势以及平台规则从事的垄断行为，严厉打击医药领域控销断货、协同涨价等垄断行为，增强执法威慑力。平台经济与医药流通领域合规压力上升。", "source": "市场监管总局 / 央视新闻"}, {"date": "2026-12-02", "tag": "投资抓手", "title": "发改委部署首批136项标志性重大应用场景项目", "summary": "国家发改委近日会同有关部门召开会议，对首批136项标志性重大应用场景项目建设组织实施工作进行部署，提出发挥好场景培育开放新型政策工具和重大项目牵引带动作用，推动场景资源开放，拓宽中小企业、民营企业和科研单位参与渠道，增强要素保障，完善监管和风险防控体系，标志场景政策从谋划迈向规模化落地。利好AI应用、智能装备等场景侧产业链。", "source": "国家发改委 / 上海证券报"}, {"date": "2026-12-01", "tag": "货币政策", "title": "央行单日净投放3135亿元，10年期国债收益率创历史新低", "summary": "央行12月1日开展13970亿元隔夜逆回购（利率1.25%），对冲当日10835亿元到期后单日净投放3135亿元，为连续第二日大额净投放，11月23日以来累计净投放约7040亿元，月初资金面明显转松。叠加同业活期存款利率下调至1.25%，银行间主要利率债收益率全线下行，10年期国债收益率刷新历史低点，30年期国债收益率降至2.01%附近，利好债市与高股息资产估值。", "source": "中国人民银行 / 上海证券报 / 财联社"}, {"date": "2026-12-01", "tag": "产业政策", "title": "发改委、能源局印发《虚拟电厂参与电力市场交易工作指引》", "summary": "国家发改委办公厅、国家能源局综合司12月1日印发《虚拟电厂参与电力市场交易工作指引》，围绕调节能力分级、分层注册、多市场参与、结算披露、调度衔接构建闭环制度：建立以聚合单元为核心的分级制度，确立三级注册体系，鼓励以报量报价方式参与日前现货市场，支持探索实时现货并拉大限价范围。截至2026年6月底全国已投运虚拟电厂592个、最大调节能力2042.8万千瓦，利好电力信息化、储能、负荷聚合产业链。", "source": "国家发改委 / 国家能源局 / 证券日报"}], "insight": {"headline": "本周主线看国际黄金：一周上涨 +2.19%，最新 3,761.70，美债 10Y 上行 +16bp 至 5.07%。", "items": [{"k": "国际黄金", "chg": "+2.19%", "text": "金价周内走强，利好黄金矿业与珠宝零售（资源自给率高者弹性更大）；避险情绪升温通常压制风险偏好，注意成长股回调压力。", "tone": "up"}, {"k": "布伦特原油", "chg": "+1.30%", "text": "油价走强直接利好油气开采、油服、炼化（上游弹性最大），但会压制航空、物流、化纤等中下游成本端。", "tone": "up"}, {"k": "美债 10Y", "chg": "+16bp", "text": "收益率上行对高估值成长股（AI、半导体、创新药）的贴现率不友好，注意高位品种的估值压力；银行、保险等价值板块相对受益。", "tone": "up"}, {"k": "人民币汇率", "chg": "-0.02%", "text": "人民币周内升值（USD/CNY 下行），利好外资流入及航空、造纸等美元负债较重行业，出口链的汇兑收益与价格竞争力相对承压。", "tone": "down"}]}}/*MACRO_DATA_END*/;
 
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
@@ -2419,6 +2443,218 @@ function renderMainTrackingTable(){
     html += '<div class="resonance-note">注：确认候选表示收盘条件成立，不代表次日可直接追高。弱市中优先观察回踩前20日高点、34日主力成本线和MA10的承接；若资金持续性转负或关键位失守，应移出候选池。<b style="color:#B91C1C">结果允许为0只，不为凑数放宽硬门槛。</b></div>';
     box.innerHTML = html;
   });
+}
+
+// ============ 选股复盘：选股方法 5 日追踪验证 ============
+var TRACKING_CACHE = null;
+var TRACKING_METHODS = ['雷达-波段龙头/中军','雷达-短线机会','主力追踪-入选','主力追踪-观察','共振优选'];
+
+function buildSelectionTrackingShell(){
+  var h = '';
+  h += '<div class="sector-wrap"><div class="sector-panel">';
+  h += '<div class="sector-head"><h3><span class="tag">策略验证</span> 选股方法 5 日追踪表</h3>';
+  h += '<span class="meta resonance-head-meta" id="trackingUpdated">更新于 --</span></div>';
+  h += '<div class="sector-body" style="padding:14px">';
+  h += '<div class="resonance-lead">追踪选股雷达（波段强势龙头/中军、短线机会股）、个股深度（板块主力追踪选股、共振优选）入选个股，'
+     + '自入选日起连续 5 个交易日记录收盘价与主力资金净流入，用于验证三种选股方法。<b>价格与资金均取东方财富个股资金流日线：</b>'
+     + 'D0=入选日收盘价（不等同次日开盘买入），主力净流入=超大单+大单；满 5 个交易日才计入有效性统计，未满仅显示进度。'
+     + '主力追踪-观察为关注池，单独统计。</div>';
+  h += '<div class="tracking-kpis" id="trackingKpis"></div>';
+  h += '<div id="trackingSummaryBox"><div class="sentiment-empty">正在加载有效性汇总...</div></div>';
+  h += '<div class="tracking-filter">';
+  h += '<label>方法 <select id="trackingMethodFilter" onchange="paintSelectionTracking()"><option value="全部">全部方法</option>'
+     + TRACKING_METHODS.map(function(m){ return '<option value="' + escAttr(m) + '">' + esc(m) + '</option>'; }).join('') + '</select></label>';
+  h += '<label>状态 <select id="trackingStatusFilter" onchange="paintSelectionTracking()">'
+     + '<option value="全部">全部状态</option><option value="满5日">已满5日</option><option value="追踪中">追踪中</option></select></label>';
+  h += '<button type="button" class="tracking-export" onclick="exportTrackingCSV()">导出表格 CSV</button>';
+  h += '<span style="color:#9CA3AF">导出按当前筛选结果；点击任意行展开 D0~D4 逐日明细</span></div>';
+  h += '<div id="trackingRowsBox"><div class="sentiment-empty">正在加载追踪记录...</div></div>';
+  h += '</div>';
+  h += '<div class="doc-links" style="color:#475569">数据来源：东方财富个股资金流日线（f52 主力净流入 / f62 收盘价），单位亿元；'
+     + '由 tools/update_selection_tracking.py 每日盘后自动入库刷新；本表为策略验证记录，不构成投资建议。</div>';
+  h += '</div></div>';
+  h += '<div class="docs-section" id="docsSection"></div>';
+  return h;
+}
+
+function renderSelectionTracking(){
+  var box = document.getElementById('trackingRowsBox');
+  if (!box) return;
+  fetch('data/selection-tracking-view.json', { cache:'no-store' })
+    .then(function(res){ if(!res.ok) throw new Error('http ' + res.status); return res.json(); })
+    .then(function(data){ TRACKING_CACHE = data || null; paintSelectionTracking(); })
+    .catch(function(err){
+      TRACKING_CACHE = null;
+      var b = document.getElementById('trackingRowsBox');
+      if (b) b.innerHTML = '<div class="sentiment-empty">暂无追踪数据。请运行 tools/update_selection_tracking.py 生成 data/selection-tracking-view.json（'
+        + esc(err && err.message ? err.message : '加载失败') + '）</div>';
+      var s = document.getElementById('trackingSummaryBox'); if (s) s.innerHTML = '';
+      var k = document.getElementById('trackingKpis'); if (k) k.innerHTML = '';
+    });
+}
+
+function tkNum(v, d){ return (typeof v === 'number' && isFinite(v)) ? v.toFixed(d == null ? 2 : d) : '--'; }
+function tkDate(s){
+  var p = String(s || '').split('-');
+  return p.length === 3 ? (Number(p[0]) + '/' + Number(p[1]) + '/' + Number(p[2])) : '--';
+}
+function tkDayPrice(r, i){
+  var days = r.days || [];
+  return (days[i] && typeof days[i].close === 'number' && isFinite(days[i].close)) ? days[i].close.toFixed(2) : '';
+}
+function tkPct(v){ return (typeof v === 'number' && isFinite(v)) ? (v >= 0 ? '+' : '') + v.toFixed(2) + '%' : '--'; }
+function tkPctCls(v){ return (typeof v === 'number' && isFinite(v)) ? (v >= 0 ? 's-up' : 's-down') : ''; }
+function tkVerdictCls(v){
+  if (v === '有效') return 'ok';
+  if (v === '价格失效' || v === '资金背离') return 'bad';
+  if (v === '数据缺失') return 'warn';
+  return 'idle';
+}
+
+function filteredTrackingRows(){
+  var data = TRACKING_CACHE || {};
+  var methodSel = document.getElementById('trackingMethodFilter');
+  var statusSel = document.getElementById('trackingStatusFilter');
+  var method = methodSel ? methodSel.value : '全部';
+  var status = statusSel ? statusSel.value : '全部';
+  return (data.rows || []).filter(function(r){
+    if (method !== '全部' && r.method !== method) return false;
+    if (status === '满5日' && !r.full) return false;
+    if (status === '追踪中' && r.full) return false;
+    return true;
+  });
+}
+
+function paintSelectionTracking(){
+  var data = TRACKING_CACHE;
+  if (!data) return;
+  var all = data.rows || [];
+  var fullCount = all.filter(function(r){ return r.full; }).length;
+  var up = document.getElementById('trackingUpdated');
+  if (up) up.textContent = '更新于 ' + (data.updated || '--');
+
+  var kpi = document.getElementById('trackingKpis');
+  if (kpi) {
+    kpi.innerHTML = ''
+      + '<div class="tracking-kpi"><b>' + all.length + '</b><span>累计入选记录</span></div>'
+      + '<div class="tracking-kpi"><b>' + fullCount + '</b><span>已满 5 个交易日</span></div>'
+      + '<div class="tracking-kpi"><b>' + (all.length - fullCount) + '</b><span>仍在追踪</span></div>'
+      + '<div class="tracking-kpi"><b>' + esc(data.window_days || 5) + '</b><span>追踪窗口（交易日）</span></div>';
+  }
+
+  var summaryBox = document.getElementById('trackingSummaryBox');
+  if (summaryBox) {
+    var sh = '<div style="font-size:13px;font-weight:600;color:#111827;margin:2px 0 6px">一、有效性汇总（仅统计满 5 日样本）</div>';
+    sh += '<div class="sentiment-scroll"><table class="sentiment-table resonance-table" style="min-width:1000px"><thead><tr>';
+    ['方法','入选记录','满5日样本','平均5日涨跌','胜率(涨>0)','平均5日主力净流入(亿)','资金一致率','双验证率'].forEach(function(x){ sh += '<th>' + x + '</th>'; });
+    sh += '</tr></thead><tbody>';
+    (data.summary || []).forEach(function(s){
+      sh += '<tr><td>' + esc(s.method || '-') + '</td>'
+        + '<td class="s-num">' + (s.records || 0) + '</td>'
+        + '<td class="s-num">' + (s.full || 0) + '</td>'
+        + '<td class="s-num ' + tkPctCls(s.avg_pct) + '">' + tkPct(s.avg_pct) + '</td>'
+        + '<td class="s-num">' + tkNum(s.win_rate, 1) + (s.win_rate == null ? '' : '%') + '</td>'
+        + '<td class="s-num ' + tkPctCls(s.avg_flow_yi) + '">' + tkNum(s.avg_flow_yi, 3) + '</td>'
+        + '<td class="s-num">' + tkNum(s.flow_rate, 1) + (s.flow_rate == null ? '' : '%') + '</td>'
+        + '<td class="s-num">' + tkNum(s.both_rate, 1) + (s.both_rate == null ? '' : '%') + '</td></tr>';
+    });
+    sh += '</tbody></table></div>';
+    summaryBox.innerHTML = sh;
+  }
+
+  var rowsBox = document.getElementById('trackingRowsBox');
+  if (!rowsBox) return;
+  var rows = filteredTrackingRows();
+  var rh = '<div style="font-size:13px;font-weight:600;color:#111827;margin:12px 0 6px">二、逐股 5 日概览（共 ' + rows.length + ' 只）</div>';
+  if (!rows.length) {
+    rh += '<div class="sentiment-empty">当前筛选条件下没有追踪记录</div>';
+  } else {
+    rh += '<div class="sentiment-scroll"><table class="sentiment-table resonance-table" style="min-width:1500px"><thead><tr>';
+    ['方法','代码','名称','入选日股价','第二天股价','第三天股价','第四天股价','第五天股价','最新收盘','较入选日涨跌','累计主力净流入(亿)','判定'].forEach(function(x){ rh += '<th>' + x + '</th>'; });
+    rh += '</tr></thead><tbody>';
+    rows.forEach(function(r){
+      rh += '<tr class="tracking-row" onclick="toggleTrackingDetail(this)">'
+        + '<td>' + esc(r.method || '-') + '</td>'
+        + '<td class="s-num">' + esc(r.code || '-') + '</td>'
+        + '<td><b>' + esc(r.name || '-') + '</b></td>'
+        + '<td class="s-num">' + tkNum(r.entry_price, 2)
+        + '<div style="font-size:10px;color:#9CA3AF;font-weight:400">' + tkDate(r.entry_date) + '</div></td>'
+        + '<td class="s-num">' + tkDayPrice(r, 1) + '</td>'
+        + '<td class="s-num">' + tkDayPrice(r, 2) + '</td>'
+        + '<td class="s-num">' + tkDayPrice(r, 3) + '</td>'
+        + '<td class="s-num">' + tkDayPrice(r, 4) + '</td>'
+        + '<td class="s-num">' + tkNum(r.end_close, 2) + '</td>'
+        + '<td class="s-num ' + tkPctCls(r.end_pct) + '">' + tkPct(r.end_pct) + '</td>'
+        + '<td class="s-num ' + tkPctCls(r.flow_sum_yi) + '">' + tkNum(r.flow_sum_yi, 3) + '</td>'
+        + '<td><span class="tracking-verdict ' + tkVerdictCls(r.verdict) + '">' + esc(r.verdict || '-') + '</span></td>'
+        + '</tr>';
+      rh += '<tr class="tracking-detail" style="display:none"><td colspan="12">';
+      var days = r.days || [];
+      if (!days.length) {
+        rh += '<div class="sentiment-empty">暂无逐日数据</div>';
+      } else {
+        rh += '<div style="font-size:12px;color:#475569;margin-bottom:4px"><b>' + esc(r.name || '-') + '（' + esc(r.code || '-') + '）</b>　' + esc(r.method || '-') + '　入选日 ' + esc(r.entry_date || '-') + '　累计主力净流入 ' + tkNum(r.flow_sum_yi, 3) + ' 亿</div>';
+        rh += '<div class="sentiment-scroll"><table class="sentiment-table resonance-table"><thead><tr>';
+        ['第N日','日期','收盘价','当日涨跌','主力净流入(亿)','较入选日涨跌'].forEach(function(x){ rh += '<th>' + x + '</th>'; });
+        rh += '</tr></thead><tbody>';
+        days.forEach(function(d){
+          rh += '<tr><td>D' + esc(d.day) + '</td><td>' + esc(d.date || '-') + '</td>'
+            + '<td class="s-num">' + tkNum(d.close, 3) + '</td>'
+            + '<td class="s-num ' + tkPctCls(d.pct) + '">' + tkPct(d.pct) + '</td>'
+            + '<td class="s-num ' + tkPctCls(d.main_net_yi) + '">' + tkNum(d.main_net_yi, 3) + '</td>'
+            + '<td class="s-num ' + tkPctCls(d.cum_pct) + '">' + tkPct(d.cum_pct) + '</td></tr>';
+        });
+        rh += '</tbody></table></div>';
+      }
+      rh += '</td></tr>';
+    });
+    rh += '</tbody></table></div>';
+  }
+  if ((data.warnings || []).length) {
+    rh += '<div style="font-size:11px;color:#B91C1C;margin-top:8px">数据告警：' + esc(data.warnings.join('；')) + '</div>';
+  }
+  rowsBox.innerHTML = rh;
+}
+
+function csvCell(v, numeric){
+  var s = (v === null || v === undefined) ? '' : String(v);
+  if (!numeric && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function csvNum(v, d){ return (typeof v === 'number' && isFinite(v)) ? v.toFixed(d) : ''; }
+function csvPct(v){ return (typeof v === 'number' && isFinite(v)) ? (v >= 0 ? '+' : '') + v.toFixed(2) + '%' : ''; }
+
+function exportTrackingCSV(){
+  var data = TRACKING_CACHE;
+  if (!data || !(data.rows || []).length) { alert('暂无可导出的追踪数据'); return; }
+  var rows = filteredTrackingRows();
+  if (!rows.length) { alert('当前筛选条件下没有可导出的记录'); return; }
+  var head = ['方法','代码','名称','入选日期','入选日股价','第二天股价','第三天股价','第四天股价','第五天股价','最新收盘','较入选日涨跌','累计主力净流入(亿)','判定'];
+  var lines = [head.map(function(x){ return csvCell(x, false); }).join(',')];
+  rows.forEach(function(r){
+    var vals = [
+      r.method, r.code, r.name, tkDate(r.entry_date),
+      csvNum(r.entry_price, 2), tkDayPrice(r, 1), tkDayPrice(r, 2), tkDayPrice(r, 3), tkDayPrice(r, 4),
+      csvNum(r.end_close, 2), csvPct(r.end_pct), csvNum(r.flow_sum_yi, 3), r.verdict
+    ];
+    lines.push(vals.map(function(v, i){ return csvCell(v, i >= 4 && i <= 11); }).join(','));
+  });
+  var stamp = String(data.updated || '').slice(0, 10).replace(/-/g, '') || 'latest';
+  var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type:'text/csv;charset=utf-8' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url;
+  a.download = '选股复盘_5日追踪_' + stamp + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 0);
+}
+
+function toggleTrackingDetail(tr){
+  var next = tr.nextElementSibling;
+  if (next && next.classList && next.classList.contains('tracking-detail')) {
+    next.style.display = (next.style.display === 'none') ? '' : 'none';
+  }
 }
 
 function policyItem(p, i){
